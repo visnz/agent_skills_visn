@@ -10,7 +10,7 @@ description: 维护、审查或交接 SeiyuuGraph 声优关系图谱项目：Ban
 ## 接手时先做
 
 1. 确认用户要审查、修改、补齐、发布还是清理；审查保持只读，整理技能本身不触发抓取、停服或发布。
-2. 找到实际项目目录，先读其中的 `AGENTS.md`、`README.md`、`docs/HANDOFF.md`，再按问题读项目上下文或数据模型。历史名称为 `SeiyuuGraph`，后迁移到 `seiyuu_sites`；运行目录、数据路径和当前 Git 状态须现场核对。
+2. 找到实际项目目录，先读其中的 `AGENTS.md`、`README.md`、`docs/HANDOFF.md`，再按问题读项目上下文或数据模型。历史本地目录为 `seiyuu_sites`，公开源码仓库为 `visnz/seiyuu_graph`；本机正在使用的数据可能仍在旧本地目录。运行目录、数据路径和当前 Git 状态须现场核对。
 3. 区分正式目录、旧入口、隔离开发副本和发行包。图里少了对象时，先查访问的服务、数据目录和筛选，不先用旧快照覆盖当前库。
 4. 按下表只加载本次需要的资料。早期报告、项目文档和测试数量都是证据线索，实际代码/输入与本轮验证决定结论。
 
@@ -20,7 +20,7 @@ description: 维护、审查或交接 SeiyuuGraph 声优关系图谱项目：Ban
 | --- | --- | --- |
 | 导入数量、中文名、角色串作品、地区、CP、关联阈值或生日不对 | [数据与证据](references/data-and-evidence.md) | 字段维度、三元关系、去重口径、未知与错误状态 |
 | 新对象慢、后台卡、图手势、弹窗、筛选或布局体验 | [交互与后台](references/interaction-and-background.md) | 前台优先、有限补齐、异步顺序、状态保存和实际手势 |
-| 换目录、SQLite、Git、删备份、OSS、空库源码包或一键启动 | [迁移与发行](references/operations-and-release.md) | 服务归属、WAL、一致快照、私有数据和两种产物 |
+| 换目录、SQLite、Git、删备份、Linux/ECS、OSS、空库源码包或一键启动 | [迁移与发行](references/operations-and-release.md) | 服务归属、WAL、一致快照、私有数据和两种产物 |
 | 相同问题曾尝试过、准备重走旧路线、需要确认已有结论 | [开发案例与验证边界](references/development-case-2026-11.md) | 当时输入、做过什么、未验证什么、重试条件 |
 
 ## 修改中要保留的项目语义

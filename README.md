@@ -26,7 +26,7 @@
 
 1. [wechat-chat-export](Special_Missions/微信聊天记录提取语料/SKILL.md) —— 微信 4.x 聊天记录解密导出，两条分支：(1) 可离线浏览的 HTML 归档（文字/图片/语音/文件/自定义表情全量还原）；(2) A/B 对话语料（切片、场景分类、隐私提示）；同一入口按需维护图片原生关联、四类书签与保存确认、全局搜索、资源缓存、社交来源合并及局域网访问边界，未完成探索另存案例。
 2. [auto-collect-triage](Special_Missions/自动剪藏素材分流/SKILL.md) —— 把「剪藏 → 手动搬运进素材库」自动化成本地脚本：读剪藏链接 → 下载视频/图片 → 入库 Eagle（打标签/记来源）→ 确认成功后再删源词条。沉淀「先确认两端接口能力再定架构、本地脚本优先于服务器常驻、入库成功后确认再删源」等方法论，以及多 Python 环境/下载器去重/MCP 中文编码等踩坑。
-3. [seiyuugraph-workflow](Special_Missions/seiyuugraph-workflow/SKILL.md) —— SeiyuuGraph 项目维护与交接：Bangumi 五状态同步、作品/角色/声优证据与地区、所选关系图与交互、持久缓存/闲时补齐、SQLite 迁移，以及 OSS 只读站和朋友空库发行；保留开发案例与验证边界。
+3. [seiyuugraph-workflow](Special_Missions/seiyuugraph-workflow/SKILL.md) —— SeiyuuGraph 项目维护与交接：Bangumi 五状态同步、作品/角色/声优证据与地区、所选关系图与交互、持久缓存/闲时补齐、SQLite 迁移，以及 OSS 只读站和朋友空库发行；保留开发案例与验证边界。；Linux单用户服务器部署、完整私有数据迁移与离线校验
 
 ## 目录约定
 
