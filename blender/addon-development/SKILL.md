@@ -1,6 +1,6 @@
 ---
 name: blender-addon-maintenance
-description: 维护 Blender 插件代码库中的 operator、面板和注册功能，依据当前项目的协作规则选择改动、分支、记录与验证方式。用于插件功能开发和修复；场景内容操作由 blender-workflow 处理，打包模板参考社区专题。
+description: 维护 Blender 插件代码库中的 operator、面板、draw handler 叠加层和注册功能，依据当前项目的协作规则选择改动、分支、记录与验证方式。用于插件功能开发和修复；场景内容操作由 blender-workflow 处理，打包模板参考社区专题。
 ---
 
 # Blender 插件仓库开发
@@ -32,7 +32,7 @@ description: 维护 Blender 插件代码库中的 operator、面板和注册功�
 
 ### 3. 按改动风险选择验证
 
-纯文档或独立计算修改不要求连接真实 Blender。涉及 bpy API、注册、operator 或 UI 上下文时，选择相关静态检查、隔离后台测试和必要的交互端到端测试；后台检查不能证明真实交互分支通过。只有实际合并时才验证合并后的组合，不要求每项任务都合并或重载。
+纯文档或独立计算修改不要求连接真实 Blender。涉及 bpy API、注册、operator 或 UI 上下文时，选择相关静态检查、隔离后台测试和必要的交互端到端测试；后台检查不能证明真实交互分支通过。界面绘制（draw handler、面板布局）要在一次性 GUI 实例里强制重绘后截图，截图能读出可量化指标时优先量化，不靠肉眼描述。只有实际合并时才验证合并后的组合，不要求每项任务都合并或重载。
 
 需要实际 Blender 操作时，按需读取 [现场工作流](../blender-workflow/SKILL.md) 与相关社区专题；本技能主导代码维护，不要求为此加载所有场景资料，两入口不循环全量加载。
 
@@ -48,6 +48,9 @@ description: 维护 Blender 插件代码库中的 operator、面板和注册功�
 - **父子级保位与局部 PSR 分开验收**：用户要读相对差值或单选归零时，只保持世界矩阵不够；不要把完整补偿藏进逆矩阵再留下旧通道。先确定局部语义，处理旋转模式、delta、剪切与原字段恢复，见 [父子级变换](references/parent-transform-semantics.md)。
 - **对象与节点有两套选择域**：联动脚本从当前编辑树解析活跃/选中节点，从场景选择解析对象；明确多目标规则、只写指定字段并验证撤销。Sky/Sun 的轴向和射线路由实测见 [天空同步](references/sky-sun-sync.md)。
 - **批量处理共享数据块要说明影响范围**：从选中对象的材质槽收集材质时先去重，再核对未选中对象是否也引用相同材质；按对象选取目标不等于修改只影响该对象。
+- **自绘叠加层按坐标系分路，验收靠截图量化**：Graph Editor 与 Dope Sheet/时间轴是不同的 space 和投影（后者遗留矩阵 y 只有 0~1，`view_to_region` 实测不可信）；`-b` 后台跑不出绘制，只能验证数据层。回调在跑却没画出来时按阶段计数（候选→采样→batch→draw），别只看最终结果。方法、像素掩码验收和数值微分噪声底见 [界面叠加层](references/draw-handler-overlays.md)。
+- **面板不要互相继承**：同一功能挂两个编辑器（GRAPH_EDITOR / DOPESHEET_EDITOR）时，写成 `class B(A)` 且先注册父类再注册子类，父类的 PanelType 会被从自己的空间面板表里挤掉——曲线照画、侧栏页签永远不出现、注册还不报错。共用代码放纯 mixin，两个面板做兄弟。判断页签在不在：给 `region.active_panel_category` 赋值，失败信息会列出当前合法页签；`bpy.types.<名字>.poll` 取不到是正常现象，看 `bl_rna_get_subclass_py`。详见 [界面叠加层](references/draw-handler-overlays.md)。
+- **5.x 的 Action 是分段式的**：`Action.fcurves` 在 5.3 已不存在，走 `layers[].strips[].channelbag(slot)`；slot bag 可能为空并静默返回 0 条曲线，需回退到 strip 的全部 channelbags 与 NLA。API 形态用探针当场确认，不凭记忆写。
 - **图标/枚举名用前查，不凭记忆**：不同版本/图标集合未必包含某个名字；用当前连接的 Blender 实际查询枚举（如 `bpy.types.UILayout.bl_rna.functions['prop'].parameters['icon'].enum_items`，事件类型查 `Event.bl_rna.properties['type'].enum_items`）确认存在再写进代码。
 - **世界空间包围盒不能用局部 bbox 整体变换**：物体局部空间包围盒（`obj.bound_box` 的 8 个角点）本身对圆柱等非箱形几何就比真实形状宽松；物体一旦被旋转，把这 8 个角点整体乘 `matrix_world` 再求 min/max，就是"盒子套盒子"，算出的世界空间范围会比真实几何更大。需要贴合物体实际旋转/缩放表现的边界时，要逐个真实几何点（mesh 顶点、曲线端点+贝塞尔手柄）变换到世界空间后再求 min/max。技术细节、验证数据和案例见 [references/world-space-bbox.md](references/world-space-bbox.md)。
 
@@ -66,6 +69,8 @@ description: 维护 Blender 插件代码库中的 operator、面板和注册功�
 - [references/fotosketcher-shader-integration.md](references/fotosketcher-shader-integration.md)：所选图片节点接入外部图像处理器时的原图保护、尺寸与色彩、异步状态、版本差异及 pond_bekkan 的 FotoSketcher 映射；遇到这类功能再读。
 - [references/2026-11-16-to-22-pond-bekkan.md](references/2026-11-16-to-22-pond-bekkan.md)：AutoBlend、Fab、几何节点、只读工程检查与按材质 STL 导出的近期实践；开发这些功能或重试同类路线时按需读取，注意验证范围。
 - [references/mcp-live-testing.md](references/mcp-live-testing.md)：真实 Blender 连接与隔离图形测试的现场保护、版本/配置隔离、context override、撤销/重做与截图验证、连接抖动处理和安装副本核对。
+- [references/draw-handler-overlays.md](references/draw-handler-overlays.md)：加 draw handler 叠加绘制、曲线编辑器/时间轴坐标映射、截图量化验收、静默不绘制排查时读。
+- [references/2026-11-29-motionstyle-curve.md](references/2026-11-29-motionstyle-curve.md)：大型绘制/性能改造（追踪集 + 缓存 + 时间轴叠加 + 加速度曲线）的取舍、实测数字与未验证边界；做同类改造或复算性能时读。
 - [references/parent-transform-semantics.md](references/parent-transform-semantics.md)：分组、包裹父级、重挂层级或变换恢复时读取；区分世界保位、单选归零、多选差值与动画迁移。
 - [references/sky-sun-sync.md](references/sky-sun-sync.md)：World 天空与选中 Sun 联动时读取；目标解析、轴向计算、只改目标字段及相机/照明两路验证。
 - [references/2026-11-27-parent-sky-case.md](references/2026-11-27-parent-sky-case.md)：遇到中心正确但局部值不对、矩阵恢复丢通道、截图仍显示旧活跃对象，或重试这几条路线时读取；保留两版实测条件与反例。

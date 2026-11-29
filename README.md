@@ -2,7 +2,7 @@
 
 我的个人 Agent 技能合集。把真实协作中的操作方法、需求、已验证经验及有价值的未完成探索整理成可复用 skill 与案例，让后续助手更快理解我的工作方式，并把操作完成到可检查、可继续使用的结果。
 
-目前包含概念设计、Blender、3D 打印、Style3D、After Effects、博客等领域；后续按实际任务继续积累。
+目前包含概念设计、Blender、3D 打印、Style3D、After Effects、SpeedTree、博客等领域；后续按实际任务继续积累。
 
 ## 技能索引
 
@@ -13,12 +13,13 @@
 | 概念设计 | [concept-design-workflow](concept-design/concept-design-workflow/SKILL.md) | 概念设计协作总入口；已沉淀美术考究与图片选型偏好，预留氛围图、细节改进、概念脑洞联想模块，按后续实际任务逐步完善 |
 | Blender | [blender-workflow](blender/blender-workflow/SKILL.md) | 按需社区专题与个人场景保留；参考图白盒、静态帧构图与比例校正、角色素体与二次元五官分层形态键拟合及骨骼同步、二次元网格头发参考分区与主团探索、工程性能分析、资源缺失排查、几何节点创建与效果诊断/迁移/简化、项目 NPR 双响应与法线、独立呼吸 NLA、已有角色权重体检与基础修补、多实例、资产入库与缩略图验证 |
 | Blender | [blender-character-posing](blender/blender-character-posing/SKILL.md) | 按参考匹配相机、用骨架代理与关节投影核对大动作，适配控制器并分阶段检查手势与接触 |
-| Blender | [blender-addon-maintenance](blender/addon-development/SKILL.md) | 多人协作插件开发：模块边界、分支与留档；父子级世界变换/局部PSR、Sky/Sun目标联动，以及真实交互和撤销/重做验证 |
+| Blender | [blender-addon-maintenance](blender/addon-development/SKILL.md) | 多人协作插件开发：模块边界、分支与留档；父子级世界变换/局部PSR、Sky/Sun目标联动，以及真实交互和撤销/重做验证；draw handler 叠加层的坐标系分路与截图量化验收 |
 | 3D 打印 | [3d-print-analysis](3dprinter/3d-print-analysis/SKILL.md) | 分析与优化打印：结合模型、切片、实物及过程定位问题；按需装载相关技能，打印导向建模经验留在 `3dprinter/` |
 | Style3D 建模 | [style3d-garment-workflow](style3d/style3d-garment-workflow/SKILL.md) | 参考图分件、纸样与模拟验收；结合 ChatGarment 样例判断初稿价值 |
 | 博客 | [blog-setup](blog_setup/SKILL.md) | Hexo 博客持续维护：媒体优化、flomo 铭记同步、内容/主题与构建检查、Git 协作 |
 | 文本处理 | 待实际任务后添加 | 按真实需求积累编辑、整理与转换流程 |
 | After Effects | [ae-mcp-workflow](ae/ae-mcp-workflow/SKILL.md) | 通过 AE MCP 核对连接与当前工程，按参考视频用可编辑形状和缩放制作动效，并验证渲染交付 |
+| SpeedTree | [speedtree-mcp-workflow](speedtree/speedtree-mcp-workflow/SKILL.md) | 通过本机 dcc-mcp-speedtree 以文件方式编辑 SPM 生成器图、按教程分阶段还原植物，并用官方命令行导出复核；不实时操控 GUI |
 
 ### 特殊任务
 
@@ -42,6 +43,7 @@ agent_skills_visn/
 ├── 3dprinter/3d-print-analysis/SKILL.md
 ├── style3d/style3d-garment-workflow/SKILL.md
 ├── ae/ae-mcp-workflow/SKILL.md
+├── speedtree/speedtree-mcp-workflow/SKILL.md
 ├── blog_setup/SKILL.md
 ├── Special_Missions/微信聊天记录提取语料/SKILL.md   # 微信聊天记录导出（HTML归档 + 语料两分支）
 ├── Special_Missions/自动剪藏素材分流/SKILL.md       # 剪藏→素材库自动化脚本（下载/入库/删源）
@@ -150,6 +152,7 @@ Antigravity 的用户级自定义目录是 `~/.gemini/config/`。在 Windows 环
     { "path": "C:/Users/<user>/Documents/git/agent_skills_visn/3dprinter" },
     { "path": "C:/Users/<user>/Documents/git/agent_skills_visn/style3d" },
     { "path": "C:/Users/<user>/Documents/git/agent_skills_visn/ae" },
+    { "path": "C:/Users/<user>/Documents/git/agent_skills_visn/speedtree" },
     { "path": "C:/Users/<user>/Documents/git/agent_skills_visn", "include_only": ["blog_setup"] },
     { "path": "C:/Users/<user>/Documents/git/agent_skills_visn/Special_Missions" }
   ]
