@@ -63,6 +63,8 @@ python scripts/prepare_community_skills.py --skills blender-scene-setup blender-
 - 既有节点参数失效、效果迁移、几何/材质解耦、面板简化或基础粒子改造：读取 [references/procedural-node-effects.md](references/procedural-node-effects.md)，结合控制链、采样空间、接口映射与可恢复的视觉基线处理。
 - 用户常规三渲二双响应材质、风格化法线或 5.3 灯光节点：读取 [NPR 双响应基线与近期实践](references/npr-dual-response.md)，按现有信号链复用，区分原型和用户指定基线。
 - 可重新摆姿势的独立呼吸 NLA、Mixamo/Rigify 头肩起伏：读取 [呼吸参数层流程与验证](references/breathing-nla.md)，使用其中脚本与匹配窗口，保留基础 Action/NLA 和未插帧姿势。
+- 已有旗帜、布带、裙摆等骨骼附件的风动/次级飘动，或齐动、硬板感、噪波顿挫：按实际需要加载动画、绑定或模拟专题，并读取 [骨骼次级运动](references/bone-secondary-motion.md)；区分共同主运动与错拍小波动、确定性下垂与物理求解，按需读其中探索反例。
+- 移动凹点/局部控制顶点并保留贴图，或修形后出现穿插：读取 [变形中心与 UV](references/deformation-center-and-uv.md)；明确图案位置与 UV 数值的区别，分开变形/碰撞/缓存参考，按同帧修改器对照定位问题。
 - 已有角色的蒙皮体检、左右串动或关节权重修补：加载社区绑定专题并读取 [references/skin-weight-repair.md](references/skin-weight-repair.md)，先用隔离动作证实问题；Rigify 分段映射或旧修复路线重试时按该参考读取案例。
 - 已有绑定角色按参考图校准素体比例、局部体态融合、二次元五官/眼型睫毛与瞳距形态键拆分或同步关节控制器：加载社区雕刻、绑定、面部形态键与材质/渲染专题，并读取 [references/character-silhouette-fitting.md](references/character-silhouette-fitting.md)；先锁定参考图世界坐标、当前姿态逆蒙皮映射与用户已调滑块值，剥离二维遮挡并保证人体与眼窝解剖正确，五官阶段遵守眼内高光/半透明层零写入与细分皮肤正向 BVH 防穿模，必要时同步绑定层并重置 `StretchTo`。
 - 给已有绑定素体新增偏瘦/丰腴等成套体型形态键（不移动关节，分区子键加总控）：加载社区雕刻、绑定与面部形态键专题，并读取 [references/body-type-shapekeys.md](references/body-type-shapekeys.md)；先读网格本地轴向、单位与变形骨位置，位移场折叠到单侧并沿骨轴径向，相邻分区用连续场，写入前留备份并保留用户滑块值。重试均匀径向收围、臀下褶填平或加大躯干骨点前先读其中案例。

@@ -1,0 +1,6 @@
+interface:
+  display_name: "电脑排障与维修记录"
+  short_description: "先采集日志与进程证据，再做隔离对照；沉淀可复用维修经验，减少用户参与"
+  default_prompt: "使用 $computer-troubleshooting 检查这台电脑的异常，先自主完成只读检测和低成本隔离测试，再报告证据与下一步。"
+policy:
+  allow_implicit_invocation: true
