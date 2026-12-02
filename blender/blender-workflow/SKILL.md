@@ -53,6 +53,7 @@ python scripts/prepare_community_skills.py --skills blender-scene-setup blender-
 ## 按任务选择流程
 
 - 普通场景查询或编辑：先读相关对象、材质、修改器等状态，再实施最小必要变更，按可观察结果验证。
+- 基础材质细化、贴图通道与节点整理、按机位部署或迁移雾气等光学工具，以及相关色彩管理与合成工作：进入[材质灯光合成技能组](../blender-material-lighting-compositing/SKILL.md)。该入口维护贴图优先、可拆改主轴和通用组复用等个人做法；本入口继续负责连接、现场保留与社区资料装载。
 - 参考图白盒、Box 粗模、建筑与人物比例校正：读取 [references/whitebox-blockout.md](references/whitebox-blockout.md)，CG 静态帧以主相机构成与镜头内可信度优先，尺度作为基准，允许为构图调整隐藏空间；明确要求实景或多视角还原时保留相应尺寸约束。二维概括与三维搭建按用户当前阶段交付。案例证据及生图能力缺口见 [references/2026-11-09-courtyard-blockout.md](references/2026-11-09-courtyard-blockout.md)。
 - 新构图保留前景、只重排既有背景建筑，或参考“类似感觉”而非严格位置：读取 [references/whitebox-blockout.md](references/whitebox-blockout.md) 中的既有场景重构图流程，联合检查地面关系、留白、纵深和建筑重叠；原布局与强匹配版本的 50% 中点仅是值得尝试的候选。
 - 固定主体匹配参考、换焦段保持取景，或撤销后恢复镜头/背景：读取 [references/whitebox-blockout.md](references/whitebox-blockout.md) 中的固定主体镜头流程，先理解原焦段与制作范围，识别正式/临时相机，以指定版本绝对值恢复；轮廓匹配与穿帮、视觉验收分别判断。

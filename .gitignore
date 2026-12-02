@@ -17,3 +17,7 @@ state.json
 *.db-wal
 *.sqlite
 *.sqlite3
+
+# 本机 Agent 设置与技能集成交接快照
+.claude/
+blender/blender-material-lighting-compositing/handoff/

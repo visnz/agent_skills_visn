@@ -1,0 +1,213 @@
+{
+  "schema_version": "1.0",
+  "example_only": true,
+  "pack_id": "example-detail-pack",
+  "analysis_status": "illustrative_example",
+  "notice": "仅展示交接格式。文件、哈希、观察和建议均为虚构占位；尚未分析用户资产包，不可用于实际选图。",
+  "path_roots": {
+    "assets": "<运行时提供的资产根目录>",
+    "analysis": "<运行时提供的分析输出目录>"
+  },
+  "coverage": {
+    "files_discovered": null,
+    "files_inspected": null,
+    "files_unreadable": null,
+    "files_pending": null,
+    "inventory_path": null
+  },
+  "staging_defaults": {
+    "blend_mode": "MIX",
+    "factor": 0.0,
+    "input_a": "original_effective_signal",
+    "input_b": "candidate_detail",
+    "activate_automatically": false,
+    "metallic_requires_existing_texture": true,
+    "normal_policy": "保留原Normal Map解码；编码RGB的待调Mix不等于RNM。未验证方向修正时不旋转、不镜像。",
+    "cross_object_scale_policy": "优先提示目标物体的UV缩放；先核对共享Mesh，不自动修改共享材质Mapping。"
+  },
+  "assets": [
+    {
+      "asset_id": "tex_0000000000000000000000000000000000000000000000000000000000000000",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "relative_paths": [
+        "textures/example_stain_mask.png"
+      ],
+      "duplicate_group": null,
+      "analysis_status": "illustrative_example",
+      "media": {
+        "width_px": null,
+        "height_px": null,
+        "channels": null,
+        "bit_depth": null,
+        "alpha_usage": "unknown",
+        "embedded_color_profile": null,
+        "file_size_bytes": null
+      },
+      "provenance": {
+        "source": null,
+        "license": null,
+        "notes": "真实目录填入已知来源；未知不推断。"
+      },
+      "evidence": [
+        {
+          "evidence_id": "example-full",
+          "kind": "scaled_full_preview",
+          "relative_path": "evidence/example-full.png",
+          "source_rect_px": null,
+          "display_scale": null,
+          "method": "示例位置；真实分析应记录缩放方法。",
+          "verified": false
+        },
+        {
+          "evidence_id": "example-detail",
+          "kind": "native_pixel_crop",
+          "relative_path": "evidence/example-detail.png",
+          "source_rect_px": null,
+          "display_scale": 1.0,
+          "method": "示例位置；真实分析应记录裁切坐标[x,y,width,height]。",
+          "verified": false
+        }
+      ],
+      "observations": {
+        "summary": "演示：假设是一张无明显方向的灰度斑驳图，不能据此确认真实通道。",
+        "evidence_ids": [
+          "example-full",
+          "example-detail"
+        ],
+        "pattern": {
+          "primary_features": [
+            "示例：疏密不均的斑块"
+          ],
+          "directionality": "unknown",
+          "feature_span_px": null,
+          "distribution": "unknown",
+          "repetition_landmarks": []
+        },
+        "quantitative_metrics": null,
+        "baked_lighting": {
+          "status": "unknown",
+          "basis": "示例尚无图片证据。"
+        }
+      },
+      "role_proposals": [
+        {
+          "role": "mask",
+          "confidence": 0.0,
+          "basis": "仅演示字段；未检查真实内容。灰度外观不足以确认粗糙度或高度。",
+          "evidence_ids": [],
+          "verification_needed": [
+            "查看实际全图与局部",
+            "核对作者说明和亮暗含义"
+          ]
+        }
+      ],
+      "applications": {
+        "recommended": [],
+        "conditional": [
+          {
+            "material_states": [
+              "有低强度表面污染变化需求的已标定基底"
+            ],
+            "surface_zones": [
+              "由实际污染成因确定"
+            ],
+            "causal_model": "示例：需要确认斑块形态与目标环境、接触或污染过程相符。",
+            "confidence": 0.0,
+            "basis": "示例尚未验证，不能直接选用。"
+          }
+        ],
+        "not_recommended": [
+          {
+            "use": "直接当作物理金属度或高度标定",
+            "reason": "没有通道语义和数值标定证据。"
+          }
+        ],
+        "channel_recipes": [
+          {
+            "channel": "Roughness",
+            "role": "candidate_modulation_mask",
+            "component": "R",
+            "color_interpretation": {
+              "suggested": "Non-Color",
+              "basis": "仅在确认作为数值遮罩使用后采用；不修改共用图片设置。"
+            },
+            "preconditions": [
+              "确认此图的遮罩用途与亮暗含义",
+              "核对原有粗糙度输入和目标表面"
+            ],
+            "staging": {
+              "blend_mode": "MIX",
+              "factor": 0.0,
+              "input_a": "original_effective_signal",
+              "input_b": "candidate_detail"
+            },
+            "activation_suggestions": [],
+            "limitations": [
+              "此记录不是已经确认的粗糙度贴图",
+              "建议必须经实际图片分析后补充"
+            ]
+          }
+        ]
+      },
+      "scale": {
+        "physical_coverage_m": null,
+        "feature_size_m": null,
+        "calibration_source": null,
+        "basis": "没有作者标定或可核对的尺寸参照，绝对尺寸未知。",
+        "confidence": 0.0,
+        "trial_scale": {
+          "target_context": null,
+          "coverage_range_m": null,
+          "feature_range_m": null,
+          "uv_assumptions": null,
+          "basis": "目标表面、UV密度与镜头尚未提供，不生成通用Mapping Scale。",
+          "confidence": 0.0
+        }
+      },
+      "transforms": {
+        "tiling": {
+          "u": "unknown",
+          "v": "unknown",
+          "evidence_ids": [],
+          "confidence": 0.0
+        },
+        "rotation": {
+          "allowed": null,
+          "candidate_angles_degrees": null,
+          "basis": "需要先核对方向性、平铺和图案语义。"
+        },
+        "mirroring": {
+          "u_allowed": null,
+          "v_allowed": null,
+          "basis": "负UV缩放是镜像；待检查实际内容。"
+        },
+        "scale": {
+          "positive_range": null,
+          "negative_u_range": null,
+          "negative_v_range": null,
+          "basis": "按目标UV与特征尺度建议，不把像素数作为真实尺寸。"
+        },
+        "normal_orientation_correction_required": null,
+        "reproducible_variation": {
+          "seed": null,
+          "per_layer_variants": []
+        }
+      },
+      "target_compatibility": {
+        "status": "not_evaluated",
+        "reason": "未提供目标物体、有效材质输出和用户意图。",
+        "name_only_is_sufficient": false,
+        "automatic_reassignment": false
+      },
+      "warnings": [
+        "该示例禁止用于真实选图或场景执行。"
+      ],
+      "unknowns": [
+        "实际文件及其内容",
+        "像素属性、平铺与方向性",
+        "真实通道、色彩解释和绝对尺度",
+        "目标材质与物体的匹配关系"
+      ]
+    }
+  ]
+}
