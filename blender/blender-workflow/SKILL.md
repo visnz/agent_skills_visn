@@ -1,6 +1,6 @@
 ---
 name: blender-workflow
-description: 操作用户正在使用的 Blender，结合个人现场保留规则与按需社区专题，处理场景查询、工程性能分析、资源缺失排查、几何节点创建、参考图白盒与二次元网格头发、静态帧构图与比例校正、建模、材质、灯光、绑定、插件开发和资产整理；重点包括当前选择、多实例、跨工程复制、节点组入库与缩略图验证。
+description: 操作用户正在使用的 Blender，结合个人现场保留规则与按需社区专题，处理场景查询、工程性能分析、资源缺失排查、几何节点创建、参考图白盒、草图快速 Layout 与二次元网格头发、静态帧构图与比例校正、建模、材质、灯光、绑定、插件开发和资产整理；重点包括当前选择、多实例、跨工程复制、节点组入库与缩略图验证。
 ---
 
 # Blender 个人工作流
@@ -55,6 +55,7 @@ python scripts/prepare_community_skills.py --skills blender-scene-setup blender-
 - 普通场景查询或编辑：先读相关对象、材质、修改器等状态，再实施最小必要变更，按可观察结果验证。
 - 基础材质细化、贴图通道与节点整理、按机位部署或迁移雾气等光学工具，以及相关色彩管理与合成工作：进入[材质灯光合成技能组](../blender-material-lighting-compositing/SKILL.md)。该入口维护贴图优先、可拆改主轴和通用组复用等个人做法；5.3 后期层降版或从历史恢复合成时，按需读其中的[效果栈迁移](../blender-material-lighting-compositing/references/compositor-effects-migration.md)。本入口继续负责连接、现场保留与社区资料装载。
 - 参考图白盒、Box 粗模、建筑与人物比例校正：读取 [references/whitebox-blockout.md](references/whitebox-blockout.md)，CG 静态帧以主相机构成与镜头内可信度优先，尺度作为基准，允许为构图调整隐藏空间；明确要求实景或多视角还原时保留相应尺寸约束。二维概括与三维搭建按用户当前阶段交付。案例证据及生图能力缺口见 [references/2026-11-09-courtyard-blockout.md](references/2026-11-09-courtyard-blockout.md)。
+- 用简笔草图、分镜或截图红线快速搭建 Layout 时，读取 [references/rapid-sketch-layout.md](references/rapid-sketch-layout.md)，先定实景、插画或指定镜头的约束，用可编辑色块、剪影和少量关键姿势验证构图。红线按轮廓、路径及交汇前后逐条读；核心单体转正式资产时，再按用途检查三维导向和多视角。
 - 新构图保留前景、只重排既有背景建筑，或参考“类似感觉”而非严格位置：读取 [references/whitebox-blockout.md](references/whitebox-blockout.md) 中的既有场景重构图流程，联合检查地面关系、留白、纵深和建筑重叠；原布局与强匹配版本的 50% 中点仅是值得尝试的候选。
 - 固定主体匹配参考、换焦段保持取景，或撤销后恢复镜头/背景：读取 [references/whitebox-blockout.md](references/whitebox-blockout.md) 中的固定主体镜头流程，先理解原焦段与制作范围，识别正式/临时相机，以指定版本绝对值恢复；轮廓匹配与穿帮、视觉验收分别判断。
 - 工程提示路径未找到、打包资源失败或转换后仍报告缺图：读取 [references/missing-resource-diagnosis.md](references/missing-resource-diagnosis.md)，核对图片状态与实际引用链，区分场景使用者和伪用户保留数据；与 MaxToBlender 既有 Checker 记录对照，诊断与清理分别按本次范围执行。

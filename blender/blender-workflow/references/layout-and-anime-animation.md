@@ -5,6 +5,8 @@
 - 制作日式 3DCG「摄影一拍一 + 角色一拍二」动画或 MAD 风格运镜；
 - 需要保证动画曲线可由用户继续手调（禁止密集逐帧烘焙）。
 
+如果还在从简笔画选择构图或梳理人物路线，先用[快速 Layout](rapid-sketch-layout.md)定画面、空间和动作范围。
+
 > **前置社区技能装载**：修改工程或 K 帧前，按 [community-routing.md](community-routing.md) 装载 `blender-core` + `blender-animation`（需要打光或出图检查时补充 `blender-lighting-lookdev` / `blender-rendering`）。Blender 5.x 动作写入统一使用 slotted/layered actions（`anim_utils.action_ensure_channelbag_for_slot`）。
 
 ---
