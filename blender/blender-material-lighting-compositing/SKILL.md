@@ -1,6 +1,6 @@
 ---
 name: blender-material-lighting-compositing
-description: 在 Blender 中细化现有材质、搭建可拆改的颜色与数据通道、分析细节贴图用途与尺度，并迁移与机位相关的雾气或光学工具。适用于用户希望保留原效果并继续手动调节的 look-dev；不用于从零建模、自动选图或宣称完成风格复刻，色彩管理与合成仅按实际任务分流。
+description: 在 Blender 中细化现有材质、搭建可拆改的颜色与数据通道、生成贴图颜色选区、分析细节贴图用途与尺度，迁移与机位相关的雾气或光学工具，以及将 5.3 后期层恢复到 5.2 常规合成。适用于保留原效果并继续手动调节的 look-dev 与后期迁移；不用于从零建模或自动选图。
 ---
 
 # 材质灯光合成技能组
@@ -14,10 +14,12 @@ description: 在 Blender 中细化现有材质、搭建可拆改的颜色与数�
 | 当前任务 | 个人参考 | 按需技术专题 |
 | --- | --- | --- |
 | 基础材质细化、UV、贴图迁移与节点整理 | [材质层次与通道主轴](references/material-layering.md) | `blender-pbr-materials`；跨工程追加时补充 `blender-scene-setup`；实际修改 UV 时补充 `blender-retopology-uv` |
+| 从贴图颜色提取可调黑白选区，比较色相或完整 RGB | [颜色选区 Mask](references/color-selection-mask.md) | `blender-pbr-materials`；先明确色彩空间与距离含义 |
 | 常用细节资产包分析与机器交接 | [贴图分析提示词与数据契约](references/texture-pack-analysis-prompt.md) | 实际选图/接线时补充 `blender-pbr-materials` |
 | 材质复制、物体尺度不同或材质身份可能不匹配 | [材质、对象与尺度检查](references/material-fit-and-scale.md) | 先读有效现场与用户意图，不能只按名称分类 |
 | 镜头相关光学工具、Emission 雾气、补充光照向量 | [光学工具与机位迁移](references/optical-tools.md) | `blender-lighting-lookdev`；体积或气氛需要时补充 `blender-time-of-day` |
 | 色彩管理、渲染与合成修改 | 读取当前设置、有效节点和输出关系，再按本轮目标操作 | `blender-rendering` |
+| 5.3 后期层降版或从历史版本恢复合成 | [后期效果栈迁移](references/compositor-effects-migration.md) | `blender-rendering`；实际跨工程追加时补充 `blender-scene-setup` |
 | 学习用户风格，或重试本轮涉及的做法 | [基础实践与反例](references/2026-12-01-lookdev-foundation.md) | 只补充当前阶段所需内容 |
 
 专题的来源、下载和离线缓存读取方式见[社区分流](../blender-workflow/references/community-routing.md)。本技能维护个人差异，通用 API 与渲染知识从对应技术专题按需取得。
@@ -43,4 +45,6 @@ description: 在 Blender 中细化现有材质、搭建可拆改的颜色与数�
 
 可选的[材质细节脚本原型](scripts/README.md)提供颜色与多通道中性接入计划、逐层贴图混合、结构核对与冲突保护下的移除。当前多通道路线处理明确的 RGBA 来源，以及原 Normal Map 解码前的颜色输入；不承担自动视觉调色、UV 展开或光学工具部署。资产包分析提示词和示例只规定交接格式，真实素材仍待提供后分析。
 
-本组已沉淀基础材质组织、贴图迁移、木质 SSS 的一次指定接法，以及按机位部署 Emission 雾气的实践。合成部分已有技术专题入口，本轮仅只读观察过设置，个人合成操作基线仍待实际任务积累。后续按已发生的任务补充参考，再评估是否形成独立子技能。
+[颜色选区参考](references/color-selection-mask.md)另记录可独立交付的 Shader 组、环形色相距离、线性 RGB 距离与软硬边界；其证据限于 5.3 / Cycles 的代表色块，真实贴图效果由后续使用验证。
+
+本组已沉淀基础材质组织、贴图迁移、木质 SSS 的一次指定接法，以及按机位部署 Emission 雾气的实践；另已加入 5.3 后期效果栈到 5.2 的迁移与保存流程。迁移中的接口、依赖陷阱和用户停止视觉测试的范围见对应参考，不宣称正式画面或整个工程已经无损验收。

@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | 概念设计 | [concept-design-workflow](concept-design/concept-design-workflow/SKILL.md) | 概念设计协作总入口；已沉淀美术考究与图片选型偏好，预留氛围图、细节改进、概念脑洞联想模块，按后续实际任务逐步完善 |
 | Blender | [blender-workflow](blender/blender-workflow/SKILL.md) | 按需社区专题与个人场景保留；参考图白盒、静态帧构图与比例校正、Layout 稀疏贝塞尔与日式一拍二动画、角色素体与二次元五官分层形态键拟合及骨骼同步、已绑定素体的偏瘦/丰腴成套体型形态键、二次元网格头发参考分区与主团探索、工程性能分析、资源缺失排查、几何节点创建与效果诊断/迁移/简化、项目 NPR 双响应与法线、独立呼吸 NLA、骨骼风动与次级飘动、凹点/UV修形与实化穿插定位、已有角色权重体检与基础修补、多实例、资产入库与缩略图验证 |
-| Blender · 材质灯光合成 | [blender-material-lighting-compositing](blender/blender-material-lighting-compositing/SKILL.md) | 材质灯光合成技能组；已沉淀贴图优先、可拆改的通道主轴、通用工具组复用、按机位部署光学工具及脱敏实践；个人合成手法随实际任务积累 |
+| Blender · 材质灯光合成 | [blender-material-lighting-compositing](blender/blender-material-lighting-compositing/SKILL.md) | 材质灯光合成技能组；贴图优先、可拆改的通道主轴、通用工具组复用、按机位部署光学工具，以及 5.3 后期层到 5.2 常规合成的迁移与依赖处理 |
 | Blender | [blender-character-posing](blender/blender-character-posing/SKILL.md) | 按参考匹配相机、用骨架代理与关节投影核对大动作，适配控制器并分阶段检查手势与接触 |
 | Blender | [blender-addon-maintenance](blender/addon-development/SKILL.md) | 多人协作插件开发：模块边界、分支与留档；父子级世界变换/局部PSR、Sky/Sun目标联动，以及真实交互和撤销/重做验证；draw handler 叠加层的坐标系分路与截图量化验收 |
 | 3D 打印 | [3d-print-analysis](3dprinter/3d-print-analysis/SKILL.md) | 分析与优化打印：结合模型、切片、实物及过程定位问题；按需装载相关技能，打印导向建模经验留在 `3dprinter/` |
@@ -97,17 +97,17 @@ python blender/blender-workflow/scripts/prepare_community_skills.py --skills ble
 
 `blender-core` 自动加入；Agent 必须实际读取输出 JSON 的 `load_order`，不能将“已下载”当成“已加载”。默认使用系统临时缓存；可加 `--cache-dir` 指向仓库外的持久可写目录。重复使用校验缓存，无需联网；无网络且无完整缓存时会明确失败，不伪装装载成功。Blender/MCP 运行能力仍由当前机器或宿主提供。
 
-常见方向包括角色雕刻 `blender-sculpting`、角色绑定 `blender-character-rigging`、灯光 `blender-lighting-lookdev`、渲染 `blender-rendering`、材质 `blender-pbr-materials`、插件开发 `blender-addon-development` 等。完整分流与组合见 [社区技能分流表](blender/blender-workflow/references/community-routing.md)，经验归档和后续拆分条件见 [Blender 技能维护](blender/blender-workflow/references/skill-maintenance.md)。个人资产操作分为[节点提炼入库](blender/blender-workflow/references/asset-library.md)和[既有资产同步](blender/blender-workflow/references/asset-sync.md)，后者明确依赖检查、库内布局保留与驱动联动验证。既有场景的节点失效、效果迁移、界面简化和基础粒子改造另读[节点效果工作流](blender/blender-workflow/references/procedural-node-effects.md)；[天空、涟漪与粒子案例](blender/blender-workflow/references/2026-10-30-node-effects.md)保留本次证据及未解决的视觉/边界限制。缺少完整缓存或版本不适用时可继续独立只读查询，依赖缺失资料的修改/交付步骤暂停；筛选理由、其他候选和本机 50 项测试记录见 [来源与验证](blender/blender-workflow/references/community-sources.md)。
+常见方向包括角色雕刻 `blender-sculpting`、角色绑定 `blender-character-rigging`、灯光 `blender-lighting-lookdev`、渲染 `blender-rendering`、材质 `blender-pbr-materials`、插件开发 `blender-addon-development` 等。完整分流与组合见 [社区技能分流表](blender/blender-workflow/references/community-routing.md)，经验归档和后续拆分条件见 [Blender 技能维护](blender/blender-workflow/references/skill-maintenance.md)。个人资产操作分为[节点提炼入库](blender/blender-workflow/references/asset-library.md)和[既有资产同步](blender/blender-workflow/references/asset-sync.md)，后者明确依赖检查、库内布局保留与驱动联动验证。既有场景的节点失效、效果迁移、界面简化和基础粒子改造另读[节点效果工作流](blender/blender-workflow/references/procedural-node-effects.md)，六面固定/切变/缩放与距离接口见[Box 面控制形变](blender/blender-workflow/references/bbox-face-deformation.md)；[天空、涟漪与粒子案例](blender/blender-workflow/references/2026-10-30-node-effects.md)保留本次证据及未解决的视觉/边界限制。缺少完整缓存或版本不适用时可继续独立只读查询，依赖缺失资料的修改/交付步骤暂停；筛选理由、其他候选和本机 50 项测试记录见 [来源与验证](blender/blender-workflow/references/community-sources.md)。
 
 参考图白盒搭建与比例校正按 [白盒搭建流程](blender/blender-workflow/references/whitebox-blockout.md) 执行，静态帧优先检查主相机构成与镜头内可信度，以人物和建筑尺度为基准，允许为画面调整隐藏空间；实景或多视角还原按对应约束处理；[院落案例与二维概括探索](blender/blender-workflow/references/2026-11-09-courtyard-blockout.md) 区分已验证结果与尚未跑通的生图流程。
 
 二次元网格头发按[参考分区与主团流程](blender/blender-workflow/references/anime-mesh-hair.md)处理，区分原图观察、隐藏接入假设与旧模型保护条件；[高马尾探索案例](blender/blender-workflow/references/2026-11-19-anime-hair-exploration.md)保留 B1/A/B/C 的局部有效结果、失败反例及未验证路线。整体造型仍未达到满意效果，不能把几何检查通过当作成功还原。
 
-旗帜、布带等已有骨骼附件的风动与错拍按[骨骼次级运动](blender/blender-workflow/references/bone-secondary-motion.md)处理；移动局部凹点但要保留图案，或形变后出现实化穿插时，读取[变形中心与 UV](blender/blender-workflow/references/deformation-center-and-uv.md)。[旗帜与鼓皮脱敏探索](blender/blender-workflow/references/2026-12-02-flags-and-drum-exploration.md)记录局部有效结果、反例和未完成的视觉/面板验收。
+旗帜、布带等已有骨骼附件的风动与错拍按[骨骼次级运动](blender/blender-workflow/references/bone-secondary-motion.md)处理；需要物理惯性、碰撞或布条缓存重算时读[薄布条与形变烘焙](blender/blender-workflow/references/cloth-strips-and-baked-motion.md)，其中明确部分有效和未完成的视觉验收；移动局部凹点但要保留图案，或形变后出现实化穿插时，读取[变形中心与 UV](blender/blender-workflow/references/deformation-center-and-uv.md)。[旗帜与鼓皮脱敏探索](blender/blender-workflow/references/2026-12-02-flags-and-drum-exploration.md)记录局部有效结果、反例和未完成的视觉/面板验收。
 
 ### Blender 材质灯光合成
 
-[材质灯光合成技能组](blender/blender-material-lighting-compositing/SKILL.md)维护基础材质细化、可拆改的通道主轴、通用工具组复用，以及按机位理解和迁移光学工具。流程细节与[脱敏实践案例](blender/blender-material-lighting-compositing/references/2026-12-01-lookdev-foundation.md)按需读取，连接和社区装载继续沿用 Blender 总入口。当前合成部分仅建立技术分流，个人手法随真实任务补充。
+[材质灯光合成技能组](blender/blender-material-lighting-compositing/SKILL.md)维护基础材质细化、可拆改的通道主轴、通用工具组复用、按机位理解和迁移光学工具，以及[5.3 后期层降版迁移](blender/blender-material-lighting-compositing/references/compositor-effects-migration.md)。[贴图颜色选区](blender/blender-material-lighting-compositing/references/color-selection-mask.md)补充色相/完整颜色两种 Mask 及软硬边界；流程与[基础实践案例](blender/blender-material-lighting-compositing/references/2026-12-01-lookdev-foundation.md)按需读取，连接和社区装载继续沿用 Blender 总入口；迁移结构与保存结果、正式画面验收分别记录。
 
 ### 电脑使用与维修经验
 
@@ -189,7 +189,7 @@ Antigravity 的用户级自定义目录是 `~/.gemini/config/`。在 Windows 环
 - 保存用户当前调好的参数，让资产再次使用时有合理默认值。
 - 需要缩略图时，查看实际效果并验证图片已嵌入、已保存。
 - 工程卡顿分析先定位具体触发动作和实际求值分支，用对照测试支持结论；默认简报“问题位置、依据、大概原因、优先操作”，硬件和底层机制按追问展开。
-- 性能分析读取 [工程性能分析](blender/blender-workflow/references/project-performance.md)；创建或修改几何节点时另按 [节点效果工作流](blender/blender-workflow/references/procedural-node-effects.md) 检查高成本字段与烘焙输出边界。
+- 性能分析读取 [工程性能分析](blender/blender-workflow/references/project-performance.md)；撤销等待与视口统计不符时按需读 [Rendered 撤销探索](blender/blender-workflow/references/rendered-undo-exploration.md)。创建或修改几何节点时另按 [节点效果工作流](blender/blender-workflow/references/procedural-node-effects.md) 检查高成本字段与烘焙输出边界。
 
 这些是当前证据支持的需求；后续根据新的任务和明确反馈修订，不把一次性的参数或目录当成永久偏好。
 

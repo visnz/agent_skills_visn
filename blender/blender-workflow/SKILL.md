@@ -53,17 +53,19 @@ python scripts/prepare_community_skills.py --skills blender-scene-setup blender-
 ## 按任务选择流程
 
 - 普通场景查询或编辑：先读相关对象、材质、修改器等状态，再实施最小必要变更，按可观察结果验证。
-- 基础材质细化、贴图通道与节点整理、按机位部署或迁移雾气等光学工具，以及相关色彩管理与合成工作：进入[材质灯光合成技能组](../blender-material-lighting-compositing/SKILL.md)。该入口维护贴图优先、可拆改主轴和通用组复用等个人做法；本入口继续负责连接、现场保留与社区资料装载。
+- 基础材质细化、贴图通道与节点整理、按机位部署或迁移雾气等光学工具，以及相关色彩管理与合成工作：进入[材质灯光合成技能组](../blender-material-lighting-compositing/SKILL.md)。该入口维护贴图优先、可拆改主轴和通用组复用等个人做法；5.3 后期层降版或从历史恢复合成时，按需读其中的[效果栈迁移](../blender-material-lighting-compositing/references/compositor-effects-migration.md)。本入口继续负责连接、现场保留与社区资料装载。
 - 参考图白盒、Box 粗模、建筑与人物比例校正：读取 [references/whitebox-blockout.md](references/whitebox-blockout.md)，CG 静态帧以主相机构成与镜头内可信度优先，尺度作为基准，允许为构图调整隐藏空间；明确要求实景或多视角还原时保留相应尺寸约束。二维概括与三维搭建按用户当前阶段交付。案例证据及生图能力缺口见 [references/2026-11-09-courtyard-blockout.md](references/2026-11-09-courtyard-blockout.md)。
 - 新构图保留前景、只重排既有背景建筑，或参考“类似感觉”而非严格位置：读取 [references/whitebox-blockout.md](references/whitebox-blockout.md) 中的既有场景重构图流程，联合检查地面关系、留白、纵深和建筑重叠；原布局与强匹配版本的 50% 中点仅是值得尝试的候选。
 - 固定主体匹配参考、换焦段保持取景，或撤销后恢复镜头/背景：读取 [references/whitebox-blockout.md](references/whitebox-blockout.md) 中的固定主体镜头流程，先理解原焦段与制作范围，识别正式/临时相机，以指定版本绝对值恢复；轮廓匹配与穿帮、视觉验收分别判断。
 - 工程提示路径未找到、打包资源失败或转换后仍报告缺图：读取 [references/missing-resource-diagnosis.md](references/missing-resource-diagnosis.md)，核对图片状态与实际引用链，区分场景使用者和伪用户保留数据；与 MaxToBlender 既有 Checker 记录对照，诊断与清理分别按本次范围执行。
 - 工程卡顿、切换可见性延迟或节点求值慢：读取 [references/project-performance.md](references/project-performance.md)。从具体触发动作和当前有效分支做对照，区分实测与推测；简报定位、依据、可能原因和优先操作，硬件与底层细节按追问展开。
 - 创建或修改几何节点：按社区分流加载必要专题，并读取 [references/procedural-node-effects.md](references/procedural-node-effects.md) 中的高成本字段与烘焙输出要求；特别检查 Geometry Proximity 是否绕过 Bake 直通 Output Attributes。
+- 按 Box 六面固定 A、切变或缩放 B、拉伸面间距，或用空物体匹配控制范围：读取 [Box 面控制形变](references/bbox-face-deformation.md)，明确世界距离与 Box 方向、矩阵转换、单开关叠加预览和拓扑对应的验证范围。
 - 既有节点参数失效、效果迁移、几何/材质解耦、面板简化或基础粒子改造：读取 [references/procedural-node-effects.md](references/procedural-node-effects.md)，结合控制链、采样空间、接口映射与可恢复的视觉基线处理。
 - 用户常规三渲二双响应材质、风格化法线或 5.3 灯光节点：读取 [NPR 双响应基线与近期实践](references/npr-dual-response.md)，按现有信号链复用，区分原型和用户指定基线。
 - 可重新摆姿势的独立呼吸 NLA、Mixamo/Rigify 头肩起伏：读取 [呼吸参数层流程与验证](references/breathing-nla.md)，使用其中脚本与匹配窗口，保留基础 Action/NLA 和未插帧姿势。
 - 已有旗帜、布带、裙摆等骨骼附件的风动/次级飘动，或齐动、硬板感、噪波顿挫：按实际需要加载动画、绑定或模拟专题，并读取 [骨骼次级运动](references/bone-secondary-motion.md)；区分共同主运动与错拍小波动、确定性下垂与物理求解，按需读其中探索反例。
+- 动画附件上的薄布需要物理惯性/碰撞、固定端渐硬，或缩放后旧缓存脱离、出现贴住：读取 [薄布条与形变烘焙](references/cloth-strips-and-baked-motion.md)，按当前尺度建立 Pin 与代理，明确主运动和缓存所有权；其中保留局部有效及未完成的视觉验收，重试时先核对新增条件。
 - 移动凹点/局部控制顶点并保留贴图，或修形后出现穿插：读取 [变形中心与 UV](references/deformation-center-and-uv.md)；明确图案位置与 UV 数值的区别，分开变形/碰撞/缓存参考，按同帧修改器对照定位问题。
 - 已有角色的蒙皮体检、左右串动或关节权重修补：加载社区绑定专题并读取 [references/skin-weight-repair.md](references/skin-weight-repair.md)，先用隔离动作证实问题；Rigify 分段映射或旧修复路线重试时按该参考读取案例。
 - 已有绑定角色按参考图校准素体比例、局部体态融合、二次元五官/眼型睫毛与瞳距形态键拆分或同步关节控制器：加载社区雕刻、绑定、面部形态键与材质/渲染专题，并读取 [references/character-silhouette-fitting.md](references/character-silhouette-fitting.md)；先锁定参考图世界坐标、当前姿态逆蒙皮映射与用户已调滑块值，剥离二维遮挡并保证人体与眼窝解剖正确，五官阶段遵守眼内高光/半透明层零写入与细分皮肤正向 BVH 防穿模，必要时同步绑定层并重置 `StretchTo`。
