@@ -9,7 +9,7 @@
 - 请求头同时带 `Content-Type: application/json` 与 `Accept: application/json, text/event-stream`
 - 响应可能是普通 JSON，也可能是 SSE，逐行找 `data: ` 前缀再解析。两种都要处理，否则偶发解析失败。
 
-本次验证（2026-12-04，C4D 2026）：直接 POST `tools/call` 即可，不需要先 `initialize`、也不要求 `mcp-session-id`。换服务器版本后如果返回「需要会话」一类错误，再补 `initialize` 并从响应头取 `mcp-session-id` 带在后续请求上——这是待验证分支，不是本机已确认的行为。
+在 C4D 2026 与案例 MCP 的组合上，直接 POST `tools/call` 成功，无需 `initialize` 和 `mcp-session-id`。若其他版本返回会话相关错误，按现场服务的握手要求核对；该分支尚未在案例环境验证。
 
 ## 客户端登记
 
@@ -36,11 +36,11 @@ WorkBuddy 的登记位置是 `~/.workbuddy/mcp.json`：
 ```bash
 python scripts/c4d_call.py ping
 python scripts/c4d_call.py tools
-python scripts/c4d_call.py py 建模.py --timeout 120
-python scripts/c4d_call.py tool render_preview_image '{"output_path":"preview.png"}'
+python scripts/c4d_call.py --timeout 120 py 建模.py
+python scripts/c4d_call.py tool render_preview_image --args-file preview-args.json
 ```
 
-- 默认读 `~/.workbuddy/mcp.json` 的 `mcpServers.c4d`；找不到时用 `--url` / `--token` 传入。
+- 默认读 `~/.workbuddy/mcp.json` 的 `mcpServers.c4d`。配置的 token 只用于配置中的 URL；切换到其他 URL 后需要鉴权时显式提供 `--token`。重定向后不会转发鉴权头，使用服务的最终 MCP 地址。全局选项放在子命令前。
 - 数组、对象参数建议写入 UTF-8 JSON 文件用 `--args-file`，避免命令行引号被 shell 吃掉。
 - 退出码 2 表示工具返回 `isError`，输出里有原因。
 
@@ -58,7 +58,7 @@ python scripts/c4d_call.py tool render_preview_image '{"output_path":"preview.pn
 | 参数 | `get_entity_description`、`get_parameters`、`set_parameters`、`set_transform`、`get_transform`、`set_selection`、`get_selection` | 参数用 DescID，子通道写成 `903.1000` |
 | 网格 | `get_mesh`、`set_mesh`、`set_mesh_selection`、`send_modeling_command` | 建模操作优先走这里 |
 | 动画 | `set_keyframe`、`list_animation_tracks`、`get_keyframes`、`remove_keyframe`、`remove_animation_track`、`set_document_settings`、`get_document_settings` | 帧率与帧范围在文档设置里 |
-| 渲染 | `start_render`、`get_render_status`、`render_to_file_blocking`、`start_queued_render`、`stop_render`、`remove_queued_render`、`render_preview_image`、`capture_viewport` | `render_preview_image` 有缓存 |
+| 渲染 | `start_render`、`get_render_status`、`render_to_file_blocking`、`start_queued_render`、`stop_render`、`remove_queued_render`、`render_preview_image`、`capture_viewport` | 预览曾返回旧帧；按帧核对输出 |
 | 渲染设置 | `create_render_data`、`create_take`、`set_take_override` | 相机走 Take |
 | 资产 | `search_assets`、`insert_asset`、`list_plugins` | 资产库约 1.7 万条目；插件 3629 个 |
 | 节点/材质 | `get_shader_tree`、`set_material_surface`、`apply_node_material_graph`、`apply_xpresso_graph`、`list_graph_nodes`、`set_graph_port` | 节点空间随渲染器 |
@@ -77,11 +77,11 @@ Get-Process | Where-Object { $_.ProcessName -like '*Cinema*' } |
 
 `Responding=False` 且持续数分钟不恢复时，只能结束进程并重启 C4D——**未保存内容会丢**，所以结构性操作前必须先 `save_document`。
 
-本次触发原因：把 `skin.InsertUnder(canopy)` 写成了反的层级操作，主线程挂住。教训不是「永远不要调这个 API」，而是：
+历史上调整 Skin 和伞面层级后，C4D 主线程挂起。旧记录对操作方向的描述有冲突，无法据此确定触发原因。SDK 语义为 `child.InsertUnder(parent)`，可用 `GetUp()` 核对。
 
 - 层级调整这类结构操作，先在**临时小场景**验证方向，再对正式场景批量执行。
-- 批量循环里每一步之间给用户留检查点，不要一次跑完 11 个对象。
+- 批量改动前先做小样本检查，涉及用户现场时在可恢复的阶段留检查点。
 
 ## 渲染器
 
-用户明确要求基础 Standard 渲染器，不要擅自换 Redshift。渲染路径：`RenderDocument` + `BaseBitmap`，或直接用适配器的 `start_render` / `render_to_file_blocking`。分辨率、帧率、帧范围写在渲染设置里，交付时如实报出实际值。
+雨伞案例使用用户指定的 Standard 渲染器。可用 `RenderDocument` + `BaseBitmap`，也可按适配器实际工具选择 `start_render` / `render_to_file_blocking`。交付时如实记录渲染器、分辨率、帧率与帧范围。

@@ -9,17 +9,17 @@ description: 通过本机 C4D MCP（HTTP + exec_python）操作用户正在运�
 
 ## 能力边界（先读）
 
-- 操作通道是 MCP 的 `exec_python`：代码在 C4D **主线程**执行，等同于在 GUI 里跑脚本。它很强但没有隔离——死循环、超大循环、结构性层级操作都可能让 C4D 无响应，只能强杀重启，未保存的改动全部丢失（本机已因层级顺序写反、域对象类型错塞各崩过一次）。
+- `exec_python` 在 C4D 主线程运行。死循环、过大的批处理或错误的结构操作可能让界面无响应；重启会丢失未保存改动。历史案例记录了层级操作后挂起和域对象误入层容器后崩溃。
 - 因此原则是**小步、可回滚、先保存**：一次调用只做一件事；结构性改动前先 `save_document`；不确定的 API 先用最小场景验证，再放到正式场景。
-- 渲染默认走基础 Standard 渲染器（`RenderDocument` + `BaseBitmap`），除非用户明确要求 Redshift。
+- 沿用现场或用户指定的渲染器。已记录的白模和雨伞案例使用 Standard，可作为同类预验的参考。
 - **优先用原生工具**（`create_entity`、`move_in_hierarchy`、`set_parameters`、`set_keyframe`、`get_mesh` 等），`exec_python` 只用于原生工具覆盖不到的部分。原生工具自带撤销分组和参数校验，裸写 Python 一旦写错没有回退。
 - 不能替用户判断艺术效果。形态、镜头、色彩以用户看到的截图为准；自己说「应该对了」不算验证。
 
 ## 连接
 
 1. 当前会话有 `c4d` 原生工具就直接用；没有则用 [scripts/c4d_call.py](scripts/c4d_call.py) 走同一 HTTP 接口，先跑 `python scripts/c4d_call.py ping`。
-2. 端口和 token 属于现场参数，**不写死**：默认从 `~/.workbuddy/mcp.json` 的 `mcpServers.c4d` 读取 `url` 与 `headers.Authorization`，可用 `--url` / `--token` 覆盖。用户换端口时按给的值。
-3. 返回 401 是 token 不对；连接被拒是 C4D 没开或插件没启动。C4D 重启后端口可能变化，重新读一次，不沿用旧值。
+2. 默认从 `~/.workbuddy/mcp.json` 的 `mcpServers.c4d` 读取端点和凭据。用 `--url` 切换端点时，按目标端点显式提供所需的 `--token`。
+3. 遇到 401，核对端点、鉴权配置和凭据是否匹配；连接被拒时先检查 C4D、插件和当前端口。
 4. 原生工具需要在连接器页点「信任」才会注入，只写了 `mcp.json` 不算接通。本会话没有注入工具时用脚本回退，不要假装已经有工具。
 5. 鉴权、会话、卡死恢复与脚本用法见 [MCP 连接与故障](references/mcp-connection.md)。
 
@@ -49,9 +49,9 @@ description: 通过本机 C4D MCP（HTTP + exec_python）操作用户正在运�
    doc.ExecutePasses(None, True, True, True, c4d.BUILDFLAGS_NONE)
    print(json.dumps(result))            # 不 InsertBaseDocument，自动丢弃
    ```
-   验证效果器是否生效，读克隆矩阵比渲染快 10 倍：`cloner.GetCache()` 遍历子对象取 `GetMg().v1.GetLength()`。
+   测缩放效果时，可从 `cloner.GetCache()` 遍历子对象并读取 `GetMg().v1.GetLength()`。视觉表现再用代表帧核对。
 
-3. **定架构**。拆分 `build.py`（只建场景）/ `anim.py`（只做关键帧）/ `render.py`（只渲帧）/ `diag.py`（只读数值），各自**幂等**。不要「复制上一版改几行」——本次 v3→v6 一路复制，脚本从 6.3KB 涨到 10.3KB，临时 hack 层层叠加。
+3. **定架构**。多轮复刻可把建场景、关键帧、渲染和只读诊断分成可独立重跑的脚本。麻将墙案例记录了复制旧脚本对配置与调试的影响。
 
 ### 执行步骤
 
@@ -64,19 +64,19 @@ description: 通过本机 C4D MCP（HTTP + exec_python）操作用户正在运�
 
 ## 容易翻车的点
 
-- **`render_preview_image` 有缓存**，会返回上一帧。要确认当前画面必须走 `start_render` + `get_render_status` 轮询。
-- **变形器必须是网格的子级**（`mesh.InsertUnder(deformer)`）。顺序反了不生效；本机把顺序写反时直接把 C4D 卡死。
-- **渲染数据走 Take 相机**：只设活动对象不生效，要 `td.GetMainTake().SetCamera(cam)`。
-- **`c4d.BaseObject(id)` 直接建的对象**不走菜单初始化，渲染可见性（参数 `902`）可能是关的，需要显式打开，或改走适配器的 `create_entity`。
-- **渲染会把文档时间停在被渲染帧**。之后的脚本若以「当前位置」为基准，就会污染动画基准——基准位姿先固化到 JSON，脚本写成幂等。
+- **预览与目标帧对不上时**，检查当前帧和输出。历史案例中 `render_preview_image` 返回了旧帧，改用 `start_render` 轮询并打开产出的图像后完成核对。
+- **层级**。网格需要作为父级时，用 `deformer.InsertUnder(mesh)`，用 `deformer.GetUp() == mesh` 核对，再采样变形结果。
+- **相机**。确认当前 Take 的相机和实际出图视角，尤其是在多相机或 Take 覆盖的文档里。
+- **可见性**。视口与渲染状态分别处理，使用 `SetEditorMode()` 和 `SetRenderMode()` 搭配 `c4d.MODE_ON` / `MODE_OFF` / `MODE_UNDEF`。缺物体时同时检查父级、Take 和实际出图。
+- **渲染后的文档时间**可能停在被渲染帧。动画脚本需要重跑时，先校验当前时间和基准位姿；案例使用独立 JSON 固化基准。
 - 多边形绕序反了 → 法线朝内 → 渲染发黑。建完面统一检查/定向法线。
-- 布料模拟（`Ocloth`）会压塌薄壳模型，Cloth 标签残留还会覆盖变形缓存。不需要模拟就别挂。
+- 雨伞案例的薄壳在布料模拟下被压塌。切换路线后，检查旧模拟对象和标签是否仍在参与求值。
 
 ### 三条判断规则（比具体参数更重要）
 
-- **「绕过类型检查」= 立即停止。** 任何 `try/except` 吞掉构造失败、或把 A 类型塞进 B 类型容器的写法，都会在求值时段错误。2026-12-05 就是这样把 C4D 搞崩的（`FieldLayer` 构造失败 → 塞 `FieldObject` 进去 → 崩溃，未保存改动全丢）。这不是「再调调参数」的问题，是内存布局不兼容。
-- **同一个问题修到第三次还没根治 = 方案选错了。** 麻将墙的「洞缘红缝」修了三轮（加 gap / 归零旋转 / 加厚牌），真实根因是「位移衰减必然产生渐进后退，投影变小必然露缝」——缝是方案的必然结果，不是 bug。这时候该换方案，不是继续调参。
-- **`有/没有` 归几何，`多少` 归效果器。** 需要硬边的东西（洞、切口、遮罩）不要交给效果器——Formula 表达式只支持四则运算，`pow` / `^` / `**` 全部不可用，最高只能写 `1/(1+q)` 这种平缓衰减。也不要指望 Cloner 的 Object 模式（Python 侧配不出来，实测克隆数恒为 0）。要硬边就用**独立对象池**（洞内 `902=1` 隐藏）或**整体网格**（洞内不生成面），实测矩阵见要点文档。
+- **容器类型不匹配时停止。** 球形域对象构造为层失败后曾被直接塞入层列表，随后 C4D 在求值时崩溃。先用合法的链接层做最小验证。
+- **同一症状反复出现且缺少新证据时，重新核对假设。** 麻将墙曾调整间距、旋转和厚度，仍保留渐退隧道的形态。回看参考动作和投影关系，再决定要测的机制。
+- **按目标测试载体。** 连续群体变换可参考 Plain + Spherical Field 的保存重开验证。需要硬边时先用小样本验证边界、逐元素变换和时间行为；独立对象池是麻将墙的待测候选。历史 Formula 与 Cloner 试验见案例。
 
 已验证的参数 ID、代码片段与失败现象见 [C4D Python 要点](references/c4d-python-notes.md)。
 
@@ -88,6 +88,6 @@ description: 通过本机 C4D MCP（HTTP + exec_python）操作用户正在运�
 
 遇到同类问题时按需读取案例。
 
-- [雨伞案例（2026-12-04）](references/2026-12-04-umbrella-case.md)：参考视频复刻、变形器不生效、渲染全黑、蒙皮形变为零。
-- [麻将墙开洞案例（2026-12-05）](references/2026-12-05-mahjong-wall-case.md)保留硬边开洞的失败路线、未完成方案和排查证据。
-- [俯拍麻将收拢案例（2026-12-05）](references/2026-12-05-mahjong-gather-case.md)适用于白模动画复刻、群体波峰与重点翻牌分工，以及保存重开后效果器归零的排查。
+- [雨伞案例](references/umbrella-animation-case.md)用于查询渲染全黑、变形器求值和蒙皮形变为零的记录。
+- [麻将墙开洞案例](references/mahjong-wall-case.md)保留硬边开洞的失败路线、未实施方案和排查证据。
+- [俯拍麻将收拢案例](references/mahjong-gather-case.md)适用于白模动画复刻、群体波峰与重点翻牌分工，以及保存重开后效果器归零的排查。

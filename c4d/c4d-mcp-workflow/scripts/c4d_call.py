@@ -5,10 +5,10 @@
 
     python c4d_call.py ping
     python c4d_call.py tools
-    python c4d_call.py py 建模.py --timeout 120
+    python c4d_call.py --timeout 120 py 建模.py
     python c4d_call.py tool render_preview_image --args-file args.json
 
-默认读取 ~/.workbuddy/mcp.json 的 mcpServers.c4d；找不到时用 --url / --token。
+默认读取 ~/.workbuddy/mcp.json 的 mcpServers.c4d；切换到其他 URL 时按需显式指定 --token。
 数组、对象参数建议写进 UTF-8 JSON 文件用 --args-file，避免 shell 吃掉引号。
 """
 from __future__ import annotations
@@ -57,9 +57,9 @@ class Client:
             "Content-Type": "application/json",
             "Accept": "application/json, text/event-stream",
         }
-        if self.token:
-            headers["Authorization"] = "Bearer " + self.token
         req = urllib.request.Request(self.url, data=body, method="POST", headers=headers)
+        if self.token:
+            req.add_unredirected_header("Authorization", "Bearer " + self.token)
         with urllib.request.urlopen(req, timeout=self.timeout) as resp:
             raw = resp.read().decode("utf-8", "replace")
         # 响应可能是 SSE，逐行找 data:
@@ -106,8 +106,11 @@ def main() -> int:
     args = ap.parse_args()
 
     conf = load_config(args.config, args.server)
-    url = args.url or conf.get("url") or ""
-    token = args.token if args.token is not None else conf.get("token", "")
+    configured_url = conf.get("url", "")
+    url = args.url or configured_url
+    token = args.token
+    if token is None:
+        token = conf.get("token", "") if url == configured_url else ""
     if not url:
         print("没有端点：%s 里找不到 mcpServers.%s.url，也没有 --url" % (args.config, args.server),
               file=sys.stderr)

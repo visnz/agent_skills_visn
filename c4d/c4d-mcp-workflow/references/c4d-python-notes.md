@@ -1,6 +1,6 @@
 # C4D Python 要点（本机验证）
 
-以下内容是 2026-12-04 至 2026-12-05 在 C4D 2026 + 本机 MCP 上实际跑过并观察到结果的写法。**参数名与常量以现场 `dir()` / `list_tools` 为准**；标「未验证」的部分没有跑通，不要当成可用能力。
+记录来自 C4D 2026 与本机 MCP 的少量案例，分别标注了观察、对照和待验证方案。参数名与常量以现场 SDK、`dir()` 和 `list_tools` 为准。
 
 > 略过历史硬边案例时，可直接查 [MoGraph 原生域的构造与保存重开](#mograph-原生域的构造与保存重开)。历史测试关注指定场景与写法。
 
@@ -30,15 +30,19 @@ po.Message(c4d.MSG_UPDATE)
 
 ## 对象层级
 
-- **变形器必须是网格的子级**：`mesh.InsertUnder(deformer)`。写成 `deformer.InsertUnder(mesh)` 不生效——本机这样写时直接把 C4D 主线程挂死，只能强杀。
+- 把变形器挂为网格子级时，使用 `deformer.InsertUnder(mesh)`，再确认 `deformer.GetUp() == mesh`。Skin 和 Bend 示例均遵循这个方向。历史挂起的触发条件未独立复验。见 [Maxon GeListNode SDK](https://developers.maxon.net/docs/py/2026_1_0/modules/c4d/C4DAtom/GeListNode/index.html#c4d.GeListNode.InsertUnder)。
 - 父级决定坐标空间。关节、变形器、网格混在一层时，先确认每个对象的父级和 `GetMg()`，不要凭名字猜。
 
 ## 渲染可见性
 
-`c4d.BaseObject(c4d.Oxxx)` 直接创建的对象没有走菜单初始化，渲染可见性参数 **`902`** 可能是 `2`（关闭），于是「视口能看到、渲染是空的」。
+视口和渲染是两套状态。用 `SetEditorMode()` 和 `SetRenderMode()` 分别设定。`c4d.MODE_ON` 强制启用，`c4d.MODE_OFF` 强制停用，`c4d.MODE_UNDEF` 按父级状态决定，默认启用。
 
-- 修法一：显式 `obj[902] = 1`。
-- 修法二：改用适配器的 `create_entity`，走菜单路径创建，初始化完整。
+```python
+obj.SetEditorMode(c4d.MODE_ON)
+obj.SetRenderMode(c4d.MODE_ON)
+```
+
+脚本创建的对象曾在视口可见但未出现在图像中，旧记录对数值状态的解读有冲突。排查时读 `GetEditorMode()`、`GetRenderMode()`，检查父级、当前 Take 的覆盖和输出帧。可在空文档用父子对象分别切换三个命名状态，比较视口和单帧渲染。使用适配器 `create_entity` 创建同类对象也可作对照。见 [Maxon BaseObject SDK](https://developers.maxon.net/docs/py/2026_1_0/modules/c4d/C4DAtom/GeListNode/BaseList2D/BaseObject/index.html#c4d.BaseObject.SetRenderMode)。
 
 ## 相机
 
@@ -52,16 +56,18 @@ cam.SetMg(c4d.Matrix(off=pos, v1=right, v2=up, v3=forward))
 
 ## 渲染数据与 Take
 
-渲染走的是 Take 相机，不是活动对象：
+先读取当前 Take 的有效相机和渲染设置。需要改镜头时，在本次目标 Take 上设置相机，再用代表帧核对；当前对象选择仅用于编辑。
 
 ```python
-td = doc.GetActiveRenderData()
-td[c4d.RDATA_XRES] = 1280
-td[c4d.RDATA_YRES] = 720
-doc.GetMainTake().SetCamera(cam)   # 只 SetActiveObject 不生效
+take_data = doc.GetTakeData()
+take = take_data.GetCurrentTake()
+camera, camera_take = take.GetEffectiveCamera(take_data)
+render_data, render_data_take = take.GetEffectiveRenderData(take_data)
+# 已获授权且 cam 为目标相机时
+take.SetCamera(take_data, cam)
 ```
 
-渲染后**文档时间停在被渲染的那一帧**。后续脚本若以「对象当前位置」为基准写关键帧，就会把基准污染成末帧位姿。做法：基准位姿先固化到 JSON，动画脚本读 JSON 并做成幂等（重复跑结果一致）。
+如需改分辨率，再核对 `render_data_take`，避免误改被多个 Take 继承的设置。见 [Maxon BaseTake SDK](https://developers.maxon.net/docs/py/2026_1_0/modules/c4d.modules/takesystem/BaseTake/index.html#c4d.modules.takesystem.BaseTake.SetCamera)。
 
 ## 渐变天空
 
@@ -88,29 +94,22 @@ m.Message(c4d.MSG_UPDATE)                  # 关键：刷新
 
 节点字典的键是 **`col` / `brightness` / `pos` / `bias`**（不是 `color` / `position`）。改完立刻重读一次 `GetKnot` 校验，别只看脚本没抛异常。
 
-## 颜色管理：ACES 会让一切发灰（本机 2026-12-04 实测）
+## 颜色管理与半透明材质（雨伞案例）
 
-这是本次复刻「怎么调都发白」的真正根因，优先级高于任何材质参数。
+Standard 场景中观察到出图发灰、浅色偏白。文档报告渲染空间为 ACEScg，下面的赋值没有改变所报告的渲染空间。颜色空间、视图变换、光照和材质通道当时没有逐一做对照。
 
 ```python
-doc[c4d.DOCUMENT_CURRENT_RENDER_COLORSPACE]   # → "Current Render Space: ACEScg"
-doc[c4d.DOCUMENT_LINEARWORKFLOW]              # → 1
+doc[c4d.DOCUMENT_CURRENT_RENDER_COLORSPACE]   # 当次报告 ACEScg
+doc[c4d.DOCUMENT_LINEARWORKFLOW]              # 当次为 1
+doc[c4d.DOCUMENT_COLORPROFILE] = c4d.DOCUMENT_COLORPROFILE_SRGB
 ```
 
-工程默认渲染空间是 **ACEScg**。后果：
+在当次灯光、曝光与输出配置下，降低基色亮度后获得了以下像素样本。换场景时固定相机、曝光和视图变换，按需逐项比较材质通道与亮度。
 
-- 材质里填的 sRGB 感观值（如 `0.45,0.38,0.84` 的紫）在 ACES 下被当线性值，再经 tonemap 输出，**高光滚降时强烈去饱和**，深色变淡、亮色变白。
-- 于是「把颜色调得更鲜艳」完全没用——越亮越白。
-- `doc[c4d.DOCUMENT_COLORPROFILE] = c4d.DOCUMENT_COLORPROFILE_SRGB` **赋值成功但不生效**，渲染空间仍报 ACEScg（由 OCIO 设置控制）。
-
-**可用的应对**：不要试图改色彩空间，直接按 ACES 的反向特性给值——**基色压到很暗**（约 sRGB 的 1/10 量级），让最终落点停在中间调：
-
-| 目标外观 | 建议写入的基色 | 渲染结果 |
+| 目标外观 | 当次基色 | 渲染样本 |
 | --- | --- | --- |
 | 中饱和蓝紫 | `0.010, 0.070, 0.360` | ≈ `(85, 100, 165)` |
 | 淡雅浅紫 | `0.10, 0.09, 0.40` | ≈ `(180, 175, 215)` |
-
-判断依据永远是**渲染后取像素值**，不是看材质面板：
 
 ```python
 from PIL import Image
@@ -118,13 +117,8 @@ im = Image.open(path).convert("RGB")
 im.getpixel((x, y))
 ```
 
-## 半透明材质的三个坑（本机实测，逐条都让画面偏色）
-
-1. **透明度颜色 `MATERIAL_TRANSPARENCY_COLOR`** 默认不是白，而是带紫的（本机 Film_A 是 `0.5,0.36,0.78`）。它给**透过去的背景**上色，于是整个画面泛紫、红通道被抬高。要中性就把三通道设到接近 1：`c4d.Vector(0.95,0.97,1.00)`。这条比基色影响更大，先查它。
-2. **发光通道（luminance）会压过基色**。同时开 color + luminance 时，luminance 是自发光，叠在被天空照亮的漫反射上，直接把材质打爆成白。做半透明薄膜时**关掉 luminance**（`MATERIAL_USE_LUMINANCE = 0`），只留 color + transparency。
-3. **反射亮度 `2501`** 会给整片表面加一层白色高光。做哑光薄膜设 0 或关反射通道。
-
-顺序：先关 luminance / reflection，再把 transparency color 归白，最后才调基色。反过来调会一直「改不动」。
+- 当次薄膜材质的 `MATERIAL_TRANSPARENCY_COLOR` 为偏紫的 `(0.5, 0.36, 0.78)`。需要近中性的透射时，尝试接近白色的 `c4d.Vector(0.95, 0.97, 1.00)` 后，背景偏紫减轻。
+- 发光和反射较强时样本变浅。该次关闭发光（`MATERIAL_USE_LUMINANCE`）和反射（亮度参数 `2501`），再调透射颜色和基色。其他薄膜外观按目标保留需要的反射或发光。
 
 ## 材质参数 ID（本次脚本使用）
 
@@ -163,7 +157,7 @@ mesh.InsertTag(tag)
 tag.SetAllHighlevelData(weights)
 ```
 
-### 本机未跑通（2026-12-04，待复验）
+### Skin 最小场景未跑通（待复验）
 
 单平面 + 两根关节的最小场景里，以下全部满足时**渲染与变形缓存仍为零**：
 
@@ -210,19 +204,19 @@ key["key"].SetValue(curve, value)
 
 C4D 2026 **已无 Soft Body**，软体改走布料：`Ocloth` 对象 + `Tcloth` 标签 + `Osimulationscene`。
 
-- 布料模拟会把薄壳（伞面这类单层曲面）压塌，不是参数没调好，是薄壳不适合直接模拟。
-- Cloth 标签（类型 `100004020`）残留会**覆盖变形缓存**，让别的变形器看起来「不生效」。不需要模拟时把对象和标签一起删掉，别只禁用。
+- 雨伞案例尝试布料模拟后，单层伞面被压塌。改变壳体结构、约束或模拟配置后需重新验证。
+- 该场景中残留的 Cloth 标签（类型 `100004020`）仍参与求值。切换方案时检查对象、标签和缓存，并按场景需求处理。
 
 ## 渲染取帧
 
-- `render_preview_image` **有缓存**，会返回上一帧，不能用来确认当前画面。
-- 要确认当前画面：`start_render` 启动，轮询 `get_render_status` 到结束，再读文件。
-- **`start_render` 的 `output_path` 必须是绝对路径**。传相对路径（如 `camA.png`）时返回 `state: finished` 但 `file_written: false`，文件根本不存在——看起来像「渲染很快」，实际什么都没出。
+- `render_preview_image` 曾返回旧帧。先核对当前帧与预览内容；有疑问时换用能核实帧号和文件的渲染路径。
+- 使用 `start_render` 时，可轮询 `get_render_status` 到结束，核对 `file_written` 后解码输出文件。
+- 在案例适配器中，相对 `output_path` 返回 `finished` 和 `file_written: false`。当时使用现场解析后的绝对路径恢复出帧。
 - 批量出帧：`start_queued_render`（渲染队列，独立线程，C4D 保持可用，后续编辑不影响已排队的任务）。出图落在 `output_directory` + `output_base`，文件名补零到 4 位。
 - 队列任务按 `RDATA_PATH` / `RDATA_FRAMEFROM` / `RDATA_FRAMETO` 走，先用脚本把这三项写好再 `save_document`，然后提交队列。
 - 合成 mp4 用 ffmpeg，帧率与参考视频一致。
 
-**同一个脚本里连续多次 `RenderDocument` 会出坏图**（第二次起画面出现色块/残影，不报错）。所以「建场景 + 校准 + 批量出帧」不能放在一次调用里：
+**连续多次 `RenderDocument` 在当次场景产生色块或残影。** 将场景构建、校准和批量渲染分开，并按帧重新求值后完成出片。
 
 - 建场景脚本只渲 **1 张**用于校准构图，然后 `save_document`
 - 批量出帧交给独立脚本（`render_seq_*.py` 一类），每帧之间重新 `ExecutePasses`
@@ -235,15 +229,15 @@ C4D 2026 **已无 Soft Body**，软体改走布料：`Ocloth` 对象 + `Tcloth` 
 - 参考是低角度仰拍、伞占画面高度 40–70% 的近景；第一版相机在 1000 单位外，伞只占 10%，怎么调材质都不像。
 - 判断方法：量「伞面在画面里的高度占比」，反推相机距离。720×1280 + FOV 46° 时，画幅竖直覆盖 ≈ `0.85 × 距离`，要伞（宽 113 单位）占 60% 就约需 250 单位距离。
 - 现场经验：本机 11 把伞散布在 1000 单位范围里，相机移到距最近伞约 340 单位、朝上仰 20–25° 时，才同时得到「前景大伞 + 远景小伞」的层次。
-- 顺序固定为：**先定镜头渲一帧 → 看构图 → 再调材质**。反过来一定白做。
+- 构图影响主体占比时，先做单帧校准，再判断材质改动的效果。
 
-## MoGraph 克隆器 + 效果器（麻将墙案例，2026-12-05）
+## MoGraph 克隆器与效果器（麻将墙案例）
 
 四个坑，每一个都会让渲染结果完全不对，而且都不报错。
 
-**1. `902` 不是「开」，是渲染器可见性**
+**1. 渲染成功时仍需检查对象可见性**
 
-`ID_BASEOBJECT_VISIBILITY_RENDER` = 902，枚举 `0=On / 1=Off / 2=Default`（901 是视口可见性，同样枚举）。习惯性写 `op[902] = 1` 以为是「打开」，实际是把对象对渲染器关掉了——整面墙渲染出来全黑，`RenderDocument` 却返回 `RENDERRESULT_OK`。要么写 0，要么干脆不写（默认 2）。
+麻将墙曾输出全黑画面，同时 `RenderDocument` 返回 `RENDERRESULT_OK`。复查时用上文的命名状态检查视口与渲染开关，确认对象在输出帧中出现。
 
 **2. 克隆器的多个子对象 = 多个克隆槽位，不是一组**
 
@@ -251,22 +245,22 @@ C4D 2026 **已无 Soft Body**，软体改走布料：`Ocloth` 对象 + `Tcloth` 
 
 验证方式：`len(cloner.GetCache() 子对象数) == count.x * count.y`。
 
-**3. Formula 效果器的缩放通道默认是开的，值是 (0,0,0)**
+**3. 群体变换只需位移时，检查缩放通道**
 
-`1011 S` 的值为 `(0,0,0)` 且 `1061 S_on = 1`，不显式关掉的话每个克隆被缩到零，画面只剩每个位置一个高光点。必须写：
+当次 Formula 的缩放通道已开启，部分配置下克隆缩成高光点。纯位移对照可先关闭缩放通道，再用读数检查位移；使用标量或向量缩放时还应核对 `1017` 的模式。示例为当前场景使用的参数：
 
 ```python
 eff[1011] = c4d.Vector(1, 1, 1)
 eff[1061] = False
 ```
 
-Random 效果器同理，两个都要关。
+同一场景还使用了 Random，复查时也检查其缩放通道。
 
-**4. `px / py / pz` 就是逐克隆坐标（这条早先记错过，2026-12-05 更正）**
+**4. `px / py` 的逐克隆坐标对照**
 
 5×5 网格实测 `1/(1+(px*px+py*py)/10000)`：中心克隆缩放 **2.0**、中环 **1.0**、外圈 **0.4**——px/py 确实是每个克隆的位置，可以直接做径向衰减。
 
-早先的记录写「没有逐克隆坐标，只有 `id`」，那是误判：当时那条表达式大概率超了 64 字符、静默返回 0，看起来像「所有克隆拿到同一个值」。
+早先曾把无变化读成「没有逐克隆坐标」。这个解释被上述样本推翻；原表达式为什么没有变化未独立定位。
 
 `id`（0..N-1，按克隆顺序）同样可用，做时序波纹更方便：
 
@@ -308,14 +302,14 @@ generator[c4d.ID_MG_MOTIONGENERATOR_EFFECTORLIST] = links
 
 **持久化验收**。在最小场景先布置域内、过渡带和域外的对象。在正在构建的文档中测一次，再保存并从磁盘加载副本，选相同帧执行 `ExecutePasses`。比较 `mograph.GeGetMoData(generator).GetArray(c4d.MODATA_MATRIX)` 的位移或角度，并用副本暂时关闭效果器确认基线。若场景有移动域，再抽查起、中、末帧的域位置和克隆矩阵。仅看到效果器和域链接回读正常时，仍需确认实际变换。
 
-本机曾出现 Plain 和 Formula 的即时变换正常，保存重开后数值全部归零。加 `MSG_MENUPREPARE` 后，实际镜头的 Plain + Spherical 链路重开仍得到最大抬升 `3.65 cm`，关闭效果器后抬升归零。修复后的 Formula 未独立做保存重开复测。见 [俯拍麻将收拢案例](2026-12-05-mahjong-gather-case.md) 和 [Maxon MoGraph Python SDK](https://developers.maxon.net/docs/py/2026_1_0/modules/c4d.modules/mograph/index.html)。
+本机曾出现 Plain 和 Formula 的即时变换正常，保存重开后数值全部归零。加 `MSG_MENUPREPARE` 后，实际镜头的 Plain + Spherical 链路重开仍得到最大抬升 `3.65 cm`，关闭效果器后抬升归零。修复后的 Formula 未独立做保存重开复测。见 [俯拍麻将收拢案例](mahjong-gather-case.md) 和 [Maxon MoGraph Python SDK](https://developers.maxon.net/docs/py/2026_1_0/modules/c4d.modules/mograph/index.html)。
 
 
-## 麻将墙 v7：开洞与「修缝」踩到的五个硬约束
+## 麻将墙 v7 的开洞与修缝记录
 
-**1. Formula 效果器的表达式有 64 字符硬限制**
+**1. Formula 表达式的静默失败**
 
-超过就**静默失败、返回 0**，不报错。判断方法：把表达式换成常量 `"1"` 看效果是否正常，再逐段加长定位。`1/(1+q)/(1+q)` 这种 57 字符的写法可以过，`(1/(1+q))*(1/(1+q))` 61 字符就不行。想做高阶衰减必须把变量名压到最短。
+当次样本中，展开后的 `1/(1+q)/(1+q)` 可用，原记录长度 57 字符；乘法版本记为 61 字符且失败。存在长度、语法和嵌套的混杂变量，64 字符上限未单独验证。可用常量 `"1"` 对照，再逐项改变表达式。
 
 **2. 缩放通道的 S 是「增量」，不是「目标值」**
 
@@ -323,56 +317,56 @@ generator[c4d.ID_MG_MOTIONGENERATOR_EFFECTORLIST] = links
 - `1017 = True`（默认，标量模式）：用 `1018 Scale`，行为是覆盖
 - `1017 = False`（向量模式）：用 `1011 S`，行为是叠加增量
 
-验证方式：读克隆矩阵 `GetMg().v1.GetLength()`，比渲染快得多。
+验证方式为读取克隆矩阵 `GetMg().v1.GetLength()`。
 
 **3. `Min/Max`（1001/1002）不是截断，但会吃掉负值**
 
-默认 `[0,1]`。位移表达式如果输出负数，会被截成 0 而完全失效。写带符号的位移时务必设 `1001 = 1000`、`1002 = -1000`。
+当次默认范围为 `[0,1]`，负位移输入被压为 0。需要双向位移时，按预期输出设定范围并检查正负样本。当次使用 `1001 = 1000`、`1002 = -1000` 排查。
 
-**4. 纯色背景只能用 `Obackground`**
+**4. Standard 场景中纯色背景的对照**
 
-实体背板（cube/plane）在标准渲染器里会被面光打爆：0.03 的红色渲染出来是 241 白，0.0003 还是 247。ACES 色调映射把高亮区的颜色全压成白。
-- `Obackground` 不受光照，材质 color 直接输出（0.30 红 → 143,0,12 深红）
-- `MATERIAL_LUMINANCE_*` 在标准渲染器里参数无效，设 0.22 和 0.012 都渲染成白，别浪费时间
+当次实体背板被照得近白，基色 0.03 和 0.0003 的红色样本分别读到 241 和 247 的近白值。尚未单独对照光照、视图变换和渲染空间的影响。
+- 换 `Obackground` 后取得深红背景，基色红 0.30 的样本约为 `(143, 0, 12)`。
+- 对该背板调整 `MATERIAL_LUMINANCE_*` 从 0.22 到 0.012 时，输出仍近白。
 
-**5. 缝隙的三个来源，按影响排序**
+**5. 当次排查的三个缝隙因素**
 
-1. **旋转**：`hole_rot 14°` 让每张牌绕自身中心翘起，牌角离开邻牌，露出背景。零旋转是紧贴的前提
+1. **旋转**。当次旋转 14° 后牌角离开邻牌，归零有部分改善。
 2. **深度差 + 透视**：牌后退时投影变小，相邻牌错开。把牌做成厚柱（`tile` 的 z 从 14 加到 60）后，侧面能互相遮挡
-3. **中心落在缝上**：偶数网格时画面正中正好是一条通缝，会拉出一条贯穿全屏的红线。列行数取奇数即可
+3. **中心落在缝上**。当次偶数网格的中线正好落在通缝上，可用奇数网格做对照。
 
-**6. 位移做不出「齐整的洞」——这是定论，不是参数问题**
+**6. 当次位移衰减未达到硬边目标**
 
-`1/(1+q²)` 的衰减在 q=1~4 之间太慢，过渡带会拖出 3~5 圈牌的隧道（牌在后退过程中投影变小，邻牌之间必然露缝，**这个缝是方案的必然结果，不是 bug**）。
+当次 `1/(1+q²)` 将过渡带拖到约 3–5 圈，后退的牌在该透视镜头中变小，显露背景。
 
-要硬边就得让衰减变陡。2026-12-05 用 5×5 最小场景逐个实测，**全部失败**：
+5×5 最小场景记录了以下样本：
 
 | 写法 | 中心 | 中环 | 结论 |
 | --- | --- | --- | --- |
-| `1/(1+(px*px+py*py)/10000)` | 2.0 | 1.0 | ✅ 唯一可靠 |
-| `1/(1+pow((px*px+py*py)/10000,8))` | 0 | 0 | ❌ `pow` 不存在，静默返回 0 |
-| `1/(1+((px*px+py*py)/10000)^8)` | 0.22 | 0.20 | ❌ `^` 是**按位异或**，不是幂 |
-| `1/(1+((px*px+py*py)/10000)**8)` | 2.0 | 2.0 | ❌ `**` 不被识别，返回恒 1 |
-| `1/(1+A/A)`（A 展开两次） | 2.0 | 2.0 | ❌ 除法链被错误结合 |
+| `1/(1+(px*px+py*py)/10000)` | 2.0 | 1.0 | 可用，形成平缓衰减 |
+| `1/(1+pow((px*px+py*py)/10000,8))` | 0 | 0 | 样本读数为零 |
+| `1/(1+((px*px+py*py)/10000)^8)` | 0.22 | 0.20 | 未得到期望幂运算结果 |
+| `1/(1+((px*px+py*py)/10000)**8)` | 2.0 | 2.0 | 该样本未随位置变化 |
+| `1/(1+A/A)`（A 展开两次） | 2.0 | 2.0 | 该样本未随位置变化 |
 
-测法：`cloner.GetCache()` 遍历子对象读 `GetMg().v1.GetLength()`（= X 轴缩放），比渲染快 10 倍。基准值是「缩放 = 1 + f」，中心应得 2.0。
+读取 `cloner.GetCache()` 子对象的 `GetMg().v1.GetLength()`，在当次向量缩放模式中比较 X 轴缩放 `1 + f`。
 
-**结论：效果器只能做 `1/(1+q)` 这类平缓衰减，做不出硬边。** 不要再试 q²、q⁴、阶跃函数——公式解析器只支持四则运算和 `sin/cos/abs` 一类基础函数。
+**验证范围**。上述写法未得到硬边。语法能力、有效长度和其他配置仍需独立验证。重试时用已知正常的表达式做对照，每次只变更一个条件。
 
-MoGraph 选择集（`Tmgselection`）理论上能精确指定洞区克隆，但 Python 侧没有 `GetDataAddressW` / `SetWeight`，权重写不进去。
+MoGraph 选择集（`Tmgselection`）曾作为候选。当次在检查的对象上未找到预计的 `GetDataAddressW` / `SetWeight` 入口，未能写入权重。
 
 **7. 域崩溃来自把场景对象塞进层容器**
 
 历史运行中，球形对象 ID 被误用于层构造，`could not allocate` 后又把 `FieldObject` 插进层列表，随即崩溃。正确的链接层类型和保存重开验证见 [MoGraph 原生域的构造与保存重开](#mograph-原生域的构造与保存重开)。
 
-**8. Cloner 的 Object 模式在 Python 侧配不出来，别指望它**
+**8. Cloner Object 模式的零克隆样本**
 
-「改 Object 模式 + 点对象剔除」听起来是最干净的方案（洞是精确几何，绝无缝）。2026-12-05 实测**跑不通**：
+尝试用 Object 模式与点对象剔除控制硬边。在当次插件和源对象组合中有以下零克隆记录：
 
 | 尝试 | 克隆数 |
 | --- | --- |
 | `cl[2010]=0` + `cl[1205]=点对象`（PolygonObject 5 点 0 面） | **0** |
-| 同上，源对象 `901=1 / 902=1`（强制可见） | 0 |
+| 同上，源对象设为 `901=1 / 902=1`（历史步骤实际为关闭；强制开启未作对照） | 0 |
 | 同上，源对象作为 cloner 子级 | 0 |
 | 源换成「含 1 个面的平面」/「5 点样条」/「5 个 null 子级」 | 全 0 |
 | 加 `1028 Clones from Distribution = True` | 0 |
@@ -380,7 +374,7 @@ MoGraph 选择集（`Tmgselection`）理论上能精确指定洞区克隆，但 
 
 `2010` 的枚举确认是 `0=Object, 1=Linear, 2=Radial, 3=Grid, 4=Honeycomb`（`bc_[c4d.DESC_CYCLE]` 读出）；`1205` 是名为 "Object" 的 LINK 参数，**赋值不报错、回读类型正确，但不产生任何克隆**。`c4d` 模块里没有 `MGCLONER_OBJECT` 常量；`2107 Distribution Type` 只有 Basic/Advanced 两档，不是克隆源。
 
-**结论：Object 模式只能靠 GUI 拖拽配置，Python 侧配不出来。** 需要硬边就换载体，不要在这上面耗时间。
+**验证范围**。已测的 Python 配置返回零克隆。若重试，先在同版本 GUI 建能产生克隆的基线，再比较参数、源对象层级、可见性和求值。
 
 顺带一个读描述的正确姿势（本次踩了两轮才找对）：
 
@@ -392,10 +386,10 @@ for container, did, did2 in bc:        # 迭代产出的是三元组 (BaseContai
     cycle = container[c4d.DESC_CYCLE]  # 枚举型参数的可选值，dict 或列表
 ```
 
-**9. 需要硬边时的三个可行载体（按可控性排序）**
+**9. 硬边开洞的候选方案（待预验）**
 
-1. **独立对象池**——一次性建 N 个 cube，洞内的牌 `902 = 1`（渲染隐藏）+ `901 = 1`（视口隐藏），每帧只改可见性，不重建。875 个 cube 对 Standard 渲染器无压力，每块牌还能独立旋转。代价是失去 Cloner 的实例化优化，视口会卡。
-2. **整体网格**——整面墙合成一个 `PolygonObject`，洞内不生成面。渲染最快、边界最干净，但牌不能独立变换（参考里洞边的牌要向外倾斜，所以不适合本案例）。
-3. **Cloner + 效果器**——最轻，但只适合洞边界本来就是渐变的情况，做不出硬边（见第 6 条）。
+1. **独立对象池**。预建对象，洞内使用 `SetRenderMode(c4d.MODE_OFF)` 和 `SetEditorMode(c4d.MODE_OFF)`，其余对象恢复预先记录的状态。可单独旋转。从小样本检查硬边和保存重开，扩展到案例拟定的 875 个对象后再量视口、文件大小和渲染开销。
+2. **整体网格**。洞内省略面；若还需逐牌变换，需要在生成网格时另做控制。
+3. **Cloner + 效果器**。已试的连续衰减让边界产生过渡带。更换配置时，先单独验证能否控制边界。
 
-**取舍依据**：先问「洞边的元素要不要独立变换」。要 → 独立对象池；不要 → 整体网格。
+需要逐元素变换时，先试带独立控制的载体；只需固定的面边界时，可比较整体网格。

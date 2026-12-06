@@ -15,7 +15,7 @@
 | Blender · 材质灯光合成 | [blender-material-lighting-compositing](blender/blender-material-lighting-compositing/SKILL.md) | 材质灯光合成技能组；贴图优先、可拆改的通道主轴、通用工具组复用、按机位部署光学工具，以及 5.3 后期层到 5.2 常规合成的迁移与依赖处理 |
 | Blender | [blender-character-posing](blender/blender-character-posing/SKILL.md) | 按参考匹配相机、用骨架代理与关节投影核对大动作，适配控制器并分阶段检查手势与接触 |
 | Blender | [blender-addon-maintenance](blender/addon-development/SKILL.md) | 多人协作插件开发：模块边界、分支与留档；父子级世界变换/局部PSR、Sky/Sun目标联动，以及真实交互和撤销/重做验证；draw handler 叠加层的坐标系分路与截图量化验收 |
-| 3D 打印 | [3d-print-analysis](3dprinter/3d-print-analysis/SKILL.md) | 分析与优化打印：结合模型、切片、实物及过程定位问题；按需装载相关技能，已纳入 AI 初模面向 FDM 的拆件与 `MANIFOLD` 公差布尔流程，打印导向建模经验留在 `3dprinter/` |
+| 3D 打印 | [3d-print-analysis](3dprinter/3d-print-analysis/SKILL.md) | 结合模型、切片、实物及过程定位问题；包含预分件的 Blender 几何预检与公差布尔，按需对照切片和实体试印 |
 | Style3D 建模 | [style3d-garment-workflow](style3d/style3d-garment-workflow/SKILL.md) | 参考图分件、纸样与模拟验收；结合 ChatGarment 样例判断初稿价值 |
 | 博客 | [blog-setup](blog_setup/SKILL.md) | Hexo 博客持续维护：媒体优化、flomo 铭记同步、内容/主题与构建检查、Git 协作 |
 | 文本处理 | 待实际任务后添加 | 按真实需求积累编辑、整理与转换流程 |
@@ -122,7 +122,7 @@ python blender/blender-workflow/scripts/prepare_community_skills.py --skills ble
 
 [c4d-mcp-workflow](c4d/c4d-mcp-workflow/SKILL.md) 走本机 C4D MCP 的 `exec_python`，代码在 C4D 主线程执行，等同于在 GUI 里跑脚本——能力大但没有隔离，所以入口先定「小步、先保存、先渲一帧给用户看」的顺序。
 
-端口与 token 不写死在技能里，默认从 `~/.workbuddy/mcp.json` 的 `mcpServers.c4d` 读取；原生工具未注入时用 [scripts/c4d_call.py](c4d/c4d-mcp-workflow/scripts/c4d_call.py) 等价调用。相机朝向、变形器层级、`render_preview_image` 缓存、渲染后文档时间偏移等实际坑，以及蒙皮形变尚未跑通的范围，见 [C4D Python 要点](c4d/c4d-mcp-workflow/references/c4d-python-notes.md) 与 [雨伞复刻案例](c4d/c4d-mcp-workflow/references/2026-12-04-umbrella-case.md)；遇到渲染全黑、变形器不生效或参考视频复刻时按需读取。
+端口与 token 不写死在技能里，默认从 `~/.workbuddy/mcp.json` 的 `mcpServers.c4d` 读取；原生工具未注入时用 [scripts/c4d_call.py](c4d/c4d-mcp-workflow/scripts/c4d_call.py) 等价调用。相机朝向、变形器层级、`render_preview_image` 缓存、渲染后文档时间偏移等实际坑，以及蒙皮形变尚未跑通的范围，见 [C4D Python 要点](c4d/c4d-mcp-workflow/references/c4d-python-notes.md) 与 [雨伞复刻案例](c4d/c4d-mcp-workflow/references/umbrella-animation-case.md)；遇到渲染全黑、变形器不生效或参考视频复刻时按需读取。
 
 ### 博客经验的持续积累
 

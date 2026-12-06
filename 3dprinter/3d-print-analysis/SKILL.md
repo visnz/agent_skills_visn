@@ -30,7 +30,7 @@ description: 分析和优化用户自己的 FDM 3D 打印：结合模型、切�
 
 ## 打印导向建模与拆件（按需）
 
-- 将 Tripo 等 AI 初模中**已初步拆成独立网格的分件**在 Blender 中处理为可打印状态（修非流形、保高面数曲面精度、统一物理缩放、留装配缝隙并批量执行 `MANIFOLD` 差集布尔，不含切片软件摆盘；粘连成一体的头部等部位交由用户手工分件）时，读取 [fdm-part-splitting.md](references/fdm-part-splitting.md)，并配合 `blender-workflow` 的连接、现场保留与社区专题装载规则。
-- 需要核对本次小可爱模型下半身对照测试数据、未应用缩放导致的公差换算发现、浅接触/毛刺/孤立岛复查缺口与待实印限制时，读取 [2026-12-01-chibi-part-splitting-case.md](references/2026-12-01-chibi-part-splitting-case.md)。
+- 针对 Tripo 等工具已初步拆成独立网格的分件，在 Blender 中做物理尺度核对、几何修复、公差布尔和装配预检时，读取 [FDM 拆件流程](references/fdm-part-splitting.md)，并按需配合 `blender-workflow`。这一步交付候选分件，切片检查和实体试印分别确认。
+- 需要下半身 8 件对照、缩放换算、浅凹槽、毛刺、孤立岛或一体件拆分反例时，读取 [Q 版手办拆件案例](references/chibi-part-splitting-case.md)。
 
 打印导向建模的工作流和试错继续放在 `3dprinter/`，不混入 Blender 的通用建模与场景工作流；有独立触发场景时再设新入口。需要了解此前支撑失效流程的已观察依据与未验证部分时，读取 [2026-11-01-figure-support-case.md](references/2026-11-01-figure-support-case.md)。
