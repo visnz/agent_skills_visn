@@ -2,7 +2,7 @@
 
 我的个人 Agent 技能合集。把真实协作中的操作方法、需求、已验证经验及有价值的未完成探索整理成可复用 skill 与案例，让后续助手更快理解我的工作方式，并把操作完成到可检查、可继续使用的结果。
 
-目前包含概念设计、Blender、3D 打印、Style3D、After Effects、SpeedTree、博客等领域；后续按实际任务继续积累。
+目前包含概念设计、Blender、Cinema 4D、3D 打印、Style3D、After Effects、SpeedTree、博客等领域；后续按实际任务继续积累。
 
 ## 技能索引
 
@@ -15,13 +15,14 @@
 | Blender · 材质灯光合成 | [blender-material-lighting-compositing](blender/blender-material-lighting-compositing/SKILL.md) | 材质灯光合成技能组；贴图优先、可拆改的通道主轴、通用工具组复用、按机位部署光学工具，以及 5.3 后期层到 5.2 常规合成的迁移与依赖处理 |
 | Blender | [blender-character-posing](blender/blender-character-posing/SKILL.md) | 按参考匹配相机、用骨架代理与关节投影核对大动作，适配控制器并分阶段检查手势与接触 |
 | Blender | [blender-addon-maintenance](blender/addon-development/SKILL.md) | 多人协作插件开发：模块边界、分支与留档；父子级世界变换/局部PSR、Sky/Sun目标联动，以及真实交互和撤销/重做验证；draw handler 叠加层的坐标系分路与截图量化验收 |
-| 3D 打印 | [3d-print-analysis](3dprinter/3d-print-analysis/SKILL.md) | 分析与优化打印：结合模型、切片、实物及过程定位问题；按需装载相关技能，打印导向建模经验留在 `3dprinter/` |
+| 3D 打印 | [3d-print-analysis](3dprinter/3d-print-analysis/SKILL.md) | 分析与优化打印：结合模型、切片、实物及过程定位问题；按需装载相关技能，已纳入 AI 初模面向 FDM 的拆件与 `MANIFOLD` 公差布尔流程，打印导向建模经验留在 `3dprinter/` |
 | Style3D 建模 | [style3d-garment-workflow](style3d/style3d-garment-workflow/SKILL.md) | 参考图分件、纸样与模拟验收；结合 ChatGarment 样例判断初稿价值 |
 | 博客 | [blog-setup](blog_setup/SKILL.md) | Hexo 博客持续维护：媒体优化、flomo 铭记同步、内容/主题与构建检查、Git 协作 |
 | 文本处理 | 待实际任务后添加 | 按真实需求积累编辑、整理与转换流程 |
 | After Effects | [ae-mcp-workflow](ae/ae-mcp-workflow/SKILL.md) | 通过 AE MCP 核对连接与当前工程，按参考视频用可编辑形状和缩放制作动效，并验证渲染交付 |
 | SpeedTree | [speedtree-mcp-workflow](speedtree/speedtree-mcp-workflow/SKILL.md) | 通过本机 dcc-mcp-speedtree 以文件方式编辑 SPM 生成器图、按教程分阶段还原植物，并用官方命令行导出复核；不实时操控 GUI |
 | 电脑使用 | [computer-troubleshooting](电脑使用/computer-troubleshooting/SKILL.md) | Windows 日志与进程证据采集、应用卡死/驱动异常诊断、隔离后台对照，以及跨电脑维修记录；先识别编译等待，减少用户手动复现 |
+| Cinema 4D | [c4d-mcp-workflow](c4d/c4d-mcp-workflow/SKILL.md) | 通过本机 C4D MCP 的 `exec_python` 操作正在运行的 C4D：读场景、多边形建模、渐变天空与半透明材质、Standard 渲染出帧、骨骼与关键帧动画、MoGraph 群体动效和白模验证；包含相机、变形器、渲染缓存、效果器保存重开及未跑通的蒙皮形变 |
 
 ### 特殊任务
 
@@ -48,6 +49,7 @@ agent_skills_visn/
 ├── ae/ae-mcp-workflow/SKILL.md
 ├── speedtree/speedtree-mcp-workflow/SKILL.md
 ├── 电脑使用/computer-troubleshooting/SKILL.md
+├── c4d/c4d-mcp-workflow/SKILL.md
 ├── blog_setup/SKILL.md
 ├── Special_Missions/微信聊天记录提取语料/SKILL.md   # 微信聊天记录导出（HTML归档 + 语料两分支）
 ├── Special_Missions/自动剪藏素材分流/SKILL.md       # 剪藏→素材库自动化脚本（下载/入库/删源）
@@ -116,6 +118,11 @@ python blender/blender-workflow/scripts/prepare_community_skills.py --skills ble
 [computer-troubleshooting](电脑使用/computer-troubleshooting/SKILL.md) 先自主采集证据、在授权范围内做有边界的后台对照，再请求最少的现场操作。当前带 Windows 只读采集脚本；Blender GPU 专题区分界面后端、Cycles 设备和首次/重新编译，最小后台渲染不能代替交互视口或原工程验证。
 
 后续不同电脑的维修经历使用[维修记录模板](电脑使用/computer-troubleshooting/assets/repair-record-template.md)另存脱敏案例，区分助手实测、用户反馈、推测与未完成探索；不把单次驱动版本或恢复现象泛化为通用修复。新增系统或故障专题按真实记录补充，不提前堆放空模板。目录为技能源文件，不自动安装到仓库外的技能发现目录。
+### Cinema 4D：MCP 直连正在运行的 C4D
+
+[c4d-mcp-workflow](c4d/c4d-mcp-workflow/SKILL.md) 走本机 C4D MCP 的 `exec_python`，代码在 C4D 主线程执行，等同于在 GUI 里跑脚本——能力大但没有隔离，所以入口先定「小步、先保存、先渲一帧给用户看」的顺序。
+
+端口与 token 不写死在技能里，默认从 `~/.workbuddy/mcp.json` 的 `mcpServers.c4d` 读取；原生工具未注入时用 [scripts/c4d_call.py](c4d/c4d-mcp-workflow/scripts/c4d_call.py) 等价调用。相机朝向、变形器层级、`render_preview_image` 缓存、渲染后文档时间偏移等实际坑，以及蒙皮形变尚未跑通的范围，见 [C4D Python 要点](c4d/c4d-mcp-workflow/references/c4d-python-notes.md) 与 [雨伞复刻案例](c4d/c4d-mcp-workflow/references/2026-12-04-umbrella-case.md)；遇到渲染全黑、变形器不生效或参考视频复刻时按需读取。
 
 ### 博客经验的持续积累
 
