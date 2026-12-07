@@ -11,11 +11,11 @@
 | 领域 | 技能 | 用途 |
 | --- | --- | --- |
 | 概念设计 | [concept-design-workflow](concept-design/concept-design-workflow/SKILL.md) | 概念设计协作总入口；已沉淀美术考究与图片选型偏好，预留氛围图、细节改进、概念脑洞联想模块，按后续实际任务逐步完善 |
-| Blender | [blender-workflow](blender/blender-workflow/SKILL.md) | 按需社区专题与个人场景保留；参考图白盒、草图快速 Layout、静态帧构图与比例校正、Layout 稀疏贝塞尔与日式一拍二动画、角色素体与二次元五官分层形态键拟合及骨骼同步、已绑定素体的偏瘦/丰腴成套体型形态键、二次元网格头发参考分区与主团探索、工程性能分析、资源缺失排查、几何节点创建与效果诊断/迁移/简化、项目 NPR 双响应与法线、独立呼吸 NLA、骨骼风动与次级飘动、凹点/UV修形与实化穿插定位、已有角色权重体检与基础修补、多实例、资产入库与缩略图验证 |
+| Blender | [blender-workflow](blender/blender-workflow/SKILL.md) | 按需社区专题与个人场景保留；参考图白盒、草图快速 Layout、静态帧构图与比例校正、Layout 稀疏贝塞尔与日式一拍二动画、植物生长、花海错峰与路径触发、角色素体与二次元五官分层形态键拟合及骨骼同步、已绑定素体的偏瘦/丰腴成套体型形态键、二次元网格头发参考分区与主团探索、工程性能分析、资源缺失排查、几何节点创建与效果诊断/迁移/简化、项目 NPR 双响应与法线、独立呼吸 NLA、骨骼风动与次级飘动、凹点/UV修形与实化穿插定位、已有角色权重体检与基础修补、多实例、资产入库与缩略图验证 |
 | Blender · 材质灯光合成 | [blender-material-lighting-compositing](blender/blender-material-lighting-compositing/SKILL.md) | 材质灯光合成技能组；贴图优先、可拆改的通道主轴、通用工具组复用、按机位部署光学工具，以及 5.3 后期层到 5.2 常规合成的迁移与依赖处理 |
 | Blender | [blender-character-posing](blender/blender-character-posing/SKILL.md) | 按参考匹配相机、用骨架代理与关节投影核对大动作，适配控制器并分阶段检查手势与接触 |
 | Blender | [blender-addon-maintenance](blender/addon-development/SKILL.md) | 多人协作插件开发：模块边界、分支与留档；父子级世界变换/局部PSR、Sky/Sun目标联动，以及真实交互和撤销/重做验证；draw handler 叠加层的坐标系分路与截图量化验收 |
-| 3D 打印 | [3d-print-analysis](3dprinter/3d-print-analysis/SKILL.md) | 结合模型、切片、实物及过程定位问题；包含预分件的 Blender 几何预检与公差布尔，按需对照切片和实体试印 |
+| 3D 打印 | [3d-print-analysis](3dprinter/3d-print-analysis/SKILL.md) | 结合模型、切片、实物及过程定位问题；包含[圆润分色件外壳修复](3dprinter/3d-print-analysis/references/rounded-part-mesh-repair.md)与 Subdivision 2、3 级复查，以及预分件几何预检、公差布尔、切片和实体试印对照 |
 | Style3D 建模 | [style3d-garment-workflow](style3d/style3d-garment-workflow/SKILL.md) | 参考图分件、纸样与模拟验收；结合 ChatGarment 样例判断初稿价值 |
 | 博客 | [blog-setup](blog_setup/SKILL.md) | Hexo 博客持续维护：媒体优化、flomo 铭记同步、内容/主题与构建检查、Git 协作 |
 | 文本处理 | 待实际任务后添加 | 按真实需求积累编辑、整理与转换流程 |

@@ -1,6 +1,6 @@
 ---
 name: 3d-print-analysis
-description: 分析和优化用户自己的 FDM 3D 打印：结合模型、切片预览、实物与打印过程定位问题，评估支撑、朝向和参数，并给出可验证的改进。打印导向建模经验按需纳入此领域。
+description: 分析和优化用户自己的 FDM 3D 打印：结合模型、切片预览、实物与打印过程定位问题，评估支撑、朝向和参数，并给出可验证的改进。包含圆润分色打印件的语义分区、外壳补面、非流形修复和细分预检，按需进入打印导向建模流程。
 ---
 
 # 3D 打印分析
@@ -30,6 +30,8 @@ description: 分析和优化用户自己的 FDM 3D 打印：结合模型、切�
 
 ## 打印导向建模与拆件（按需）
 
+- 圆润分色打印件的破面、贯穿孔或非流形边修复，按 [圆润分色打印件修复](references/rounded-part-mesh-repair.md) 执行。保外形，先补圆顺的最外层曲面，再清接缝，并用基础网格及 Subdivision 2、3 级对照。涉及 Blender 现场编辑时复用其目标锁定与回退规则。
+- 需要按参考图或用户的面着色纠正 Tripo 分块、顺平色界的错误褶边、保留装配穿插，或把分色件分别封闭时，读取 [语义分区与分件闭合](references/semantic-color-partition.md)。
 - 针对 Tripo 等工具已初步拆成独立网格的分件，在 Blender 中做物理尺度核对、几何修复、公差布尔和装配预检时，读取 [FDM 拆件流程](references/fdm-part-splitting.md)，并按需配合 `blender-workflow`。这一步交付候选分件，切片检查和实体试印分别确认。
 - 需要下半身 8 件对照、缩放换算、浅凹槽、毛刺、孤立岛或一体件拆分反例时，读取 [Q 版手办拆件案例](references/chibi-part-splitting-case.md)。
 

@@ -53,6 +53,8 @@ python scripts/prepare_community_skills.py --skills blender-scene-setup blender-
 ## 按任务选择流程
 
 - 普通场景查询或编辑：先读相关对象、材质、修改器等状态，再实施最小必要变更，按可观察结果验证。
+- 3D 打印用的圆润分色件需要纠正 AI 分块、按参考或用户着色校核边界、保留布尔穿插并逐件封口时，读取 [语义分区与分件闭合](../../3dprinter/3d-print-analysis/references/semantic-color-partition.md)。
+- 3D 打印用的圆润分色件补面、封孔与非流形修复：读取 [圆润分色打印件修复](../../3dprinter/3d-print-analysis/references/rounded-part-mesh-repair.md)，配合社区 `blender-asset-qa`。以健康外表或用户手补面为基准，先接顺外壳再清接缝，用基础网格和非破坏性的 Subdivision 2、3 级对照。若本技能通过文件系统链接加载，从技能源目录解析此跨领域引用。
 - 基础材质细化、贴图通道与节点整理、按机位部署或迁移雾气等光学工具，以及相关色彩管理与合成工作：进入[材质灯光合成技能组](../blender-material-lighting-compositing/SKILL.md)。该入口维护贴图优先、可拆改主轴和通用组复用等个人做法；5.3 后期层降版或从历史恢复合成时，按需读其中的[效果栈迁移](../blender-material-lighting-compositing/references/compositor-effects-migration.md)。本入口继续负责连接、现场保留与社区资料装载。
 - 参考图白盒、Box 粗模、建筑与人物比例校正：读取 [references/whitebox-blockout.md](references/whitebox-blockout.md)，CG 静态帧以主相机构成与镜头内可信度优先，尺度作为基准，允许为构图调整隐藏空间；明确要求实景或多视角还原时保留相应尺寸约束。二维概括与三维搭建按用户当前阶段交付。案例证据及生图能力缺口见 [references/2026-11-09-courtyard-blockout.md](references/2026-11-09-courtyard-blockout.md)。
 - 用简笔草图、分镜或截图红线快速搭建 Layout 时，读取 [references/rapid-sketch-layout.md](references/rapid-sketch-layout.md)，先定实景、插画或指定镜头的约束，用可编辑色块、剪影和少量关键姿势验证构图。红线按轮廓、路径及交汇前后逐条读；核心单体转正式资产时，再按用途检查三维导向和多视角。
@@ -74,6 +76,7 @@ python scripts/prepare_community_skills.py --skills blender-scene-setup blender-
 - 二次元网格头发参考识别、主团修形或独立重建：读取 [references/anime-mesh-hair.md](references/anime-mesh-hair.md)，先分清连续主团、游离细束与遮挡接入，再协调路径、宽厚和局部接合；真实人体与头发支撑层分开检查。类似根部孔、鼓包、轮廓越修越怪或准备重试旧路线时，再读该流程引用的马尾探索案例；语义识别、完整可见轮廓、几何 QA 和保存分别验收。
 - 已有骨架角色按参考或文字意图摆静态动作：读取 [blender-character-posing](../blender-character-posing/SKILL.md)；本入口负责连接、现场保留与按需社区资料，姿势、手势和接触的判断由该技能负责。
 - 按参考视频还原 Layout 动作与推拉运镜、制作可继续编辑的稀疏贝塞尔曲线，或制作日式一拍二动画：按社区分流装载 `blender-animation` 等专题，并读取 [references/layout-and-anime-animation.md](references/layout-and-anime-animation.md)；禁止密集逐帧烘焙，已有 `Camera Protection` 时调用「所选物体到上级」创建新父级空物体 K 帧，并用第三方 3/4 检查机位核对三维解剖合理性。
+- 植物生长、花海错峰与沿路径触发：读取 [植物生长与路径动画](references/plant-growth-animation.md)，先确认可编辑单株与关键时机，再独立校验散布、首次触发、株高与持续摆动。
 - 节点组或集合入库、跨工程追加、资产缩略图：读取 [references/asset-library.md](references/asset-library.md)。其中包括实例参数、依赖、分类、主文件合并、嵌入预览及磁盘验证。
 - 同一资产库使用多个 `.blend`、批量贴图入库，或出现“目录可见但资产为空”：在入库参考基础上读取 [references/asset-browser-compatibility.md](references/asset-browser-compatibility.md)，先核对当前 Blender 版本支持的资产类型，再区分文件内容、生成清单、同步缓存与界面筛选。
 - 同名资产更新、带控制器/材质驱动的系统同步：在入库参考基础上读取 [references/asset-sync.md](references/asset-sync.md)，先比较依赖与变更范围，保留库内布局，再验证实际联动。
