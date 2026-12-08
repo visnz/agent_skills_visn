@@ -44,10 +44,10 @@ python scripts/prepare_community_skills.py --skills blender-scene-setup blender-
 ## 连接、实例与现场
 
 1. 优先使用现有 Blender MCP 工具；首次连接读取插件状态和场景信息。
-2. 记录每个连接对应的 `bpy.data.filepath`，以及 `bpy.data.is_dirty`。端口、窗口名称和文件同名都不能单独证明目标正确。
+2. 记录每个连接对应的 `bpy.data.filepath`、`bpy.data.is_dirty`，以及本次目标 Scene、View Layer、对象/集合身份与场景归属。一个文件可以有多个 Scene；窗口当前 Scene、选择和端口都不能单独证明目标正确。跨 Scene 操作用明确的数据引用，依赖上下文的操作另核对对应窗口与 View Layer。
 3. 多个 Blender 实例可以使用不同端口。工具只暴露一组连接，不等于一个对话只能访问一个实例。先检查实际监听和工具能力，不要直接让用户换路径或重启全部应用。
 4. 若现有工具不能选择端口，而本地插件确实提供该接口，可以使用 [scripts/blender_rpc.py](scripts/blender_rpc.py)。先 `inspect`；执行脚本时通过 `--expect-file` 校验目标。它不是越过权限或工具审批的替代通道。
-5. 连接拒绝后，检查服务是否停止、端口是否变更。用户重新启动后再次读取文件路径，不沿用旧状态。
+5. 连接拒绝后，检查服务是否停止、端口是否变更。用户重新启动后重读文件、Scene 和目标数据，核对上次动作是否已完成，再决定续做或清理本次重复项；不沿用旧状态直接重放写脚本。
 6. 从当前窗口的节点编辑器读取 `edit_tree`、选中节点和活动节点；区分节点名称、label 与其引用的 node group。需要视觉确认时获取界面或视口图像。
 
 ## 按任务选择流程
@@ -57,14 +57,16 @@ python scripts/prepare_community_skills.py --skills blender-scene-setup blender-
 - 3D 打印用的圆润分色件补面、封孔与非流形修复：读取 [圆润分色打印件修复](../../3dprinter/3d-print-analysis/references/rounded-part-mesh-repair.md)，配合社区 `blender-asset-qa`。以健康外表或用户手补面为基准，先接顺外壳再清接缝，用基础网格和非破坏性的 Subdivision 2、3 级对照。若本技能通过文件系统链接加载，从技能源目录解析此跨领域引用。
 - 基础材质细化、贴图通道与节点整理、按机位部署或迁移雾气等光学工具，以及相关色彩管理与合成工作：进入[材质灯光合成技能组](../blender-material-lighting-compositing/SKILL.md)。该入口维护贴图优先、可拆改主轴和通用组复用等个人做法；5.3 后期层降版或从历史恢复合成时，按需读其中的[效果栈迁移](../blender-material-lighting-compositing/references/compositor-effects-migration.md)。本入口继续负责连接、现场保留与社区资料装载。
 - 参考图白盒、Box 粗模、建筑与人物比例校正：读取 [references/whitebox-blockout.md](references/whitebox-blockout.md)，CG 静态帧以主相机构成与镜头内可信度优先，尺度作为基准，允许为构图调整隐藏空间；明确要求实景或多视角还原时保留相应尺寸约束。二维概括与三维搭建按用户当前阶段交付。案例证据及生图能力缺口见 [references/2026-11-09-courtyard-blockout.md](references/2026-11-09-courtyard-blockout.md)。
+- 既有建筑按圈选删减门组/开间、保留门柱尺度与屋檐曲线：读取 [建筑删减开间与接合](references/architectural-bay-removal.md)，按柱网找等价切面，先备份并在后台验缝，再替换现场 Mesh；开放边、流形与打印验收分别判断。
 - 用简笔草图、分镜或截图红线快速搭建 Layout 时，读取 [references/rapid-sketch-layout.md](references/rapid-sketch-layout.md)，先定实景、插画或指定镜头的约束，用可编辑色块、剪影和少量关键姿势验证构图。红线按轮廓、路径及交汇前后逐条读；核心单体转正式资产时，再按用途检查三维导向和多视角。
+- 固定相机按参考定位建筑白盒，或接到用户提供的参考叠图时，读[固定机位的建筑定位](references/whitebox-blockout.md#固定机位的建筑定位与叠图对齐)。同时核对俯视排次、墙身与屋顶比例、主镜头可见占比和台基接地。
 - 新构图保留前景、只重排既有背景建筑，或参考“类似感觉”而非严格位置：读取 [references/whitebox-blockout.md](references/whitebox-blockout.md) 中的既有场景重构图流程，联合检查地面关系、留白、纵深和建筑重叠；原布局与强匹配版本的 50% 中点仅是值得尝试的候选。
 - 固定主体匹配参考、换焦段保持取景，或撤销后恢复镜头/背景：读取 [references/whitebox-blockout.md](references/whitebox-blockout.md) 中的固定主体镜头流程，先理解原焦段与制作范围，识别正式/临时相机，以指定版本绝对值恢复；轮廓匹配与穿帮、视觉验收分别判断。
 - 工程提示路径未找到、打包资源失败或转换后仍报告缺图：读取 [references/missing-resource-diagnosis.md](references/missing-resource-diagnosis.md)，核对图片状态与实际引用链，区分场景使用者和伪用户保留数据；与 MaxToBlender 既有 Checker 记录对照，诊断与清理分别按本次范围执行。
 - 工程卡顿、切换可见性延迟或节点求值慢：读取 [references/project-performance.md](references/project-performance.md)。从具体触发动作和当前有效分支做对照，区分实测与推测；简报定位、依据、可能原因和优先操作，硬件与底层细节按追问展开。
 - 创建或修改几何节点：按社区分流加载必要专题，并读取 [references/procedural-node-effects.md](references/procedural-node-effects.md) 中的高成本字段与烘焙输出要求；特别检查 Geometry Proximity 是否绕过 Bake 直通 Output Attributes。
 - 按 Box 六面固定 A、切变或缩放 B、拉伸面间距，或用空物体匹配控制范围：读取 [Box 面控制形变](references/bbox-face-deformation.md)，明确世界距离与 Box 方向、矩阵转换、单开关叠加预览和拓扑对应的验证范围。
-- 既有节点参数失效、效果迁移、几何/材质解耦、面板简化或基础粒子改造：读取 [references/procedural-node-effects.md](references/procedural-node-effects.md)，结合控制链、采样空间、接口映射与可恢复的视觉基线处理。
+- 既有节点参数失效、效果迁移、几何/材质解耦、面板简化或基础粒子改造：读取 [references/procedural-node-effects.md](references/procedural-node-effects.md)，结合控制链、采样空间、接口映射与可恢复的视觉基线处理。薄雪只覆盖部分或远景缺少堆积感时，按其中的积雪分支区分覆盖、体积与颗粒。
 - 用户常规三渲二双响应材质、风格化法线或 5.3 灯光节点：读取 [NPR 双响应基线与近期实践](references/npr-dual-response.md)，按现有信号链复用，区分原型和用户指定基线。
 - 可重新摆姿势的独立呼吸 NLA、Mixamo/Rigify 头肩起伏：读取 [呼吸参数层流程与验证](references/breathing-nla.md)，使用其中脚本与匹配窗口，保留基础 Action/NLA 和未插帧姿势。
 - 已有旗帜、布带、裙摆等骨骼附件的风动/次级飘动，或齐动、硬板感、噪波顿挫：按实际需要加载动画、绑定或模拟专题，并读取 [骨骼次级运动](references/bone-secondary-motion.md)；区分共同主运动与错拍小波动、确定性下垂与物理求解，按需读其中探索反例。
@@ -77,7 +79,8 @@ python scripts/prepare_community_skills.py --skills blender-scene-setup blender-
 - 已有骨架角色按参考或文字意图摆静态动作：读取 [blender-character-posing](../blender-character-posing/SKILL.md)；本入口负责连接、现场保留与按需社区资料，姿势、手势和接触的判断由该技能负责。
 - 按参考视频还原 Layout 动作与推拉运镜、制作可继续编辑的稀疏贝塞尔曲线，或制作日式一拍二动画：按社区分流装载 `blender-animation` 等专题，并读取 [references/layout-and-anime-animation.md](references/layout-and-anime-animation.md)；禁止密集逐帧烘焙，已有 `Camera Protection` 时调用「所选物体到上级」创建新父级空物体 K 帧，并用第三方 3/4 检查机位核对三维解剖合理性。
 - 植物生长、花海错峰与沿路径触发：读取 [植物生长与路径动画](references/plant-growth-animation.md)，先确认可编辑单株与关键时机，再独立校验散布、首次触发、株高与持续摆动。
-- 节点组或集合入库、跨工程追加、资产缩略图：读取 [references/asset-library.md](references/asset-library.md)。其中包括实例参数、依赖、分类、主文件合并、嵌入预览及磁盘验证。
+- botaniq / engon 添加后仍是 Link、已有集合实例需要编辑，或询问预制资产的参数化能力：读取 [链接资产与可编辑转换](references/linked-assets-editability.md)，区分 Blender 资产库导入设置、第三方 Make Editable 开关和已有实例；转换时核对材质依赖及属性 owner。
+- 节点组或集合入库、跨工程追加、资产缩略图，以及把既有网格归为集合实例：读取 [references/asset-library.md](references/asset-library.md)。其中包括实例参数、依赖、分类、主文件合并、嵌入预览及磁盘验证；只做场景内集合化时进入变换补偿分支，不扩展为完整资产入库。
 - 同一资产库使用多个 `.blend`、批量贴图入库，或出现“目录可见但资产为空”：在入库参考基础上读取 [references/asset-browser-compatibility.md](references/asset-browser-compatibility.md)，先核对当前 Blender 版本支持的资产类型，再区分文件内容、生成清单、同步缓存与界面筛选。
 - 同名资产更新、带控制器/材质驱动的系统同步：在入库参考基础上读取 [references/asset-sync.md](references/asset-sync.md)，先比较依赖与变更范围，保留库内布局，再验证实际联动。
 - 复盘本次操作或理解这些约定的来源：读取 [references/2026-10-30-water-normal.md](references/2026-10-30-water-normal.md)。其中路径仅为历史案例，执行前必须重新确认。
@@ -90,7 +93,8 @@ python scripts/prepare_community_skills.py --skills blender-scene-setup blender-
 - 枚举值从 RNA 或当前运行状态发现；不同 Blender 版本的引擎、节点接口和 API 可能变化。
 - 设置最终材质效果应修改着色器输入；`diffuse_color` 不能代替渲染材质。
 - 对外部文件的读写、后台进程和用户偏好保存，遵守当前沙箱和审批规则。目标不在可写范围时，准备好操作脚本后申请对应权限。
-- 后台辅助 Blender 使用 `--background --factory-startup --python-exit-code 1`，避免加载用户插件造成端口冲突和额外副作用。
+- 后台辅助 Blender 以 `--background --factory-startup --python-exit-code 1` 启动；factory startup 不保证扩展缓存没有副作用。出现扩展维护日志或需要严格隔离时，按 [工程性能分析](references/project-performance.md) 设置该进程的私有用户资源目录。
+- RPC 中 `exec(compile(...))` 的脚本不一定有 `__file__`；需要按脚本位置找资源时，在执行命名空间明确提供实际脚本路径。临时 helper 位于搜索路径前部时，避免 `inspect.py` 等名称覆盖标准库；先核对 traceback，不把这种导入失败当成依赖缺失。
 - 需要副本时复制数据块。不要为了导出资产而改变源工程当前使用的节点组默认值或连接。
 - 用户同时编辑其他对象时，首次确认后锁定本次目标身份；修改前重读目标模式与待改结构，避免当前选择变化切换操作对象。
 - 多轮效果调参保留本轮前的材质、节点与实例参数快照；按用户所指版本恢复。结构/链接验证与视觉满意度分别说明，程序检查通过不能代替美术验收。

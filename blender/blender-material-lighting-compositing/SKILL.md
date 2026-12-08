@@ -14,6 +14,7 @@ description: 在 Blender 中细化现有材质、搭建可拆改的颜色与数�
 | 当前任务 | 个人参考 | 按需技术专题 |
 | --- | --- | --- |
 | 基础材质细化、UV、贴图迁移与节点整理 | [材质层次与通道主轴](references/material-layering.md) | `blender-pbr-materials`；跨工程追加时补充 `blender-scene-setup`；实际修改 UV 时补充 `blender-retopology-uv` |
+| 背景图片面片及可调顶部线性渐隐 | [材质层次与通道主轴](references/material-layering.md#背景图片面片与顶部渐隐) | `blender-pbr-materials`；摆放时核对当前相机及画幅，按本轮范围保留 World/灯光 |
 | 从贴图颜色提取可调黑白选区，比较色相或完整 RGB | [颜色选区 Mask](references/color-selection-mask.md) | `blender-pbr-materials`；先明确色彩空间与距离含义 |
 | 常用细节资产包分析与机器交接 | [贴图分析提示词与数据契约](references/texture-pack-analysis-prompt.md) | 实际选图/接线时补充 `blender-pbr-materials` |
 | 材质复制、物体尺度不同或材质身份可能不匹配 | [材质、对象与尺度检查](references/material-fit-and-scale.md) | 先读有效现场与用户意图，不能只按名称分类 |

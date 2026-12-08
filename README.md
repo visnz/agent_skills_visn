@@ -101,6 +101,10 @@ python blender/blender-workflow/scripts/prepare_community_skills.py --skills ble
 
 常见方向包括角色雕刻 `blender-sculpting`、角色绑定 `blender-character-rigging`、灯光 `blender-lighting-lookdev`、渲染 `blender-rendering`、材质 `blender-pbr-materials`、插件开发 `blender-addon-development` 等。完整分流与组合见 [社区技能分流表](blender/blender-workflow/references/community-routing.md)，经验归档和后续拆分条件见 [Blender 技能维护](blender/blender-workflow/references/skill-maintenance.md)。个人资产操作分为[节点提炼入库](blender/blender-workflow/references/asset-library.md)和[既有资产同步](blender/blender-workflow/references/asset-sync.md)，后者明确依赖检查、库内布局保留与驱动联动验证。既有场景的节点失效、效果迁移、界面简化和基础粒子改造另读[节点效果工作流](blender/blender-workflow/references/procedural-node-effects.md)，六面固定/切变/缩放与距离接口见[Box 面控制形变](blender/blender-workflow/references/bbox-face-deformation.md)；[天空、涟漪与粒子案例](blender/blender-workflow/references/2026-10-30-node-effects.md)保留本次证据及未解决的视觉/边界限制。缺少完整缓存或版本不适用时可继续独立只读查询，依赖缺失资料的修改/交付步骤暂停；筛选理由、其他候选和本机 50 项测试记录见 [来源与验证](blender/blender-workflow/references/community-sources.md)。
 
+第三方浏览器的 Link/Append、Make Editable 与实例材质依赖另见[链接资产转换](blender/blender-workflow/references/linked-assets-editability.md)。
+
+已有详细建筑需要删掉多余门组并接合时，读[建筑删减开间](blender/blender-workflow/references/architectural-bay-removal.md)，按结构模数保留尺度、在后台验缝后替换；接缝关闭不等于全流形或可打印。
+
 参考图白盒搭建与比例校正按 [白盒搭建流程](blender/blender-workflow/references/whitebox-blockout.md) 执行，静态帧优先检查主相机构成与镜头内可信度，以人物和建筑尺度为基准，允许为画面调整隐藏空间；实景或多视角还原按对应约束处理；[院落案例与二维概括探索](blender/blender-workflow/references/2026-11-09-courtyard-blockout.md) 区分已验证结果与尚未跑通的生图流程。
 
 从简笔草图或截图红线起步时，按[快速 Layout](blender/blender-workflow/references/rapid-sketch-layout.md)做可编辑色块、人物剪影和少量关键姿势，按镜头用途确定三维约束。回程交汇、正式单体和控制曲线的多视角复检按需进入后续阶段。
