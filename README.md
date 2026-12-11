@@ -10,15 +10,16 @@
 
 | 领域 | 技能 | 用途 |
 | --- | --- | --- |
+| 代码开发 | [software-development-workflow](code-development/software-development-workflow/SKILL.md) | 软件、插件、脚本与自动化的开发和审核入口，覆盖开发优先级、兼容性、诊断、真实交互与回归验收 |
 | 概念设计 | [concept-design-workflow](concept-design/concept-design-workflow/SKILL.md) | 概念设计协作总入口；已沉淀美术考究与图片选型偏好，预留氛围图、细节改进、概念脑洞联想模块，按后续实际任务逐步完善 |
 | Blender | [blender-workflow](blender/blender-workflow/SKILL.md) | 按需社区专题与个人场景保留；参考图白盒、草图快速 Layout、静态帧构图与比例校正、Layout 稀疏贝塞尔与日式一拍二动画、植物生长、花海错峰与路径触发、角色素体与二次元五官分层形态键拟合及骨骼同步、已绑定素体的偏瘦/丰腴成套体型形态键、二次元网格头发参考分区与主团探索、工程性能分析、资源缺失排查、几何节点创建与效果诊断/迁移/简化、项目 NPR 双响应与法线、独立呼吸 NLA、骨骼风动与次级飘动、凹点/UV修形与实化穿插定位、已有角色权重体检与基础修补、多实例、资产入库与缩略图验证 |
 | Blender · 材质灯光合成 | [blender-material-lighting-compositing](blender/blender-material-lighting-compositing/SKILL.md) | 材质灯光合成技能组；贴图优先、可拆改的通道主轴、通用工具组复用、按机位部署光学工具，以及 5.3 后期层到 5.2 常规合成的迁移与依赖处理 |
 | Blender | [blender-character-posing](blender/blender-character-posing/SKILL.md) | 按参考匹配相机、用骨架代理与关节投影核对大动作，适配控制器并分阶段检查手势与接触 |
-| Blender | [blender-addon-maintenance](blender/addon-development/SKILL.md) | 多人协作插件开发：模块边界、分支与留档；父子级世界变换/局部PSR、Sky/Sun目标联动，以及真实交互和撤销/重做验证；draw handler 叠加层的坐标系分路与截图量化验收 |
+| Blender | [blender-addon-maintenance](blender/addon-development/SKILL.md) | 多人协作插件开发：模块边界、注册和现场验证；父子级世界/局部PSR、既有相机与Shakify机组、动画检查及Action/NLA时间定位、Sky/Sun联动，以及撤销/重做和叠加层截图验收 |
 | 3D 打印 | [3d-print-analysis](3dprinter/3d-print-analysis/SKILL.md) | 结合模型、切片、实物及过程定位问题；包含[圆润分色件外壳修复](3dprinter/3d-print-analysis/references/rounded-part-mesh-repair.md)与 Subdivision 2、3 级复查，以及预分件几何预检、公差布尔、切片和实体试印对照 |
 | Style3D 建模 | [style3d-garment-workflow](style3d/style3d-garment-workflow/SKILL.md) | 参考图分件、纸样与模拟验收；结合 ChatGarment 样例判断初稿价值 |
 | 博客 | [blog-setup](blog_setup/SKILL.md) | Hexo 博客持续维护：媒体优化、flomo 铭记同步、内容/主题与构建检查、Git 协作 |
-| 文本处理 | 待实际任务后添加 | 按真实需求积累编辑、整理与转换流程 |
+| 文本创作 | [writing-brief](text/writing-brief/SKILL.md) | 创作性文本先做需求澄清（用途、长度、发散度、意象程度、语体温度、人称与顺序），在用户满意的表达上拓展；供项目表述、人设卡、模组与世界文本生成复用 |
 | After Effects | [ae-mcp-workflow](ae/ae-mcp-workflow/SKILL.md) | 通过 AE MCP 核对连接与当前工程，按参考视频用可编辑形状和缩放制作动效，并验证渲染交付 |
 | SpeedTree | [speedtree-mcp-workflow](speedtree/speedtree-mcp-workflow/SKILL.md) | 通过本机 dcc-mcp-speedtree 以文件方式编辑 SPM 生成器图、按教程分阶段还原植物，并用官方命令行导出复核；不实时操控 GUI |
 | 电脑使用 | [computer-troubleshooting](电脑使用/computer-troubleshooting/SKILL.md) | Windows 日志与进程证据采集、应用卡死/驱动异常诊断、隔离后台对照，以及跨电脑维修记录；先识别编译等待，减少用户手动复现 |
@@ -38,6 +39,7 @@
 agent_skills_visn/
 ├── README.md / AGENTS.md
 ├── docs/skill-building.md
+├── code-development/software-development-workflow/SKILL.md
 ├── concept-design/concept-design-workflow/SKILL.md
 ├── blender/
 │   ├── blender-workflow/SKILL.md
@@ -51,13 +53,14 @@ agent_skills_visn/
 ├── 电脑使用/computer-troubleshooting/SKILL.md
 ├── c4d/c4d-mcp-workflow/SKILL.md
 ├── blog_setup/SKILL.md
+├── text/writing-brief/SKILL.md                     # 创作性文本的需求澄清与拓展
 ├── Special_Missions/微信聊天记录提取语料/SKILL.md   # 微信聊天记录导出（HTML归档 + 语料两分支）
 ├── Special_Missions/自动剪藏素材分流/SKILL.md       # 剪藏→素材库自动化脚本（下载/入库/删源）
 ├── Special_Missions/seiyuugraph-workflow/SKILL.md # 声优关系图谱的开发、数据与发行交接
 └── flomo_to_moment/    旧命令兼容入口，无独立 Skill
 ```
 
-按领域组织，每个可以独立使用的技能有自己的文件夹和 `SKILL.md`。后续可使用 `text/<skill-name>/`；有实际技能时再创建，不提前堆放空模板。已有角色摆静态动作可直接读 [blender-character-posing](blender/blender-character-posing/SKILL.md)，连接和社区资料的通用规则仍由 Blender 总入口维护。
+按领域组织，每个可以独立使用的技能有自己的文件夹和 `SKILL.md`。文本创作入口见 [writing-brief](text/writing-brief/SKILL.md)；新增文本类技能继续使用 `text/<skill-name>/`，有实际技能时再创建，不提前堆放空模板。已有角色摆静态动作可直接读 [blender-character-posing](blender/blender-character-posing/SKILL.md)，连接和社区资料的通用规则仍由 Blender 总入口维护。
 
 - `SKILL.md`：说明何时使用、核心决策与完成标准。
 - `references/`：按需读取的流程细节和真实案例。案例中的路径、端口和参数仅代表当时现场。
@@ -69,6 +72,10 @@ agent_skills_visn/
 仓库是技能源文件合集，放入仓库不等于已经安装到 Agent 的技能发现目录。可以直接让助手读取指定技能：
 
 > 请读取这个仓库的 `blender/blender-workflow/SKILL.md`，从当前选中的节点开始，把它合并进我指定的资产库文件，保留参数并制作缩略图。
+
+### 代码开发：开工前读取
+
+所有承担代码任务的 Agent 应先读 [代码开发与审核](code-development/software-development-workflow/SKILL.md)，再结合目标项目的协作规则与领域技能开展工作。适用范围及必读要求见 [AGENTS.md](AGENTS.md#代码开发任务必读)。
 
 ### 概念设计：按工作模块逐步完善
 
@@ -133,6 +140,14 @@ python blender/blender-workflow/scripts/prepare_community_skills.py --skills ble
 博客以 [blog-setup](blog_setup/SKILL.md) 为统一入口，媒体和 [flomo 同步](blog_setup/references/flomo-sync.md) 按需读取，原 [flomo 开发案例](blog_setup/references/2026-10-29-flomo-sync-case.md) 保留。后续博客功能优先补充流程和案例，不逐功能创建新 Skill。
 
 flomo_to_moment 目录只保留旧命令/资料链接转接；旧命令现在默认预览，写入需 --apply。若外部已有独立 flomo 技能安装，应检查并改用 blog-setup；本次不修改用户级关联。
+
+### 创作性文本：先对齐再写
+
+[writing-brief](text/writing-brief/SKILL.md) 不提供句式库。流程是先确认文本用在哪、多长、发散到什么程度、意象多重、语体偏戏剧还是日常、用什么人称；用户只有模糊形象时改用引导，一次问一到两个具体问题，不问形容词；用户已写出满意句子时只做拓展，不替换；连续被否两次则转去问用户自己会怎么写。人设卡、模组与游戏内文本的生成流程，可把参数表和用户样例作为输入引用。
+
+[人设卡的创作引导](text/writing-brief/references/character-card-guide.md) 给出车卡时的问法对照、卡住时的处理、反模式与字段顺序。
+
+[一次项目表述迭代](text/writing-brief/references/2026-12-11-wording-iteration.md) 记录单次被否的输出、用户采用的句子及其结构观察，并明确区分已验证事实与未确认推断。
 
 ### 在 Codex 中关联安装个人入口
 
