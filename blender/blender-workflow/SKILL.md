@@ -52,40 +52,41 @@ python scripts/prepare_community_skills.py --skills blender-scene-setup blender-
 
 ## 按任务选择流程
 
-- 普通场景查询或编辑：先读相关对象、材质、修改器等状态，再实施最小必要变更，按可观察结果验证。
-- 3D 打印用的圆润分色件需要纠正 AI 分块、按参考或用户着色校核边界、保留布尔穿插并逐件封口时，读取 [语义分区与分件闭合](../../3dprinter/3d-print-analysis/references/semantic-color-partition.md)。
-- 3D 打印用的圆润分色件补面、封孔与非流形修复：读取 [圆润分色打印件修复](../../3dprinter/3d-print-analysis/references/rounded-part-mesh-repair.md)，配合社区 `blender-asset-qa`。以健康外表或用户手补面为基准，先接顺外壳再清接缝，用基础网格和非破坏性的 Subdivision 2、3 级对照。若本技能通过文件系统链接加载，从技能源目录解析此跨领域引用。
-- 基础材质细化、贴图通道与节点整理、按机位部署或迁移雾气等光学工具，以及相关色彩管理与合成工作：进入[材质灯光合成技能组](../blender-material-lighting-compositing/SKILL.md)。该入口维护贴图优先、可拆改主轴和通用组复用等个人做法；5.3 后期层降版或从历史恢复合成时，按需读其中的[效果栈迁移](../blender-material-lighting-compositing/references/compositor-effects-migration.md)。本入口继续负责连接、现场保留与社区资料装载。
-- 参考图白盒、Box 粗模、建筑与人物比例校正：读取 [references/whitebox-blockout.md](references/whitebox-blockout.md)，CG 静态帧以主相机构成与镜头内可信度优先，尺度作为基准，允许为构图调整隐藏空间；明确要求实景或多视角还原时保留相应尺寸约束。二维概括与三维搭建按用户当前阶段交付。案例证据及生图能力缺口见 [references/2026-11-09-courtyard-blockout.md](references/2026-11-09-courtyard-blockout.md)。
-- 既有建筑按圈选删减门组/开间、保留门柱尺度与屋檐曲线：读取 [建筑删减开间与接合](references/architectural-bay-removal.md)，按柱网找等价切面，先备份并在后台验缝，再替换现场 Mesh；开放边、流形与打印验收分别判断。
-- 用简笔草图、分镜或截图红线快速搭建 Layout 时，读取 [references/rapid-sketch-layout.md](references/rapid-sketch-layout.md)，先定实景、插画或指定镜头的约束，用可编辑色块、剪影和少量关键姿势验证构图。红线按轮廓、路径及交汇前后逐条读；核心单体转正式资产时，再按用途检查三维导向和多视角。
-- 固定相机按参考定位建筑白盒，或接到用户提供的参考叠图时，读[固定机位的建筑定位](references/whitebox-blockout.md#固定机位的建筑定位与叠图对齐)。同时核对俯视排次、墙身与屋顶比例、主镜头可见占比和台基接地。
-- 新构图保留前景、只重排既有背景建筑，或参考“类似感觉”而非严格位置：读取 [references/whitebox-blockout.md](references/whitebox-blockout.md) 中的既有场景重构图流程，联合检查地面关系、留白、纵深和建筑重叠；原布局与强匹配版本的 50% 中点仅是值得尝试的候选。
-- 固定主体匹配参考、换焦段保持取景，或撤销后恢复镜头/背景：读取 [references/whitebox-blockout.md](references/whitebox-blockout.md) 中的固定主体镜头流程，先理解原焦段与制作范围，识别正式/临时相机，以指定版本绝对值恢复；轮廓匹配与穿帮、视觉验收分别判断。
-- 工程提示路径未找到、打包资源失败或转换后仍报告缺图：读取 [references/missing-resource-diagnosis.md](references/missing-resource-diagnosis.md)，核对图片状态与实际引用链，区分场景使用者和伪用户保留数据；与 MaxToBlender 既有 Checker 记录对照，诊断与清理分别按本次范围执行。
-- 工程卡顿、切换可见性延迟或节点求值慢：读取 [references/project-performance.md](references/project-performance.md)。从具体触发动作和当前有效分支做对照，区分实测与推测；简报定位、依据、可能原因和优先操作，硬件与底层细节按追问展开。
-- 创建或修改几何节点：按社区分流加载必要专题，并读取 [references/procedural-node-effects.md](references/procedural-node-effects.md) 中的高成本字段与烘焙输出要求；特别检查 Geometry Proximity 是否绕过 Bake 直通 Output Attributes。
-- 按 Box 六面固定 A、切变或缩放 B、拉伸面间距，或用空物体匹配控制范围：读取 [Box 面控制形变](references/bbox-face-deformation.md)，明确世界距离与 Box 方向、矩阵转换、单开关叠加预览和拓扑对应的验证范围。
-- 既有节点参数失效、效果迁移、几何/材质解耦、面板简化或基础粒子改造：读取 [references/procedural-node-effects.md](references/procedural-node-effects.md)，结合控制链、采样空间、接口映射与可恢复的视觉基线处理。薄雪只覆盖部分或远景缺少堆积感时，按其中的积雪分支区分覆盖、体积与颗粒。
-- 用户常规三渲二双响应材质、风格化法线或 5.3 灯光节点：读取 [NPR 双响应基线与近期实践](references/npr-dual-response.md)，按现有信号链复用，区分原型和用户指定基线。
-- 可重新摆姿势的独立呼吸 NLA、Mixamo/Rigify 头肩起伏：读取 [呼吸参数层流程与验证](references/breathing-nla.md)，使用其中脚本与匹配窗口，保留基础 Action/NLA 和未插帧姿势。
-- 已有旗帜、布带、裙摆等骨骼附件的风动/次级飘动，或齐动、硬板感、噪波顿挫：按实际需要加载动画、绑定或模拟专题，并读取 [骨骼次级运动](references/bone-secondary-motion.md)；区分共同主运动与错拍小波动、确定性下垂与物理求解，按需读其中探索反例。
-- 动画附件上的薄布需要物理惯性/碰撞、固定端渐硬，或缩放后旧缓存脱离、出现贴住：读取 [薄布条与形变烘焙](references/cloth-strips-and-baked-motion.md)，按当前尺度建立 Pin 与代理，明确主运动和缓存所有权；其中保留局部有效及未完成的视觉验收，重试时先核对新增条件。
-- 移动凹点/局部控制顶点并保留贴图，或修形后出现穿插：读取 [变形中心与 UV](references/deformation-center-and-uv.md)；明确图案位置与 UV 数值的区别，分开变形/碰撞/缓存参考，按同帧修改器对照定位问题。
-- 已有角色的蒙皮体检、左右串动或关节权重修补：加载社区绑定专题并读取 [references/skin-weight-repair.md](references/skin-weight-repair.md)，先用隔离动作证实问题；Rigify 分段映射或旧修复路线重试时按该参考读取案例。
-- 已有绑定角色按参考图校准素体比例、局部体态融合、二次元五官/眼型睫毛与瞳距形态键拆分或同步关节控制器：加载社区雕刻、绑定、面部形态键与材质/渲染专题，并读取 [references/character-silhouette-fitting.md](references/character-silhouette-fitting.md)；先锁定参考图世界坐标、当前姿态逆蒙皮映射与用户已调滑块值，剥离二维遮挡并保证人体与眼窝解剖正确，五官阶段遵守眼内高光/半透明层零写入与细分皮肤正向 BVH 防穿模，必要时同步绑定层并重置 `StretchTo`。
-- 给已有绑定素体新增偏瘦/丰腴等成套体型形态键（不移动关节，分区子键加总控）：加载社区雕刻、绑定与面部形态键专题，并读取 [references/body-type-shapekeys.md](references/body-type-shapekeys.md)；先读网格本地轴向、单位与变形骨位置，位移场折叠到单侧并沿骨轴径向，相邻分区用连续场，写入前留备份并保留用户滑块值。重试均匀径向收围、臀下褶填平或加大躯干骨点前先读其中案例。
-- 二次元网格头发参考识别、主团修形或独立重建：读取 [references/anime-mesh-hair.md](references/anime-mesh-hair.md)，先分清连续主团、游离细束与遮挡接入，再协调路径、宽厚和局部接合；真实人体与头发支撑层分开检查。类似根部孔、鼓包、轮廓越修越怪或准备重试旧路线时，再读该流程引用的马尾探索案例；语义识别、完整可见轮廓、几何 QA 和保存分别验收。
-- 已有骨架角色按参考或文字意图摆静态动作：读取 [blender-character-posing](../blender-character-posing/SKILL.md)；本入口负责连接、现场保留与按需社区资料，姿势、手势和接触的判断由该技能负责。
-- 按参考视频还原 Layout 动作与推拉运镜、制作可继续编辑的稀疏贝塞尔曲线，或制作日式一拍二动画：按社区分流装载 `blender-animation` 等专题，并读取 [references/layout-and-anime-animation.md](references/layout-and-anime-animation.md)；禁止密集逐帧烘焙，已有 `Camera Protection` 时调用「所选物体到上级」创建新父级空物体 K 帧，并用第三方 3/4 检查机位核对三维解剖合理性。
-- 植物生长、花海错峰与沿路径触发：读取 [植物生长与路径动画](references/plant-growth-animation.md)，先确认可编辑单株与关键时机，再独立校验散布、首次触发、株高与持续摆动。
-- botaniq / engon 添加后仍是 Link、已有集合实例需要编辑，或询问预制资产的参数化能力：读取 [链接资产与可编辑转换](references/linked-assets-editability.md)，区分 Blender 资产库导入设置、第三方 Make Editable 开关和已有实例；转换时核对材质依赖及属性 owner。
-- 节点组或集合入库、跨工程追加、资产缩略图，以及把既有网格归为集合实例：读取 [references/asset-library.md](references/asset-library.md)。其中包括实例参数、依赖、分类、主文件合并、嵌入预览及磁盘验证；只做场景内集合化时进入变换补偿分支，不扩展为完整资产入库。
-- 同一资产库使用多个 `.blend`、批量贴图入库，或出现“目录可见但资产为空”：在入库参考基础上读取 [references/asset-browser-compatibility.md](references/asset-browser-compatibility.md)，先核对当前 Blender 版本支持的资产类型，再区分文件内容、生成清单、同步缓存与界面筛选。
-- 同名资产更新、带控制器/材质驱动的系统同步：在入库参考基础上读取 [references/asset-sync.md](references/asset-sync.md)，先比较依赖与变更范围，保留库内布局，再验证实际联动。
-- 复盘本次操作或理解这些约定的来源：读取 [references/2026-10-30-water-normal.md](references/2026-10-30-water-normal.md)。其中路径仅为历史案例，执行前必须重新确认。
-- 复盘天空/涟漪/串珠/空气粒子的节点实践：读取 [references/2026-10-30-node-effects.md](references/2026-10-30-node-effects.md)。其中含参数回退、接口旧值与边界约束的反例，测试结果仅代表当时配置。
-- 整理新的 Blender 经验、维护入口或评估是否拆分技能：读取 [references/skill-maintenance.md](references/skill-maintenance.md)。普通场景操作无需加载这份维护资料。
+按需只读匹配条目指向的参考文件（不要把无关分支一并读入）：
+
+### A. 场景、建筑、白盒与 Layout
+- **普通场景查询或编辑**：先读相关对象、材质、修改器等状态，再实施最小必要变更，按可观察结果验证。
+- **参考图白盒、固定机位叠图、既有场景重构图或固定主体镜头匹配**：读 [白盒搭建流程](references/whitebox-blockout.md)（院落生图探索与边界见 [2026-11-09 案例](references/2026-11-09-courtyard-blockout.md)）。
+- **既有建筑按圈选删减门组/开间并接合**：读 [建筑删减开间与接合](references/architectural-bay-removal.md)。
+- **简笔草图、分镜或截图红线快速搭建 Layout**：读 [快速 Layout 流程](references/rapid-sketch-layout.md)。
+- **3D 打印圆润分色件分区闭合 / 补面修非流形**：读 [语义分区与分件闭合](../../3dprinter/3d-print-analysis/references/semantic-color-partition.md) 或 [圆润分色打印件修复](../../3dprinter/3d-print-analysis/references/rounded-part-mesh-repair.md)（配合 `blender-asset-qa`）。
+
+### B. 几何节点、材质灯光、物理与动画
+- **创建/修改几何节点、效果迁移、参数简化、基础粒子或积雪**：按需加载社区专题并读 [节点效果工作流](references/procedural-node-effects.md)。
+- **Box 六面控制形变 / 切变 / 拉伸**：读 [Box 面控制形变](references/bbox-face-deformation.md)。
+- **基础材质细化、贴图选区、机位光学工具与 5.3→5.2 合成迁移**：转入 [材质灯光合成技能组](../blender-material-lighting-compositing/SKILL.md)（5.3 后期降版读其 [效果栈迁移](../blender-material-lighting-compositing/references/compositor-effects-migration.md)）。
+- **NPR 三渲二双响应材质与风格化法线**：读 [NPR 双响应基线](references/npr-dual-response.md)。
+- **可重新摆姿势的独立呼吸 NLA（头肩起伏）**：读 [呼吸参数层流程与验证](references/breathing-nla.md)。
+- **旗帜/布带/裙摆骨骼风动、薄布条物理烘焙或局部修形保 UV**：按需加载动画/绑定/模拟专题，并分别读 [骨骼次级运动](references/bone-secondary-motion.md)、[薄布条与形变烘焙](references/cloth-strips-and-baked-motion.md) 或 [变形中心与 UV](references/deformation-center-and-uv.md)。
+- **参考视频 Layout 运镜、稀疏贝塞尔或日式一拍二动画**：加载 `blender-animation`，读 [Layout 与动画工作流](references/layout-and-anime-animation.md)。
+- **植物生长、花海错峰与路径触发**：读 [植物生长与路径动画](references/plant-growth-animation.md)。
+
+### C. 角色素体、五官、毛发与摆姿
+- **已有骨架角色摆静态动作**：转入 [blender-character-posing](../blender-character-posing/SKILL.md)（本入口继续负责连接、现场与社区装载）。
+- **已有角色蒙皮体检、左右串动或关节权重修补**：加载社区绑定专题并读 [权重修复流程](references/skin-weight-repair.md)。
+- **绑定角色按参考图校准身体素体比例、局部体态与骨骼同步**：加载 `blender-core`/`sculpting`/`character-rigging`/`facial-shapekeys`，读 [素体比例与体态拟合流程](references/character-silhouette-fitting.md)。
+- **二次元脸部五官/眼睫毛/瞳距形态键、眼睛材质或通用头模迁移 Rigify**：加载上述专题与 `pbr-materials`/`rendering`，读 [脸部五官、眼睛与头模迁移流程](references/facial-shapekeys-and-eyes.md)。
+- **不改关节新增偏瘦/丰腴等成套体型形态键**：加载雕刻/绑定/面部形态键专题，读 [体型形态键流程](references/body-type-shapekeys.md)。
+- **二次元网格头发参考识别、主团修形或重建**：读 [二次元网格头发流程](references/anime-mesh-hair.md)（遇根部孔/鼓包或重试旧路线时再读 [马尾探索案例](references/2026-11-19-anime-hair-exploration.md)）。
+
+### D. 资产库、链接转换与工程排查
+- **botaniq / engon 等链接资产转可编辑或实例依赖核对**：读 [链接资产与可编辑转换](references/linked-assets-editability.md)。
+- **节点组/集合入库、跨工程追加、缩略图或场景内集合化**：读 [资产入库流程](references/asset-library.md)；涉及多 `.blend` 库或“目录可见但资产为空”加读 [资产浏览器兼容性](references/asset-browser-compatibility.md)；同名资产与驱动系统同步加读 [既有资产同步](references/asset-sync.md)。
+- **路径未找到、打包缺图诊断**：读 [缺失资源诊断](references/missing-resource-diagnosis.md)。
+- **工程卡顿、节点求值慢或切换可见性延迟**：读 [工程性能分析](references/project-performance.md)。
+
+### E. 历史复盘与技能维护（仅追溯或重试同类探索时读取）
+- 水面法线入库案例：[2026-10-30-water-normal.md](references/2026-10-30-water-normal.md) ｜ 天空/涟漪/粒子案例：[2026-10-30-node-effects.md](references/2026-10-30-node-effects.md) ｜ 角色定制与 AI 头发反例：[2026-12-06-mizore-hair-face-lessons.md](references/2026-12-06-mizore-hair-face-lessons.md) ｜ 技能维护规则：[skill-maintenance.md](references/skill-maintenance.md)。
 
 ## 真实 Blender 中的实现约束
 

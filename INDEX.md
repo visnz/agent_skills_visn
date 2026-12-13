@@ -1,0 +1,30 @@
+# agent_skills_visn 快速路由表（Agent 查库专用）
+
+> 本表专供 Agent 快速定位适配技能（约 1 KB）。仓库说明与安装指南见 [README.md](README.md)；**仅在新增/更新技能或整理复盘时**才需读取 [docs/skill-building.md](docs/skill-building.md)。
+
+## 长期领域技能
+
+| 领域 | 技能入口 | 适用触发场景 |
+| --- | --- | --- |
+| 代码开发 | [software-development-workflow](code-development/software-development-workflow/SKILL.md) | 软件、插件代码库、长期自动化脚本的开发、缺陷修复与代码审查 |
+| 概念设计 | [concept-design-workflow](concept-design/concept-design-workflow/SKILL.md) | 图片选型、美术考究、著名出处核查与概念组合建议 |
+| Blender 总入口 | [blender-workflow](blender/blender-workflow/SKILL.md) | 场景/节点/几何/角色体型五官毛发/动画物理/资产入库/性能与社区按需加载 |
+| Blender 材质合成 | [blender-material-lighting-compositing](blender/blender-material-lighting-compositing/SKILL.md) | 材质通道细化、贴图选区、机位光学工具与 5.3→5.2 合成迁移 |
+| Blender 角色摆姿 | [blender-character-posing](blender/blender-character-posing/SKILL.md) | 已有骨架角色按参考图或意图摆静态姿势、手势与接触 |
+| Blender 插件开发 | [blender-addon-maintenance](blender/addon-development/SKILL.md) | Blender 插件代码库 operator/面板开发、撤销验证与现场隔离测试 |
+| 3D 打印 | [3d-print-analysis](3dprinter/3d-print-analysis/SKILL.md) | FDM 切片/实物故障定位、分色件外壳修复、公差布尔与可打印性 |
+| Cinema 4D | [c4d-mcp-workflow](c4d/c4d-mcp-workflow/SKILL.md) | 通过 C4D MCP `exec_python` 建模、材质、渲染、骨骼与 MoGraph 动效 |
+| Style3D | [style3d-garment-workflow](style3d/style3d-garment-workflow/SKILL.md) | 服装参考分件、纸样缝合模拟、多视图验收与图像转纸样评估 |
+| After Effects | [ae-mcp-workflow](ae/ae-mcp-workflow/SKILL.md) | AE MCP 工程检查、参考视频可编辑动效复刻与导出色彩验证 |
+| SpeedTree | [speedtree-mcp-workflow](speedtree/speedtree-mcp-workflow/SKILL.md) | 通过 `dcc-mcp-speedtree` 编辑 SPM 生成器图并命令行导出复核 |
+| 博客维护 | [blog-setup](blog_setup/SKILL.md) | `hexo_visn` 博客媒体优化、flomo 同步、原稿导入、主题与 Git 协作 |
+| 文本创作 | [writing-brief](text/writing-brief/SKILL.md) | 创作性文本/人设卡/世界观设定先做需求澄清与局部拓展 |
+| 电脑排障 | [computer-troubleshooting](电脑使用/computer-troubleshooting/SKILL.md) | Windows 日志/进程证据采集、卡死/驱动异常诊断与维修记录 |
+
+## 特殊任务（`Special_Missions`）
+
+| 技能入口 | 适用触发场景 |
+| --- | --- |
+| [wechat-chat-export](Special_Missions/微信聊天记录提取语料/SKILL.md) | 微信 3.x/4.x 解密导出 HTML 归档 / A-B 语料，既有阅读器与社交来源维护 |
+| [auto-collect-triage](Special_Missions/自动剪藏素材分流/SKILL.md) | Wolai 剪藏自动下载小红书/X 视频图片并入库 Eagle、确认后删源 |
+| [seiyuugraph-workflow](Special_Missions/seiyuugraph-workflow/SKILL.md) | SeiyuuGraph 声优关系图谱开发、SQLite 迁移、OSS 只读站与空库发行 |

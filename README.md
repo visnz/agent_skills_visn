@@ -2,7 +2,7 @@
 
 我的个人 Agent 技能合集。把真实协作中的操作方法、需求、已验证经验及有价值的未完成探索整理成可复用 skill 与案例，让后续助手更快理解我的工作方式，并把操作完成到可检查、可继续使用的结果。
 
-目前包含概念设计、Blender、Cinema 4D、3D 打印、Style3D、After Effects、SpeedTree、博客等领域；后续按实际任务继续积累。
+目前包含概念设计、Blender、Cinema 4D、3D 打印、Style3D、After Effects、SpeedTree、博客等领域；后续按实际任务继续积累。**Agent 快速查库请直接读取精简路由表 [INDEX.md](INDEX.md)**。
 
 ## 技能索引
 
@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | 代码开发 | [software-development-workflow](code-development/software-development-workflow/SKILL.md) | 软件、插件、脚本与自动化的开发和审核入口，覆盖开发优先级、兼容性、诊断、真实交互与回归验收 |
 | 概念设计 | [concept-design-workflow](concept-design/concept-design-workflow/SKILL.md) | 概念设计协作总入口；已沉淀美术考究与图片选型偏好，预留氛围图、细节改进、概念脑洞联想模块，按后续实际任务逐步完善 |
-| Blender | [blender-workflow](blender/blender-workflow/SKILL.md) | 按需社区专题与个人场景保留；参考图白盒、草图快速 Layout、静态帧构图与比例校正、Layout 稀疏贝塞尔与日式一拍二动画、植物生长、花海错峰与路径触发、角色素体与二次元五官分层形态键拟合及骨骼同步、已绑定素体的偏瘦/丰腴成套体型形态键、二次元网格头发参考分区与主团探索、工程性能分析、资源缺失排查、几何节点创建与效果诊断/迁移/简化、项目 NPR 双响应与法线、独立呼吸 NLA、骨骼风动与次级飘动、凹点/UV修形与实化穿插定位、已有角色权重体检与基础修补、多实例、资产入库与缩略图验证 |
+| Blender | [blender-workflow](blender/blender-workflow/SKILL.md) | 按需社区专题与个人场景调度总入口；白盒/Layout/镜头校正、几何节点与物理动画、素体/五官/头发、性能优化与资产入库（明细见技能内路由） |
 | Blender · 材质灯光合成 | [blender-material-lighting-compositing](blender/blender-material-lighting-compositing/SKILL.md) | 材质灯光合成技能组；贴图优先、可拆改的通道主轴、通用工具组复用、按机位部署光学工具，以及 5.3 后期层到 5.2 常规合成的迁移与依赖处理 |
 | Blender | [blender-character-posing](blender/blender-character-posing/SKILL.md) | 按参考匹配相机、用骨架代理与关节投影核对大动作，适配控制器并分阶段检查手势与接触 |
 | Blender | [blender-addon-maintenance](blender/addon-development/SKILL.md) | 多人协作插件开发：模块边界、注册和现场验证；父子级世界/局部PSR、既有相机与Shakify机组、动画检查及Action/NLA时间定位、Sky/Sun联动，以及撤销/重做和叠加层截图验收 |
@@ -191,12 +191,16 @@ Antigravity 的用户级自定义目录是 `~/.gemini/config/`。在 Windows 环
 ```json
 {
   "entries": [
+    { "path": "C:/Users/<user>/Documents/git/agent_skills_visn/code-development" },
     { "path": "C:/Users/<user>/Documents/git/agent_skills_visn/concept-design" },
     { "path": "C:/Users/<user>/Documents/git/agent_skills_visn/blender" },
     { "path": "C:/Users/<user>/Documents/git/agent_skills_visn/3dprinter" },
     { "path": "C:/Users/<user>/Documents/git/agent_skills_visn/style3d" },
     { "path": "C:/Users/<user>/Documents/git/agent_skills_visn/ae" },
     { "path": "C:/Users/<user>/Documents/git/agent_skills_visn/speedtree" },
+    { "path": "C:/Users/<user>/Documents/git/agent_skills_visn/c4d" },
+    { "path": "C:/Users/<user>/Documents/git/agent_skills_visn/text" },
+    { "path": "C:/Users/<user>/Documents/git/agent_skills_visn/电脑使用" },
     { "path": "C:/Users/<user>/Documents/git/agent_skills_visn", "include_only": ["blog_setup"] },
     { "path": "C:/Users/<user>/Documents/git/agent_skills_visn/Special_Missions" }
   ]
@@ -257,7 +261,7 @@ Agent 在开始任务的首条回复中简短说明拟检查/使用的技能、�
 ## 任务规模、沉淀提醒与特殊任务
 
 - 开始执行前先粗估工作量、需要的上下文和验证成本；工作范围明显扩大时重新评估。预计涉及大批量文件、反复长链试错、长时间运行或大量资料装载时，先反馈范围、主要成本与可缩小方案，等待用户选择后开展高成本部分。不虚构精确 token 消耗。
-- 一项较完整、较大的任务结束或接近结束，且确有值得复用的新经验时，提醒一次并询问是否按本 README 及建设规范整理技能。小修、普通问答和同一任务的中间步骤不反复提醒；用户已经要求整理时直接完成，无需再问。
+- 一项较完整、较大的任务**经用户明确验收通过或确认完结后**，若确有值得复用的新经验，再提醒一次并询问是否按本 README 及建设规范整理技能。**用户尚未验收或刚交付等待反馈时，严禁提前询问沉淀**。小修、普通问答和同一任务的中间步骤不提醒；用户已经要求整理时直接完成，无需再问。
 - `Special_Missions` 允许保存任务专用流程、明确限定的环境参数与特殊经验，不要求都推广为通用技能。仍须区分事实和推测、如实声明验证范围，并保证脚本和说明一致。
 
 这些约定适用于读到本仓库规则的 Agent。若希望其他项目也普遍遵守，应在相应项目或用户级规则中明确引用；仅修改本仓库 README 不会自动约束所有对话。
