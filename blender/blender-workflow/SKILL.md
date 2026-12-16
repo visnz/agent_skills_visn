@@ -41,6 +41,13 @@ python scripts/prepare_community_skills.py --skills blender-scene-setup blender-
 
 节点解释与诊断默认简短回答结论、实际影响及必要操作；用户追问再展开。明确要求教学或逐参数说明时再详细讲解，不把每次节点查询扩成完整教程。
 
+针对长期镜头迭代、接手旧会话或用户用截图标注局部效果时，读取 [镜头迭代、现场接手与验收](references/shot-review-and-handoff.md)。其中记录已确认的视觉关注、控制交接偏好和少图验收方式。
+
+## 修改现有模型
+
+- **默认在现有网格上局部修改。** 根据用户指的对象、截图标注或当前选择确定改动范围。优先移动、拉伸、桥接或补必要的面，保留范围外的轮廓、分段和拓扑。涉及 UV、材质、绑定或共享网格时，核对这些依赖和相关使用者。
+- **建议重拓扑或重构时，先和用户商量。** 用户已明确要求时，按指定范围执行。若认为重拓扑、重网格化或重建部件更合适，先说明原模型上能做什么、局部方案的限制、重做的收益和会影响哪些部位与已有数据。等用户选定方案后再执行重做。范围清楚的局部编辑可以直接做。
+
 ## 连接、实例与现场
 
 1. 优先使用现有 Blender MCP 工具；首次连接读取插件状态和场景信息。
@@ -73,6 +80,7 @@ python scripts/prepare_community_skills.py --skills blender-scene-setup blender-
 - 动画附件上的薄布需要物理惯性/碰撞、固定端渐硬，或缩放后旧缓存脱离、出现贴住：读取 [薄布条与形变烘焙](references/cloth-strips-and-baked-motion.md)，按当前尺度建立 Pin 与代理，明确主运动和缓存所有权；其中保留局部有效及未完成的视觉验收，重试时先核对新增条件。
 - 移动凹点/局部控制顶点并保留贴图，或修形后出现穿插：读取 [变形中心与 UV](references/deformation-center-and-uv.md)；明确图案位置与 UV 数值的区别，分开变形/碰撞/缓存参考，按同帧修改器对照定位问题。
 - 已有角色的蒙皮体检、左右串动或关节权重修补：加载社区绑定专题并读取 [references/skin-weight-repair.md](references/skin-weight-repair.md)，先用隔离动作证实问题；Rigify 分段映射或旧修复路线重试时按该参考读取案例。
+- 已有动画的角色在近景出现肩颈挤压、肘腕粗细或袖子松量问题时，按需加载绑定与形态键专题，读取 [动画角色的肩颈与袖口修形](references/shot-character-deformation.md)。
 - 已有绑定角色按参考图校准素体比例、局部体态融合、二次元五官/眼型睫毛与瞳距形态键拆分或同步关节控制器：加载社区雕刻、绑定、面部形态键与材质/渲染专题，并读取 [references/character-silhouette-fitting.md](references/character-silhouette-fitting.md)；先锁定参考图世界坐标、当前姿态逆蒙皮映射与用户已调滑块值，剥离二维遮挡并保证人体与眼窝解剖正确，五官阶段遵守眼内高光/半透明层零写入与细分皮肤正向 BVH 防穿模，必要时同步绑定层并重置 `StretchTo`。
 - 给已有绑定素体新增偏瘦/丰腴等成套体型形态键（不移动关节，分区子键加总控）：加载社区雕刻、绑定与面部形态键专题，并读取 [references/body-type-shapekeys.md](references/body-type-shapekeys.md)；先读网格本地轴向、单位与变形骨位置，位移场折叠到单侧并沿骨轴径向，相邻分区用连续场，写入前留备份并保留用户滑块值。重试均匀径向收围、臀下褶填平或加大躯干骨点前先读其中案例。
 - 二次元网格头发参考识别、主团修形或独立重建：读取 [references/anime-mesh-hair.md](references/anime-mesh-hair.md)，先分清连续主团、游离细束与遮挡接入，再协调路径、宽厚和局部接合；真实人体与头发支撑层分开检查。类似根部孔、鼓包、轮廓越修越怪或准备重试旧路线时，再读该流程引用的马尾探索案例；语义识别、完整可见轮廓、几何 QA 和保存分别验收。
@@ -82,7 +90,7 @@ python scripts/prepare_community_skills.py --skills blender-scene-setup blender-
 - botaniq / engon 添加后仍是 Link、已有集合实例需要编辑，或询问预制资产的参数化能力：读取 [链接资产与可编辑转换](references/linked-assets-editability.md)，区分 Blender 资产库导入设置、第三方 Make Editable 开关和已有实例；转换时核对材质依赖及属性 owner。
 - 节点组或集合入库、跨工程追加、资产缩略图，以及把既有网格归为集合实例：读取 [references/asset-library.md](references/asset-library.md)。其中包括实例参数、依赖、分类、主文件合并、嵌入预览及磁盘验证；只做场景内集合化时进入变换补偿分支，不扩展为完整资产入库。
 - 同一资产库使用多个 `.blend`、批量贴图入库，或出现“目录可见但资产为空”：在入库参考基础上读取 [references/asset-browser-compatibility.md](references/asset-browser-compatibility.md)，先核对当前 Blender 版本支持的资产类型，再区分文件内容、生成清单、同步缓存与界面筛选。
-- 同名资产更新、带控制器/材质驱动的系统同步：在入库参考基础上读取 [references/asset-sync.md](references/asset-sync.md)，先比较依赖与变更范围，保留库内布局，再验证实际联动。
+- 同名资产更新、带控制器/材质驱动的系统同步：在入库参考基础上读取 [references/asset-sync.md](references/asset-sync.md)，先比较依赖与变更范围，保留库内布局，再验证实际联动。从 SVN 恢复被删对象时，读其中的[局部恢复流程](references/asset-sync.md#从-svn-恢复场景内的个别对象)。
 - 复盘本次操作或理解这些约定的来源：读取 [references/2026-10-30-water-normal.md](references/2026-10-30-water-normal.md)。其中路径仅为历史案例，执行前必须重新确认。
 - 复盘天空/涟漪/串珠/空气粒子的节点实践：读取 [references/2026-10-30-node-effects.md](references/2026-10-30-node-effects.md)。其中含参数回退、接口旧值与边界约束的反例，测试结果仅代表当时配置。
 - 整理新的 Blender 经验、维护入口或评估是否拆分技能：读取 [references/skill-maintenance.md](references/skill-maintenance.md)。普通场景操作无需加载这份维护资料。
