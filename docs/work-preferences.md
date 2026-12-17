@@ -15,8 +15,10 @@
 | --- | --- | --- |
 | 文本创作与人设 | 确认用途和表达方向，保留用户满意的原句。形象还模糊时，用少量能落到场景、动作或台词的问题帮用户说出来。 | [文本创作入口](../text/writing-brief/SKILL.md) |
 | 概念设计与选型 | 从用户给的图出发，识别、拆分、判断可用部分，然后说明怎么组合和哪里要改。 | [概念设计入口](../concept-design/concept-design-workflow/SKILL.md#用户偏好的协作入口) |
-| 镜头创作与验收 | 先看目标机位和帧，优先处理显眼的大形、接边和明暗过渡。以实际画面判断效果，给有判断价值的对照。 | [镜头迭代与交接](../blender/blender-workflow/references/shot-review-and-handoff.md) |
+| 镜头创作与验收 | 先看目标机位和帧，优先处理显眼的大形、接边和明暗过渡。效果先做得清楚可辨，再回收到镜头需要的强度。以实际画面判断效果，给有判断价值的对照。 | [镜头迭代与交接](../blender/blender-workflow/references/shot-review-and-handoff.md) |
+| CP 摄像机运镜 | 先分析参考和可确认的画面变化，再按世界走位、摄像机空间推拉与旋转、焦距逐层讨论。Central、Protection 和 Camera 保持基准状态。单段推拉可 K 在 P 下的运镜层，多段衔接可用 P 上方的共用层，世界移动使用 C 下的控制层。导演示意用对照版本判断是否要变焦，变焦能带来所需效果时再增加焦距动画。 | [CP 摄像机组运镜](../blender/blender-workflow/references/cp-camera-animation.md) |
 | 镜头里的角色修形 | 优先修镜头可见的部位。轮廓比例已认可时，沿用这一变化趋势，单独调整体积或衣料松量。 | [肩颈与袖口修形](../blender/blender-workflow/references/shot-character-deformation.md) |
+| 写实材质细化与交接 | 先按个人资产库的用途说明选贴图。顶层沿 BSDF 逐层可读，各通道独立，同层需要对齐的贴图共用一个 Vector。默认用 Frame 展开。交接给每层的 BSDF 输入和当前强度。 | [写实材质起步与手调](../blender/blender-material-lighting-compositing/references/material-layering.md#写实材质起步与手调) |
 | Blender 工程交接 | 给清楚的主控制和少量直观参数，标出实际值。分别确认临时预览、现场生效和磁盘保存状态。约定入库时，核对目标文件里的最终结果。 | [镜头迭代与交接](../blender/blender-workflow/references/shot-review-and-handoff.md) · [Blender 工作流](../blender/blender-workflow/SKILL.md) |
 | 代码开发与审核 | 先读项目规则，控制改动范围，复用现有逻辑并核对兼容性。按风险验证正常入口、真实交互、回归和承诺支持的撤销。交付写清证据和未覆盖项。 | [代码开发与审核](../code-development/software-development-workflow/SKILL.md#审核与验收偏好) |
 | 归档与隐私 | 只保留能复用的方法、观察和验证边界。入库前检查身份、项目及细节组合的识别风险。 | [脱敏检查](skill-building.md#隐私与脱敏检查) |

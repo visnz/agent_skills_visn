@@ -85,7 +85,8 @@ python scripts/prepare_community_skills.py --skills blender-scene-setup blender-
 - 给已有绑定素体新增偏瘦/丰腴等成套体型形态键（不移动关节，分区子键加总控）：加载社区雕刻、绑定与面部形态键专题，并读取 [references/body-type-shapekeys.md](references/body-type-shapekeys.md)；先读网格本地轴向、单位与变形骨位置，位移场折叠到单侧并沿骨轴径向，相邻分区用连续场，写入前留备份并保留用户滑块值。重试均匀径向收围、臀下褶填平或加大躯干骨点前先读其中案例。
 - 二次元网格头发参考识别、主团修形或独立重建：读取 [references/anime-mesh-hair.md](references/anime-mesh-hair.md)，先分清连续主团、游离细束与遮挡接入，再协调路径、宽厚和局部接合；真实人体与头发支撑层分开检查。类似根部孔、鼓包、轮廓越修越怪或准备重试旧路线时，再读该流程引用的马尾探索案例；语义识别、完整可见轮廓、几何 QA 和保存分别验收。
 - 已有骨架角色按参考或文字意图摆静态动作：读取 [blender-character-posing](../blender-character-posing/SKILL.md)；本入口负责连接、现场保留与按需社区资料，姿势、手势和接触的判断由该技能负责。
-- 按参考视频还原 Layout 动作与推拉运镜、制作可继续编辑的稀疏贝塞尔曲线，或制作日式一拍二动画：按社区分流装载 `blender-animation` 等专题，并读取 [references/layout-and-anime-animation.md](references/layout-and-anime-animation.md)；禁止密集逐帧烘焙，已有 `Camera Protection` 时调用「所选物体到上级」创建新父级空物体 K 帧，并用第三方 3/4 检查机位核对三维解剖合理性。
+- 在既有 CP 摄像机组上 K 推拉、局部取景、世界空间移动或多段衔接时，读取 [CP 摄像机组运镜](references/cp-camera-animation.md)。Central、Protection、Camera 禁止新增动画，曲线写在对应的空物体层。
+- 按参考视频还原 Layout 动作与推拉运镜、制作可继续编辑的稀疏贝塞尔曲线，或制作日式一拍二动画：按社区分流装载 `blender-animation` 等专题，并读取 [references/layout-and-anime-animation.md](references/layout-and-anime-animation.md)；禁止密集逐帧烘焙，有人物表演时用第三方 3/4 检查机位核对三维解剖与接触。
 - 植物生长、花海错峰与沿路径触发：读取 [植物生长与路径动画](references/plant-growth-animation.md)，先确认可编辑单株与关键时机，再独立校验散布、首次触发、株高与持续摆动。
 - botaniq / engon 添加后仍是 Link、已有集合实例需要编辑，或询问预制资产的参数化能力：读取 [链接资产与可编辑转换](references/linked-assets-editability.md)，区分 Blender 资产库导入设置、第三方 Make Editable 开关和已有实例；转换时核对材质依赖及属性 owner。
 - 节点组或集合入库、跨工程追加、资产缩略图，以及把既有网格归为集合实例：读取 [references/asset-library.md](references/asset-library.md)。其中包括实例参数、依赖、分类、主文件合并、嵌入预览及磁盘验证；只做场景内集合化时进入变换补偿分支，不扩展为完整资产入库。

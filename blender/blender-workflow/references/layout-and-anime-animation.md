@@ -21,20 +21,16 @@
 
 ---
 
-## 2. 保护式摄像机层级约定（`Camera Protection`）
+## 2. CP 摄像机组
 
-当场景中已经存在 `Camera Central` → `Camera Protection` → `Camera` 保护层级时：
-
-1. **禁止直接在 `Camera` 对象上 K 动画**，保持 `Camera` 局部变换为 `0 / 0 / 1` 且无 `animation_data`。
-2. 如需在追踪约束之外叠加局部倾斜（Dutch Roll）或局部偏移：在真实 3D 视口上下文中单选 `Camera`，调用用户插件算子 `bpy.ops.object.parent_to_empty_visn()`（「所选物体 到上级」）创建新空物体（如 `Camera_Sub_Protection`），并将局部动画 K 在该新空物体上。
-   - **MCP/脚本调用注意**：`temp_override` 仅覆盖 `window / screen / area / region`，不要覆盖 `object` 或 `selected_objects`，否则单选判断可能异常（参见插件测试参考）。
+遇到 CP 机组时，按 [CP 摄像机组运镜](cp-camera-animation.md) 判断摄像机空间、世界空间及衔接层。Central、Protection 和 Camera 均用作固定基准，镜头曲线写在对应的动画层。
 
 ---
 
 ## 3. 日式一拍二（`2s`）的非破坏性实现与双场景工作流
 
 ### 非破坏性「摄影一拍一 + 角色一拍二」
-- **摄影一拍一（`1s`）**：摄像机与焦点空物体保持稀疏贝塞尔平滑插值（每帧连续移动），避免低帧率推拉产生眩晕与撕裂感；可按参考加入短促的反向预备微推、凌厉 `Tsume` 急拉与轻微过冲回弹。
+- **摄影一拍一（`1s`）**：运镜层与可动画的焦点控制层保持稀疏贝塞尔平滑插值（每帧连续移动），避免低帧率推拉产生眩晕与撕裂感；可按参考加入短促的反向预备微推、凌厉 `Tsume` 急拉与轻微过冲回弹。
 - **角色一拍二（`2s`）**：**不烘焙阶梯点**，在角色稀疏原画关键帧（含明确的反向预备蓄力 `Anticipation`、爆发抽帧张、过冲极值张与落幅）之上，为 F-Curve 挂载非破坏性 `STEPPED` 修改器：
   ```python
   mod = fc.modifiers.new(type='STEPPED')
