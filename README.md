@@ -16,7 +16,7 @@
 | Blender · 材质灯光合成 | [blender-material-lighting-compositing](blender/blender-material-lighting-compositing/SKILL.md) | 材质灯光合成技能组；贴图优先、可拆改的通道主轴、通用工具组复用、按机位部署光学工具，以及 5.3 后期层到 5.2 常规合成的迁移与依赖处理 |
 | Blender | [blender-character-posing](blender/blender-character-posing/SKILL.md) | 按参考匹配相机、用骨架代理与关节投影核对大动作，适配控制器并分阶段检查手势与接触 |
 | Blender | [blender-addon-maintenance](blender/addon-development/SKILL.md) | 多人协作插件开发：模块边界、注册和现场验证；父子级世界/局部PSR、既有相机与Shakify机组、动画检查及Action/NLA时间定位、Sky/Sun联动，以及撤销/重做和叠加层截图验收 |
-| 3D 打印 | [3d-print-analysis](3dprinter/3d-print-analysis/SKILL.md) | 结合模型、切片、实物及过程定位问题；包含[圆润分色件外壳修复](3dprinter/3d-print-analysis/references/rounded-part-mesh-repair.md)与 Subdivision 2、3 级复查，以及预分件几何预检、公差布尔、切片和实体试印对照 |
+| 3D 打印 | [3d-print-analysis](3dprinter/3d-print-analysis/SKILL.md) | 结合模型、切片、实物及过程定位问题；包含[圆润分色件外壳修复](3dprinter/3d-print-analysis/references/rounded-part-mesh-repair.md)与 Subdivision 2、3 级复查，另有 [Tripo 多版选模与初模交接](3dprinter/3d-print-analysis/references/tripo-first-pass.md)、公差布尔、[多件装入与薄边复核](3dprinter/3d-print-analysis/references/figure-assembly-checks.md)、切片与试印对照 |
 | Style3D 建模 | [style3d-garment-workflow](style3d/style3d-garment-workflow/SKILL.md) | 参考图分件、纸样与模拟验收；结合 ChatGarment 样例判断初稿价值 |
 | 博客 | [blog-setup](blog_setup/SKILL.md) | Hexo 博客持续维护：媒体优化、flomo 铭记同步、内容/主题与构建检查、Git 协作 |
 | 文本创作 | [writing-brief](text/writing-brief/SKILL.md) | 创作性文本先做需求澄清（用途、长度、发散度、意象程度、语体温度、人称与顺序），在用户满意的表达上拓展；供项目表述、人设卡、模组与世界文本生成复用 |
@@ -212,6 +212,8 @@ Antigravity 的用户级自定义目录是 `~/.gemini/config/`。在 Windows 环
 配置后即时生效：技能读写直接指向仓库原文件；在已登记领域目录下新增子技能会自动被发现，仅当新建全新的顶层领域目录（如 `text/`）或根目录技能时需同步补充到 `skills.json`。
 
 ## 这份合集怎样记录我的习惯
+
+[我的工作偏好](docs/work-preferences.md) 汇总了创作、工作交接、审核验收、排查和隐私习惯，并链接到各领域的细则。
 
 从已发生的操作中提炼可执行规则，标清适用范围。本次 Blender 任务记录的需求是：
 

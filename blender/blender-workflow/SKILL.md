@@ -41,6 +41,13 @@ python scripts/prepare_community_skills.py --skills blender-scene-setup blender-
 
 节点解释与诊断默认简短回答结论、实际影响及必要操作；用户追问再展开。明确要求教学或逐参数说明时再详细讲解，不把每次节点查询扩成完整教程。
 
+针对长期镜头迭代、接手旧会话或用户用截图标注局部效果时，读取 [镜头迭代、现场接手与验收](references/shot-review-and-handoff.md)。其中记录已确认的视觉关注、控制交接偏好和少图验收方式。
+
+## 修改现有模型
+
+- **默认在现有网格上局部修改。** 根据用户指的对象、截图标注或当前选择确定改动范围。优先移动、拉伸、桥接或补必要的面，保留范围外的轮廓、分段和拓扑。涉及 UV、材质、绑定或共享网格时，核对这些依赖和相关使用者。
+- **建议重拓扑或重构时，先和用户商量。** 用户已明确要求时，按指定范围执行。若认为重拓扑、重网格化或重建部件更合适，先说明原模型上能做什么、局部方案的限制、重做的收益和会影响哪些部位与已有数据。等用户选定方案后再执行重做。范围清楚的局部编辑可以直接做。
+
 ## 连接、实例与现场
 
 1. 优先使用现有 Blender MCP 工具；首次连接读取插件状态和场景信息。
@@ -69,11 +76,13 @@ python scripts/prepare_community_skills.py --skills blender-scene-setup blender-
 - **可重新摆姿势的独立呼吸 NLA（头肩起伏）**：读 [呼吸参数层流程与验证](references/breathing-nla.md)。
 - **旗帜/布带/裙摆骨骼风动、薄布条物理烘焙或局部修形保 UV**：按需加载动画/绑定/模拟专题，并分别读 [骨骼次级运动](references/bone-secondary-motion.md)、[薄布条与形变烘焙](references/cloth-strips-and-baked-motion.md) 或 [变形中心与 UV](references/deformation-center-and-uv.md)。
 - **参考视频 Layout 运镜、稀疏贝塞尔或日式一拍二动画**：加载 `blender-animation`，读 [Layout 与动画工作流](references/layout-and-anime-animation.md)。
+- **既有 CP 摄像机组的推拉、局部取景、世界空间移动或多段衔接**：读 [CP 摄像机组运镜](references/cp-camera-animation.md)。Central、Protection 和 Camera 保持基准状态，曲线写在对应的空物体层。
 - **植物生长、花海错峰与路径触发**：读 [植物生长与路径动画](references/plant-growth-animation.md)。
 
 ### C. 角色素体、五官、毛发与摆姿
 - **已有骨架角色摆静态动作**：转入 [blender-character-posing](../blender-character-posing/SKILL.md)（本入口继续负责连接、现场与社区装载）。
 - **已有角色蒙皮体检、左右串动或关节权重修补**：加载社区绑定专题并读 [权重修复流程](references/skin-weight-repair.md)。
+- **已带动画角色的近景肩颈挤压、肘腕粗细或袖子松量**：按需加载绑定与形态键专题，读 [动画角色的肩颈与袖口修形](references/shot-character-deformation.md)。
 - **绑定角色按参考图校准身体素体比例、局部体态与骨骼同步**：加载 `blender-core`/`sculpting`/`character-rigging`/`facial-shapekeys`，读 [素体比例与体态拟合流程](references/character-silhouette-fitting.md)。
 - **二次元脸部五官/眼睫毛/瞳距形态键、眼睛材质或通用头模迁移 Rigify**：加载上述专题与 `pbr-materials`/`rendering`，读 [脸部五官、眼睛与头模迁移流程](references/facial-shapekeys-and-eyes.md)。
 - **不改关节新增偏瘦/丰腴等成套体型形态键**：加载雕刻/绑定/面部形态键专题，读 [体型形态键流程](references/body-type-shapekeys.md)。
@@ -82,6 +91,7 @@ python scripts/prepare_community_skills.py --skills blender-scene-setup blender-
 ### D. 资产库、链接转换与工程排查
 - **botaniq / engon 等链接资产转可编辑或实例依赖核对**：读 [链接资产与可编辑转换](references/linked-assets-editability.md)。
 - **节点组/集合入库、跨工程追加、缩略图或场景内集合化**：读 [资产入库流程](references/asset-library.md)；涉及多 `.blend` 库或“目录可见但资产为空”加读 [资产浏览器兼容性](references/asset-browser-compatibility.md)；同名资产与驱动系统同步加读 [既有资产同步](references/asset-sync.md)。
+- **从 SVN 恢复场景中被删的个别对象**：读 [既有资产同步的局部恢复流程](references/asset-sync.md#从-svn-恢复场景内的个别对象)。
 - **路径未找到、打包缺图诊断**：读 [缺失资源诊断](references/missing-resource-diagnosis.md)。
 - **工程卡顿、节点求值慢或切换可见性延迟**：读 [工程性能分析](references/project-performance.md)。
 
