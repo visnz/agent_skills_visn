@@ -2,10 +2,17 @@
 
 > 本表专供 Agent 快速定位适配技能（约 1 KB）。仓库说明与安装指南见 [README.md](README.md)；**仅在新增/更新技能或整理复盘时**才需读取 [docs/skill-building.md](docs/skill-building.md)。
 
+## 跨领域个人协作入口
+
+遇到问题咨询、生活或技术讨论、选购选型、学习新事物、计划、个人事务/文件/知识管理、归档清理，或需要按用户价值倾向判断取舍时，先读 [personal-collaboration](personal/personal-collaboration/SKILL.md) 及其个人偏好和相关专题；有实质取舍或尚需澄清需求时，由 [专家问询与共同决策](personal/personal-collaboration/references/consultative-dialogue.md) 引导问询、主动反证与收束。咨询未经批准不扫描其他会话或磁盘；有专门领域操作时同时选用对应技能。普通明确的事实查询或单步执行无需展开整套资料。
+
+**Plan / 跨领域方案规划**：进入 Plan 模式，或需要共同制定任何涉及方法、路线、资源、约束或风险取舍的计划时（如 Blender 工程、代码项目、旅行行程、模组设计、生活学习；举例不限制），读取 [Plan 模式与跨领域方案规划](personal/personal-collaboration/references/planning-and-project-design.md)，同时使用有需要的领域技能。
+
 ## 长期领域技能
 
 | 领域 | 技能入口 | 适用触发场景 |
 | --- | --- | --- |
+| 个人思考与生活管理（跨领域） | [personal-collaboration](personal/personal-collaboration/SKILL.md) | Plan 与项目/技术方案规划、问题咨询、生活与技术讨论、选购选型、学习新知识、管理归档；价值倾向、多视角分析与权衡 |
 | 代码开发 | [software-development-workflow](code-development/software-development-workflow/SKILL.md) | 软件、插件代码库、长期自动化脚本的开发、缺陷修复与代码审查 |
 | 概念设计 | [concept-design-workflow](concept-design/concept-design-workflow/SKILL.md) | 图片选型、美术考究、著名出处核查与概念组合建议 |
 | Blender 总入口 | [blender-workflow](blender/blender-workflow/SKILL.md) | 场景/节点/几何/角色体型五官毛发/动画物理/资产入库/性能与社区按需加载 |

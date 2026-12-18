@@ -10,6 +10,7 @@
 
 | 领域 | 技能 | 用途 |
 | --- | --- | --- |
+| 个人思考与生活管理（跨领域） | [personal-collaboration](personal/personal-collaboration/SKILL.md) | Plan 与项目/技术方案规划、问题咨询、生活与技术讨论、选购选型、学习新知识、管理归档；价值倾向、多视角分析与权衡 |
 | 代码开发 | [software-development-workflow](code-development/software-development-workflow/SKILL.md) | 软件、插件、脚本与自动化的开发和审核入口，覆盖开发优先级、兼容性、诊断、真实交互与回归验收 |
 | 概念设计 | [concept-design-workflow](concept-design/concept-design-workflow/SKILL.md) | 概念设计协作总入口；已沉淀美术考究与图片选型偏好，预留氛围图、细节改进、概念脑洞联想模块，按后续实际任务逐步完善 |
 | Blender | [blender-workflow](blender/blender-workflow/SKILL.md) | 按需社区专题与个人场景调度总入口；白盒/Layout/镜头校正、几何节点与物理动画、素体/五官/头发、性能优化与资产入库（明细见技能内路由） |
@@ -40,6 +41,7 @@
 agent_skills_visn/
 ├── README.md / AGENTS.md
 ├── docs/skill-building.md
+├── personal/personal-collaboration/SKILL.md
 ├── code-development/software-development-workflow/SKILL.md
 ├── concept-design/concept-design-workflow/SKILL.md
 ├── blender/
@@ -193,6 +195,7 @@ Antigravity 的用户级自定义目录是 `~/.gemini/config/`。在 Windows 环
 ```json
 {
   "entries": [
+    { "path": "C:/Users/<user>/Documents/git/agent_skills_visn/personal" },
     { "path": "C:/Users/<user>/Documents/git/agent_skills_visn/code-development" },
     { "path": "C:/Users/<user>/Documents/git/agent_skills_visn/concept-design" },
     { "path": "C:/Users/<user>/Documents/git/agent_skills_visn/blender" },
@@ -216,6 +219,8 @@ Antigravity 的用户级自定义目录是 `~/.gemini/config/`。在 Windows 环
 ## 这份合集怎样记录我的习惯
 
 [我的工作偏好](docs/work-preferences.md) 汇总了创作、工作交接、审核验收、排查和隐私习惯，并链接到各领域的细则。
+
+[个人思考、生活与管理协作](personal/personal-collaboration/SKILL.md) 是跨领域入口：涉及问题咨询、生活或技术讨论、选购、学习、个人事务规划、管理和归档时，先读其中的个人价值倾向并按需进入专家问询与共同决策、咨询与学习、证据与风险决策、管理整理与归档专题；充分澄清需求、主动寻找反证，并在取舍明确后收束。咨询未经批准不扫描其他会话或磁盘。与专门领域技能配合使用；对已有偏好保持适用边界，随用户新确认的反馈修正。进入 Plan 模式或制定任何跨领域方案时（例如 Blender 工程、代码项目、旅行行程、模组设计等），读取 [Plan 模式与跨领域方案规划](personal/personal-collaboration/references/planning-and-project-design.md)，并结合专业技能判断路线、风险、阶段目标和验收。
 
 从已发生的操作中提炼可执行规则，标清适用范围。本次 Blender 任务记录的需求是：
 
