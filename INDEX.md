@@ -12,6 +12,7 @@
 | Blender 材质合成 | [blender-material-lighting-compositing](blender/blender-material-lighting-compositing/SKILL.md) | 材质通道细化、贴图选区、机位光学工具与 5.3→5.2 合成迁移 |
 | Blender 角色摆姿 | [blender-character-posing](blender/blender-character-posing/SKILL.md) | 已有骨架角色按参考图或意图摆静态姿势、手势与接触 |
 | Blender 插件开发 | [blender-addon-maintenance](blender/addon-development/SKILL.md) | Blender 插件代码库 operator/面板开发、撤销验证与现场隔离测试 |
+| Houdini | [houdini-mcp-workflow](houdini/houdini-mcp-workflow/SKILL.md) | 本机 MCP 接手、海岸 FLIP 与白水解算、Houdini 到 Blender 的 Alembic 交接 |
 | 3D 打印 | [3d-print-analysis](3dprinter/3d-print-analysis/SKILL.md) | FDM 切片/实物故障定位、分色件外壳修复、公差布尔与可打印性 |
 | Cinema 4D | [c4d-mcp-workflow](c4d/c4d-mcp-workflow/SKILL.md) | 通过 C4D MCP `exec_python` 建模、材质、渲染、骨骼与 MoGraph 动效 |
 | Style3D | [style3d-garment-workflow](style3d/style3d-garment-workflow/SKILL.md) | 服装参考分件、纸样缝合模拟、多视图验收与图像转纸样评估 |

@@ -76,6 +76,7 @@ python scripts/prepare_community_skills.py --skills blender-scene-setup blender-
 - **可重新摆姿势的独立呼吸 NLA（头肩起伏）**：读 [呼吸参数层流程与验证](references/breathing-nla.md)。
 - **旗帜/布带/裙摆骨骼风动、薄布条物理烘焙或局部修形保 UV**：按需加载动画/绑定/模拟专题，并分别读 [骨骼次级运动](references/bone-secondary-motion.md)、[薄布条与形变烘焙](references/cloth-strips-and-baked-motion.md) 或 [变形中心与 UV](references/deformation-center-and-uv.md)。
 - **参考视频 Layout 运镜、稀疏贝塞尔或日式一拍二动画**：加载 `blender-animation`，读 [Layout 与动画工作流](references/layout-and-anime-animation.md)。
+- **近景道具击打、落点穿插、NLA 动作接缝、布带在落槌时突然上提**：读 [道具击打、接触与回弹](references/prop-impact-and-rebound.md)。先对齐当前动作、主相机和真实求值的接触面。
 - **既有 CP 摄像机组的推拉、局部取景、世界空间移动或多段衔接**：读 [CP 摄像机组运镜](references/cp-camera-animation.md)。Central、Protection 和 Camera 保持基准状态，曲线写在对应的空物体层。
 - **植物生长、花海错峰与路径触发**：读 [植物生长与路径动画](references/plant-growth-animation.md)。
 

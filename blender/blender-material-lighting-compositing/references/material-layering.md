@@ -32,7 +32,9 @@
 
 ### 交接时给当前分层和数值
 
-每层用一行写清作用、接入的 BSDF 输入和可改控件的实际值。多通道共用一个 Vector 时，只需说明一次 UV 或 Mapping 节点的位置及它驱动哪些图。Mix 报 Factor，粗糙度重映射报当前范围，Normal Map 报 Strength，Bump 报 Strength 与实际用到的 Distance。若某个强度来自贴图、遮罩或连线，写清来源和可调节点。
+用户要自己调时，先按「想调什么 → 搜索用的完整节点名 → 要改的参数（当前值）」逐项交接。遇到同名节点时补充材质名或组路径。参数由连线驱动时，给出真正可编辑的上游节点和参数。
+
+需要交接材质结构时，每层用一行写清作用、接入的 BSDF 输入和可改控件的实际值。多通道共用一个 Vector 时，只需说明一次 UV 或 Mapping 节点的位置及它驱动哪些图。Mix 报 Factor，粗糙度重映射报当前范围，Normal Map 报 Strength，Bump 报 Strength 与实际用到的 Distance。若某个强度来自贴图、遮罩或连线，写清来源和可调节点。
 
 ```text
 划痕｜Base Color <Mix 节点与当前 Factor>｜Roughness <当前混合或重映射范围>｜Normal <节点与当前强度>
