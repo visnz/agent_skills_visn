@@ -35,6 +35,7 @@
 1. [wechat-chat-export](Special_Missions/微信聊天记录提取语料/SKILL.md) —— 微信 4.x 聊天记录解密导出，两条分支：(1) 可离线浏览的 HTML 归档（文字/图片/语音/文件/自定义表情全量还原）；(2) A/B 对话语料（切片、场景分类、隐私提示）；同一入口按需维护图片原生关联、四类书签与保存确认、全局搜索、资源缓存、社交来源合并及局域网访问边界，未完成探索另存案例。
 2. [auto-collect-triage](Special_Missions/自动剪藏素材分流/SKILL.md) —— 把「剪藏 → 手动搬运进素材库」自动化成本地脚本：读剪藏链接 → 下载视频/图片 → 入库 Eagle（打标签/记来源）→ 确认成功后再删源词条。沉淀「先确认两端接口能力再定架构、本地脚本优先于服务器常驻、入库成功后确认再删源」等方法论，以及多 Python 环境/下载器去重/MCP 中文编码等踩坑。
 3. [seiyuugraph-workflow](Special_Missions/seiyuugraph-workflow/SKILL.md) —— SeiyuuGraph 项目维护与交接：Bangumi 五状态同步、作品/角色/声优证据与地区、所选关系图与交互、持久缓存/闲时补齐、SQLite 迁移，以及 OSS 只读站和朋友空库发行；保留开发案例与验证边界。；Linux单用户服务器部署、完整私有数据迁移与离线校验
+4. [soundsea-appearance-ingest](Special_Missions/soundsea-appearance-ingest/SKILL.md) —— 声海回廊服装与外观统一素体出图及直接 SQLite 入库：复用用户指定的 A Pose 四视图素体和完整提示词，迁移头部、肤色与服装；检查正式库与双端写入权，归档主图、原始参考、JSON、标签、缩略图和同步日志，通过可复用脚本查重与验收。
 
 ## 目录约定
 
@@ -63,6 +64,7 @@ agent_skills_visn/
 ├── Special_Missions/微信聊天记录提取语料/SKILL.md   # 微信聊天记录导出（HTML归档 + 语料两分支）
 ├── Special_Missions/自动剪藏素材分流/SKILL.md       # 剪藏→素材库自动化脚本（下载/入库/删源）
 ├── Special_Missions/seiyuugraph-workflow/SKILL.md # 声优关系图谱的开发、数据与发行交接
+├── Special_Missions/soundsea-appearance-ingest/SKILL.md # 声海回廊统一素体出图、SQLite 入库与验收
 └── flomo_to_moment/    旧命令兼容入口，无独立 Skill
 ```
 

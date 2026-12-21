@@ -37,3 +37,4 @@
 | [wechat-chat-export](Special_Missions/微信聊天记录提取语料/SKILL.md) | 微信 3.x/4.x 解密导出 HTML 归档 / A-B 语料，既有阅读器与社交来源维护 |
 | [auto-collect-triage](Special_Missions/自动剪藏素材分流/SKILL.md) | Wolai 剪藏自动下载小红书/X 视频图片并入库 Eagle、确认后删源 |
 | [seiyuugraph-workflow](Special_Missions/seiyuugraph-workflow/SKILL.md) | SeiyuuGraph 声优关系图谱开发、SQLite 迁移、OSS 只读站与空库发行 |
+| [soundsea-appearance-ingest](Special_Missions/soundsea-appearance-ingest/SKILL.md) | 声海回廊服装与外观：固定素体/标准提示词、头部肤色服装还原、直接 SQLite 入库与回读验收 |
