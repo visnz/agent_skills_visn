@@ -66,6 +66,52 @@ def verify_item(conn, assets, library, asset_id, fields, main, sources, private)
     return item
 
 
+def verify_sync_log(conn, asset_id, item, revision_before=0):
+    """Verify a new import or its complete retained creation history."""
+    tables = ("library_assets", "library_asset_tags", "appearance_details",
+              "appearance_source_images")
+    records = {table: [] for table in tables}
+    rows = conn.execute(
+        "SELECT tab,prior,next FROM sync_log WHERE seq>? AND "
+        "(json_extract(next,'$.asset_id')=? OR json_extract(prior,'$.asset_id')=?) "
+        "ORDER BY seq", (revision_before, asset_id, asset_id),
+    )
+    for row in rows:
+        if row["tab"] in records:
+            current = json.loads(row["next"]) if row["next"] else None
+            records[row["tab"]].append((row["prior"], current))
+
+    assets = records["library_assets"]
+    tags = records["library_asset_tags"]
+    details = records["appearance_details"]
+    sources = records["appearance_source_images"]
+
+    # A retained update/delete history cannot be attributed to one creation.
+    # In that case report an inconclusive import-log check without writing.
+    def inserts(entries):
+        return all(prior is None and isinstance(current, dict)
+                   for prior, current in entries)
+
+    def matches(current, expected, keys):
+        return all(current.get(key) == expected[key] for key in keys)
+
+    valid = (
+        len(assets) == 1 and inserts(assets)
+        and matches(assets[0][1], item, ("title", "notes", "sha256", "bytes", "rel_path"))
+        and len(tags) == len(item["tags"]) and inserts(tags)
+        and {current.get("tag") for _, current in tags} == set(item["tags"])
+        and len(sources) == len(item["sources"]) and inserts(sources)
+        and all(matches(current, expected, ("source_id", "position", "rel_path"))
+                for (_, current), expected in zip(sources, item["sources"]))
+        and bool(details) and details[0][0] is None
+        and all(isinstance(current, dict) for _, current in details)
+        and matches(details[-1][1], item, ("category", "media_type", "is_private", "metadata_json"))
+    )
+    if not valid:
+        raise RuntimeError(f"资产内容已存在，但无法从当前日志核验完整入库记录：{asset_id}")
+    return {table: len(entries) for table, entries in records.items() if entries}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("project-dir", "db", "assets-dir", "main", "metadata"):
@@ -114,11 +160,21 @@ def main():
                 raise ValueError("存在多个同名或同图资产，请核对后再处理")
             asset_id = existing[0][0]
             try:
-                verify_item(conn, assets, library, asset_id, fields, main_image, sources, args.private)
+                item = verify_item(conn, assets, library, asset_id, fields, main_image, sources, args.private)
             except (OSError, ValueError) as exc:
                 raise ValueError(f"同名或同图已有资产 {asset_id}，内容不完全相同：{exc}") from exc
+            try:
+                journal = verify_sync_log(conn, asset_id, item)
+            except (RuntimeError, sqlite3.Error, ValueError) as exc:
+                print(json.dumps({"status": "already_imported", "asset_id": asset_id,
+                                  "content_verified": True, "sync_log_verified": False,
+                                  "verified": False, "sync_log_scope": "retained_history"},
+                                 ensure_ascii=False), flush=True)
+                raise RuntimeError("已有资产内容一致，日志未验证；请核对既有记录，勿重复创建") from exc
             print(json.dumps({"status": "already_imported", "asset_id": asset_id,
-                              "verified": True}, ensure_ascii=False))
+                              "content_verified": True, "sync_log_verified": True,
+                              "verified": True, "sync_log_scope": "retained_history",
+                              "sync_log_records": journal}, ensure_ascii=False))
             return
         if not args.apply:
             print(json.dumps({"status": "checked", "duplicate": False}))
@@ -141,21 +197,17 @@ def main():
     # A new ordinary read connection observes the committed data, including WAL.
     with closing(open_database(db_path, "ro")) as conn:
         item = verify_item(conn, assets, library, asset_id, fields, main_image, sources, args.private)
-        journal = dict(conn.execute(
-            "SELECT tab,COUNT(*) FROM sync_log WHERE seq>? AND json_extract(next,'$.asset_id')=? GROUP BY tab",
-            (revision_before, asset_id),
-        ).fetchall())
-        details_log = conn.execute(
-            "SELECT next FROM sync_log WHERE seq>? AND tab='appearance_details' "
-            "AND json_extract(next,'$.asset_id')=? ORDER BY seq DESC LIMIT 1",
-            (revision_before, asset_id),
-        ).fetchone()
-        metadata_logged = details_log and json.loads(json.loads(details_log[0])["metadata_json"]) == fields["metadata"]
-        if (journal.get("library_assets") != 1 or journal.get("appearance_details", 0) < 1
-                or journal.get("library_asset_tags", 0) != len(item["tags"])
-                or journal.get("appearance_source_images", 0) != len(item["sources"]) or not metadata_logged):
-            raise RuntimeError(f"资产已提交但同步日志验收不通过：{asset_id}")
+        try:
+            journal = verify_sync_log(conn, asset_id, item, revision_before)
+        except (RuntimeError, sqlite3.Error, ValueError):
+            print(json.dumps({"status": "committed", "asset_id": asset_id,
+                              "content_verified": True, "sync_log_verified": False,
+                              "verified": False, "sync_log_scope": "current_import"},
+                             ensure_ascii=False), flush=True)
+            raise
         print(json.dumps({"status": "verified", "asset_id": asset_id,
+                          "content_verified": True, "sync_log_verified": True,
+                          "verified": True, "sync_log_scope": "current_import",
                           "title": item["title"], "source_count": len(item["sources"]),
                           "tags": item["tags"], "sha256": item["sha256"],
                           "sync_log_records": journal}, ensure_ascii=False, indent=2))
