@@ -81,7 +81,7 @@ description: 创作性文本的需求澄清、引导提问、原作角色多源�
 
 - [一次项目表述迭代](references/2026-12-11-wording-iteration.md)：写项目级表述、或用户说"味道不对"时读取。内含本次被否的输出特征、用户采用句子的结构观察，以及未确认的推断。
 - [人设卡的创作引导](references/character-card-guide.md)：原创车卡、用户只有模糊形象需要引导问出形状时读取。内含问答对照、卡住时的处理、反模式与字段顺序。
-- [原作角色的多源提炼与平台制卡](references/character-extraction-guide.md)：将既有动画/游戏/小说角色经多来源交叉核验整理为结构化平台角色卡（JSON 元数据）时读取。内含四层资料核验、时间线锚定、标签转可演出字段与字段边界自查。
+- [原作角色的多源提炼](references/character-extraction-guide.md)：原作事实核验、时间线、多形态与行为提炼。涉及特定平台字段、总卡/衍生卡与脱敏游玩卡、模组引用、批量入库时按需读[角色卡与模组平台适配](references/character-platform-adaptation.md)。
 - [模组与世界观的协作设计](references/module-design-guide.md)：用户只有模糊的世界观、规则或剧情想法时读取。按阶段确认设定、约束和剧情种子，并保留玩家与既有人设卡的开放空间。
 - [创作审美、文风与模组偏好](references/style-and-taste.md)：撰写模组、文风预设、开场白或与用户构思故事氛围时读取。记录用户确认的物哀白描审美、光影递进节奏、1v1/1v2 轻引导沙盒偏好与文风禁区。
 
