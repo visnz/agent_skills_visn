@@ -7,9 +7,9 @@ description: 在软件、插件、脚本和自动化的设计、实现、修复�
 
 承担代码任务的 Agent 在制定方案、实施或给出审查结论前读取本入口。适用于新功能、缺陷诊断与修复、重构、代码审查，以及为交付编写的脚本和自动化。仅操作应用或编辑内容时，按该领域的工作流处理。结合当前任务授权、目标项目的实际协作规则和适用的领域技能执行。
 
-涉及 Plan 模式、代码项目规划、技术路线或架构方案的任务，同时读取 [个人思考与生活管理](../../personal/personal-collaboration/SKILL.md) 及 [Plan 模式与跨领域方案规划](../../personal/personal-collaboration/references/planning-and-project-design.md)，组织专家问询、用户参与的取舍、反证、阶段目标及可验证的交付；本入口继续负责软件工程的范围、兼容、验证等专业判断。
+需要共同制定有取舍的代码项目或架构方案时，按 [个人协作入口](../../personal/personal-collaboration/SKILL.md) 的规划分流并用本技能。
 
-当设计或开发多来源任务汇入有限执行资源的队列、动态调度、匹配、批处理或任务重试工具时，先并用 [跨领域执行队列管理](../../personal/execution-queue-management/SKILL.md) 及[工具设计与验收](../../personal/execution-queue-management/references/queue-tool-design.md)，将成本效益评估、真实预览反馈及用户可调度的状态流程落实到主入口。
+开发多来源、有限执行资源的动态队列工具时，按 [跨领域执行队列管理](../../personal/execution-queue-management/SKILL.md) 的设计分流并用本技能。
 
 ## 开始前与改动原则
 

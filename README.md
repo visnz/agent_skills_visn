@@ -224,7 +224,7 @@ Antigravity 的用户级自定义目录是 `~/.gemini/config/`。在 Windows 环
 
 [我的工作偏好](docs/work-preferences.md) 汇总了创作、工作交接、审核验收、排查和隐私习惯，并链接到各领域的细则。
 
-[个人思考、生活与管理协作](personal/personal-collaboration/SKILL.md) 是跨领域入口：涉及问题咨询、生活或技术讨论、选购、学习、个人事务规划、管理和归档时，先读其中的个人价值倾向并按需进入专家问询与共同决策、咨询与学习、证据与风险决策、管理整理与归档专题；充分澄清需求、主动寻找反证，并在取舍明确后收束。咨询未经批准不扫描其他会话或磁盘。与专门领域技能配合使用；对已有偏好保持适用边界，随用户新确认的反馈修正。进入 Plan 模式或制定任何跨领域方案时（例如 Blender 工程、代码项目、旅行行程、模组设计等），读取 [Plan 模式与跨领域方案规划](personal/personal-collaboration/references/planning-and-project-design.md)，并结合专业技能判断路线、风险、阶段目标和验收。
+[个人思考、生活与管理协作](personal/personal-collaboration/SKILL.md)承载有实质取舍的咨询、共同规划与普通管理；[跨领域执行队列](personal/execution-queue-management/SKILL.md)承载持续竞争有限资源的动态调度。按 [AGENTS.md](AGENTS.md) 的触发规则和各入口的专题分流使用，已读取的共用资料直接复用。
 
 从已发生的操作中提炼可执行规则，标清适用范围。本次 Blender 任务记录的需求是：
 

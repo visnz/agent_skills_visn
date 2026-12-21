@@ -7,7 +7,7 @@ description: 操作用户正在使用的 Blender，结合个人现场保留规�
 
 以用户当前选中的内容、正在使用的工程和明确指定的资产库为起点。用户说“这个节点”“另一个工程”时，先读取现场，不让用户重复提供工具可以取得的信息。
 
-制定 Blender 项目或工程的设计计划、技术路线、制作流程或阶段方案时，先结合 [个人思考与生活管理](../../personal/personal-collaboration/SKILL.md) 及 [Plan 模式与跨领域方案规划](../../personal/personal-collaboration/references/planning-and-project-design.md)，通过问询和反证明确实际目标、约束、候选路线及验收，再按本入口选择相关 Blender 专题。不要仅因提到设计计划就默认是美术概念设计。
+需要共同制定有取舍的工程、技术或制作方案时，按 [个人协作入口](../../personal/personal-collaboration/SKILL.md) 的规划分流并用本技能；只有确有视觉概念与选型需求时才另选美术概念设计。
 
 多镜头、多工程的渲染任务汇入有限 GPU/渲染资源或开发渲染队列工具时，另读[跨领域执行队列管理](../../personal/execution-queue-management/SKILL.md)。根据实际场景版本、渲染器、帧段、输出、缓存、显存及执行能力做兼容匹配和动态排程；渲染验收仍按相关 Blender 专题。
 
