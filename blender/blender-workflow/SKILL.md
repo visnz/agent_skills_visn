@@ -73,15 +73,16 @@ python scripts/prepare_community_skills.py --skills blender-scene-setup blender-
 - **3D 打印圆润分色件分区闭合 / 补面修非流形**：读 [语义分区与分件闭合](../../3dprinter/3d-print-analysis/references/semantic-color-partition.md) 或 [圆润分色打印件修复](../../3dprinter/3d-print-analysis/references/rounded-part-mesh-repair.md)（配合 `blender-asset-qa`）。
 
 ### B. 几何节点、材质灯光、物理与动画
+- **相机驱动场景效果**：相机裁切、分布、可见性或距离权重优先使用覆盖动画范围的静态参考相机。参见[相机参与场景计算](references/project-performance.md#相机参与场景计算)。
 - **创建/修改几何节点、效果迁移、参数简化、基础粒子或积雪**：按需加载社区专题并读 [节点效果工作流](references/procedural-node-effects.md)。
 - **Box 六面控制形变 / 切变 / 拉伸**：读 [Box 面控制形变](references/bbox-face-deformation.md)。
 - **基础材质细化、贴图选区、机位光学工具与 5.3→5.2 合成迁移**：转入 [材质灯光合成技能组](../blender-material-lighting-compositing/SKILL.md)（5.3 后期降版读其 [效果栈迁移](../blender-material-lighting-compositing/references/compositor-effects-migration.md)）。
 - **NPR 三渲二双响应材质与风格化法线**：读 [NPR 双响应基线](references/npr-dual-response.md)。
 - **可重新摆姿势的独立呼吸 NLA（头肩起伏）**：读 [呼吸参数层流程与验证](references/breathing-nla.md)。
 - **旗帜/布带/裙摆骨骼风动、薄布条物理烘焙或局部修形保 UV**：按需加载动画/绑定/模拟专题，并分别读 [骨骼次级运动](references/bone-secondary-motion.md)、[薄布条与形变烘焙](references/cloth-strips-and-baked-motion.md) 或 [变形中心与 UV](references/deformation-center-and-uv.md)。
-- **参考视频 Layout 运镜、稀疏贝塞尔或日式一拍二动画**：加载 `blender-animation`，读 [Layout 与动画工作流](references/layout-and-anime-animation.md)。
+- **参考视频 Layout 运镜、用贝塞尔草图描述节奏、稀疏关键帧或日式一拍二动画**：加载 `blender-animation`，读 [Layout 与动画工作流](references/layout-and-anime-animation.md)。
 - **近景道具击打、落点穿插、NLA 动作接缝、布带在落槌时突然上提**：读 [道具击打、接触与回弹](references/prop-impact-and-rebound.md)。先对齐当前动作、主相机和真实求值的接触面。
-- **既有 CP 摄像机组的推拉、局部取景、世界空间移动或多段衔接**：读 [CP 摄像机组运镜](references/cp-camera-animation.md)。Central、Protection 和 Camera 保持基准状态，曲线写在对应的空物体层。
+- **CP 摄像机组的推拉、局部取景、世界空间移动或多段衔接，以及在已分层的机组上追加独立运镜**：读 [CP 摄像机组运镜](references/cp-camera-animation.md)。Central、Protection 和 Camera 保持基准状态，曲线写在对应的空物体层。
 - **植物生长、花海错峰与路径触发**：读 [植物生长与路径动画](references/plant-growth-animation.md)。
 
 ### C. 角色素体、五官、毛发与摆姿
@@ -98,6 +99,7 @@ python scripts/prepare_community_skills.py --skills blender-scene-setup blender-
 - **节点组/集合入库、跨工程追加、缩略图或场景内集合化**：读 [资产入库流程](references/asset-library.md)；涉及多 `.blend` 库或“目录可见但资产为空”加读 [资产浏览器兼容性](references/asset-browser-compatibility.md)；同名资产与驱动系统同步加读 [既有资产同步](references/asset-sync.md)。
 - **从 SVN 恢复场景中被删的个别对象**：读 [既有资产同步的局部恢复流程](references/asset-sync.md#从-svn-恢复场景内的个别对象)。
 - **路径未找到、打包缺图诊断**：读 [缺失资源诊断](references/missing-resource-diagnosis.md)。
+- **全文件检查、场景巡检与优化**：读[全文件性能巡检](references/project-performance.md#全文件性能巡检)，按 Scene、View Layer 和实际输出检查，再做有针对性的对照。
 - **工程卡顿、节点求值慢或切换可见性延迟**：读 [工程性能分析](references/project-performance.md)。
 
 ### E. 历史复盘与技能维护（仅追溯或重试同类探索时读取）
