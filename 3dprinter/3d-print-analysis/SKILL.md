@@ -1,6 +1,6 @@
 ---
 name: 3d-print-analysis
-description: 分析和优化 FDM 3D 打印。用于 Tripo 多版选模与预处理、手办修模、分色拆件、外壳补面、非流形修复、细分预检、五官布尔嵌件、头发平切、同色连接、装配路径与切后薄边、切片与实物试配、支撑排障及跨模型交接。结合原网格、参考图、逐层路径和实物给出可复验的结果。
+description: 分析和优化 FDM 3D 打印。用于 Tripo 多版选模与预处理、手办修模、分色拆件、外壳补面、非流形修复、细分预检、五官布尔嵌件、头发平切、同色连接、装配路径与切后薄边、切片与实物试配、支撑排障、跨角色混盘与长程打印队列及跨模型交接。结合原网格、参考图、逐层路径和实物给出可复验的结果。
 ---
 
 # 3D 打印分析
@@ -21,6 +21,7 @@ description: 分析和优化 FDM 3D 打印。用于 Tripo 多版选模与预处�
 | 终位能放却装不进、多刀相交留下薄边 | [多件装入与薄边复核](references/figure-assembly-checks.md) | 顺序、止挡面、插入受阻位置、薄区剖面 |
 | 数值验收、布尔回归、导出前后异常 | [检查与只读工具](references/figure-qa.md) | 每件结果、最先失败证据、未覆盖项 |
 | 摆盘、微件丢线、试打、冷却后卡住或松动 | [试配与故障分流](references/figure-trial.md) | 盘号、方向、层证据及实物配对结果 |
+| 多角色正式工程、混盘、补打、队列重排和长程管理 | [混盘与队列](references/figure-print-queue.md) · [通用执行队列](../../personal/execution-queue-management/SKILL.md) | 源盘映射、候选与已执行批次、实切估时、实物反馈和追踪图 |
 | 看一次完整取舍和失败反例 | [初版实践](references/figure-case.md)与[误装、薄尾和坐姿对照](references/figure-fit-cases.md) | 仅复用判断方法，参数另标定 |
 | 卡住、交给另一模型诊断、接手复验 | [问题呈报与交接](references/figure-escalation.md) | 可直接转交的短单、最小复现、回退点 |
 

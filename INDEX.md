@@ -13,6 +13,7 @@
 | 领域 | 技能入口 | 适用触发场景 |
 | --- | --- | --- |
 | 个人思考与生活管理（跨领域） | [personal-collaboration](personal/personal-collaboration/SKILL.md) | Plan 与项目/技术方案规划、问题咨询、生活与技术讨论、选购选型、学习新知识、管理归档；价值倾向、多视角分析与权衡 |
+| 跨领域执行队列 | [execution-queue-management](personal/execution-queue-management/SKILL.md) | 多来源任务汇入有限执行资源、动态匹配与重排、成本效益及时间窗、反馈与队列工具设计 |
 | 代码开发 | [software-development-workflow](code-development/software-development-workflow/SKILL.md) | 软件、插件代码库、长期自动化脚本的开发、缺陷修复与代码审查 |
 | 概念设计 | [concept-design-workflow](concept-design/concept-design-workflow/SKILL.md) | 图片选型、美术考究、著名出处核查与概念组合建议 |
 | Blender 总入口 | [blender-workflow](blender/blender-workflow/SKILL.md) | 场景/节点/几何/角色体型五官毛发/动画物理/资产入库/性能与社区按需加载 |
@@ -20,7 +21,7 @@
 | Blender 角色摆姿 | [blender-character-posing](blender/blender-character-posing/SKILL.md) | 已有骨架角色按参考图或意图摆静态姿势、手势与接触 |
 | Blender 插件开发 | [blender-addon-maintenance](blender/addon-development/SKILL.md) | Blender 插件代码库 operator/面板开发、撤销验证与现场隔离测试 |
 | Houdini | [houdini-mcp-workflow](houdini/houdini-mcp-workflow/SKILL.md) | 本机 MCP 接手、海岸 FLIP 与白水解算、Houdini 到 Blender 的 Alembic 交接 |
-| 3D 打印 | [3d-print-analysis](3dprinter/3d-print-analysis/SKILL.md) | FDM 切片/实物故障定位、分色件外壳修复、公差布尔与可打印性 |
+| 3D 打印 | [3d-print-analysis](3dprinter/3d-print-analysis/SKILL.md) | FDM 切片/实物故障定位、分色件修复、装配可打印性、跨项目混盘与长期队列 |
 | Cinema 4D | [c4d-mcp-workflow](c4d/c4d-mcp-workflow/SKILL.md) | 通过 C4D MCP `exec_python` 建模、材质、渲染、骨骼与 MoGraph 动效 |
 | Style3D | [style3d-garment-workflow](style3d/style3d-garment-workflow/SKILL.md) | 服装参考分件、纸样缝合模拟、多视图验收与图像转纸样评估 |
 | After Effects | [ae-mcp-workflow](ae/ae-mcp-workflow/SKILL.md) | AE MCP 工程检查、参考视频可编辑动效复刻与导出色彩验证 |

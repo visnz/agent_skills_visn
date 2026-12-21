@@ -11,6 +11,7 @@
 | 领域 | 技能 | 用途 |
 | --- | --- | --- |
 | 个人思考与生活管理（跨领域） | [personal-collaboration](personal/personal-collaboration/SKILL.md) | Plan 与项目/技术方案规划、问题咨询、生活与技术讨论、选购选型、学习新知识、管理归档；价值倾向、多视角分析与权衡 |
+| 跨领域执行队列 | [execution-queue-management](personal/execution-queue-management/SKILL.md) | 多来源任务汇入有限执行资源、动态匹配与重排、成本效益及时间窗、反馈与队列工具设计 |
 | 代码开发 | [software-development-workflow](code-development/software-development-workflow/SKILL.md) | 软件、插件、脚本与自动化的开发和审核入口，覆盖开发优先级、兼容性、诊断、真实交互与回归验收 |
 | 概念设计 | [concept-design-workflow](concept-design/concept-design-workflow/SKILL.md) | 概念设计协作总入口；已沉淀美术考究与图片选型偏好，预留氛围图、细节改进、概念脑洞联想模块，按后续实际任务逐步完善 |
 | Blender | [blender-workflow](blender/blender-workflow/SKILL.md) | 按需社区专题与个人场景调度总入口；白盒/Layout/镜头校正、几何节点与物理动画、素体/五官/头发、性能优化与资产入库（明细见技能内路由） |
@@ -18,7 +19,7 @@
 | Blender | [blender-character-posing](blender/blender-character-posing/SKILL.md) | 按参考匹配相机、用骨架代理与关节投影核对大动作，适配控制器并分阶段检查手势与接触 |
 | Blender | [blender-addon-maintenance](blender/addon-development/SKILL.md) | 多人协作插件开发：模块边界、注册和现场验证；父子级世界/局部PSR、既有相机与Shakify机组、动画检查及Action/NLA时间定位、Sky/Sun联动，以及撤销/重做和叠加层截图验收 |
 | Houdini | [houdini-mcp-workflow](houdini/houdini-mcp-workflow/SKILL.md) | 本机 MCP 接手、海岸 FLIP 与白水解算、Houdini 到 Blender 的 Alembic 交接 |
-| 3D 打印 | [3d-print-analysis](3dprinter/3d-print-analysis/SKILL.md) | 结合模型、切片、实物及过程定位问题；包含[圆润分色件外壳修复](3dprinter/3d-print-analysis/references/rounded-part-mesh-repair.md)与 Subdivision 2、3 级复查，另有 [Tripo 多版选模与初模交接](3dprinter/3d-print-analysis/references/tripo-first-pass.md)、公差布尔、[多件装入与薄边复核](3dprinter/3d-print-analysis/references/figure-assembly-checks.md)、切片与试印对照 |
+| 3D 打印 | [3d-print-analysis](3dprinter/3d-print-analysis/SKILL.md) | 结合模型、切片、实物及过程定位问题；包含[圆润分色件外壳修复](3dprinter/3d-print-analysis/references/rounded-part-mesh-repair.md)与 Subdivision 2、3 级复查，另有 [Tripo 多版选模与初模交接](3dprinter/3d-print-analysis/references/tripo-first-pass.md)、公差布尔、[多件装入与薄边复核](3dprinter/3d-print-analysis/references/figure-assembly-checks.md)、切片与试印对照、[跨角色混盘与长期队列](3dprinter/3d-print-analysis/references/figure-print-queue.md) |
 | Style3D 建模 | [style3d-garment-workflow](style3d/style3d-garment-workflow/SKILL.md) | 参考图分件、纸样与模拟验收；结合 ChatGarment 样例判断初稿价值 |
 | 博客 | [blog-setup](blog_setup/SKILL.md) | Hexo 博客持续维护：媒体优化、flomo 铭记同步、内容/主题与构建检查、Git 协作 |
 | 文本创作 | [writing-brief](text/writing-brief/SKILL.md) | 创作性文本先做需求澄清（用途、长度、发散度、意象程度、语体温度、人称与顺序），在用户满意的表达上拓展；供项目表述、人设卡、模组与世界文本生成复用 |
@@ -42,6 +43,7 @@ agent_skills_visn/
 ├── README.md / AGENTS.md
 ├── docs/skill-building.md
 ├── personal/personal-collaboration/SKILL.md
+├── personal/execution-queue-management/SKILL.md
 ├── code-development/software-development-workflow/SKILL.md
 ├── concept-design/concept-design-workflow/SKILL.md
 ├── blender/

@@ -9,6 +9,8 @@ description: 在软件、插件、脚本和自动化的设计、实现、修复�
 
 涉及 Plan 模式、代码项目规划、技术路线或架构方案的任务，同时读取 [个人思考与生活管理](../../personal/personal-collaboration/SKILL.md) 及 [Plan 模式与跨领域方案规划](../../personal/personal-collaboration/references/planning-and-project-design.md)，组织专家问询、用户参与的取舍、反证、阶段目标及可验证的交付；本入口继续负责软件工程的范围、兼容、验证等专业判断。
 
+当设计或开发多来源任务汇入有限执行资源的队列、动态调度、匹配、批处理或任务重试工具时，先并用 [跨领域执行队列管理](../../personal/execution-queue-management/SKILL.md) 及[工具设计与验收](../../personal/execution-queue-management/references/queue-tool-design.md)，将成本效益评估、真实预览反馈及用户可调度的状态流程落实到主入口。
+
 ## 开始前与改动原则
 
 - 核对目标仓库、工作区、分支和改动范围，读取适用的项目说明与模块约定。审查与诊断默认只读，结论基于当前代码、差异和证据。保护任务以外的工作区改动。

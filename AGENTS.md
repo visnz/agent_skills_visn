@@ -29,6 +29,10 @@
 
 进入 **Plan 模式，或用户要求共同制定任何涉及方案比较、资源安排、约束或取舍的计划**（如项目与设计、技术路线、Blender 制作流程、代码项目、旅行行程、模组设计等，举例不穷尽）时，先读取 [个人思考、生活与管理协作](personal/personal-collaboration/SKILL.md) 及 [Plan 模式与跨领域方案规划](personal/personal-collaboration/references/planning-and-project-design.md)，结合适用领域技能一起制定。Blender 可能涉及工程结构、节点、模拟、资产、性能、制作流程或插件等，按实际问题选择专业专题；只有涉及视觉概念与选型才加载美术概念设计。代码项目的规划同时遵循下方开发规则。只要求计划时遵循当前模式和授权边界。
 
+## 跨项目执行队列与队列工具
+
+当需求涉及多个项目/并行生产任务汇入单个或有限执行资源（如 FDM 混盘、Blender 渲染、持续批处理），或设计、开发、重构动态队列工具时，读取 [跨领域执行队列管理](personal/execution-queue-management/SKILL.md)。设计工具再读其 [队列工具设计与验收](personal/execution-queue-management/references/queue-tool-design.md)，与对应领域技能和代码开发规则并用。按需处理动态匹配、合批与连续执行、成本效益、状态持续性及真实图片反馈。
+
 ## 代码开发任务必读
 
 - 承担**软件工程、插件代码库、长期自动化脚本或代码审查**任务的 Agent（含子 Agent），在制定方案、实施、诊断或审查前，必须阅读 [代码开发与审核](code-development/software-development-workflow/SKILL.md)。

@@ -17,6 +17,7 @@ description: 在生活与技术咨询、问题分析、选购与权衡、学习�
 | Plan 模式与跨领域方案规划 | 任何涉及路径选择、资源安排、风险和取舍的计划；如工程、代码、旅行、模组设计、生活学习 | [Plan 模式与跨领域方案规划](references/planning-and-project-design.md) |
 | 问题咨询与学习 | 解释原因、讨论生活或技术现象、陌生概念、学习路线、比较不同观点 | [咨询与学习](references/consultation-and-learning.md) |
 | 选购、选型与权衡 | 硬件、工具、服务、技术方案、风险收益、长期成本、口碑与证据 | [证据与风险决策](references/evidence-and-risk.md) |
+| 多来源执行队列与长期调度 | 多项目汇入有限执行资源，动态匹配、排序、成本与时间窗口、队列工具设计 | [跨领域执行队列管理](../execution-queue-management/SKILL.md) |
 | 事务管理、归档与整理 | 工作和生活计划、文件/资料/知识库归档、备份、清理、迁移、任务优先级 | [管理、整理与归档](references/organization-and-management.md) |
 
 本组决定如何理解需求、组织证据、权衡和沟通；专业知识、风险约束、实际操作及验收仍由对应领域流程负责。
