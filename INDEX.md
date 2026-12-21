@@ -2,6 +2,15 @@
 
 > 本表用于快速定位技能入口。项目说明与安装见 [README.md](README.md)，新增/更新技能或复盘见 [技能建设规范](docs/skill-building.md)。
 
+## 生图与改图
+
+先确认本轮交付的是造型候选、局部改图、建模参考还是可入库成图。实际生成或编辑时，使用用户指定的工具，并读取当前环境适用的生图技能（如 `imagegen`）。
+
+- **分配参考图。** 逐张写清参考的是结构、配色、材质、姿势还是画风。局部改图以已认可的版本为底，标明修改区域和需要保留的特征。
+- **按交付目的验收。** 选型看候选间是否有可判断的造型差异。改图对照底图查指定区域和保留项。建模参考核对结构可读性及多视角一致性。
+- **按业务读取。** 造型探索、正背图和局部改图读 [概念设计](concept-design/concept-design-workflow/SKILL.md)。固定 A Pose 四视图和外观入库读 [声海回廊外观入库](Special_Missions/soundsea-appearance-ingest/SKILL.md)。人设卡与立绘交接读 [文本创作](text/writing-brief/SKILL.md)。
+- **按实测积累。** 多轮迭代时保留已认可版本，记录这次确认的偏好、失败点和有效修正。能复用的经验先归到对应业务，多个场景重复验证后再提炼为共用做法。
+
 ## 长期领域技能
 
 | 领域 | 技能入口 | 适用触发场景 |
@@ -13,7 +22,7 @@
 | Blender 总入口 | [blender-workflow](blender/blender-workflow/SKILL.md) | 场景/节点/几何/角色体型五官毛发/动画物理/资产入库/性能与社区按需加载 |
 | Blender 材质合成 | [blender-material-lighting-compositing](blender/blender-material-lighting-compositing/SKILL.md) | 材质通道细化、贴图选区、机位光学工具与 5.3→5.2 合成迁移 |
 | Blender 角色摆姿 | [blender-character-posing](blender/blender-character-posing/SKILL.md) | 已有骨架角色按参考图或意图摆静态姿势、手势与接触 |
-| Blender 插件开发 | [blender-addon-maintenance](blender/addon-development/SKILL.md) | Blender 插件代码库 operator/面板开发、撤销验证与现场隔离测试 |
+| Blender 插件开发 | [blender-addon-maintenance](blender/addon-development/SKILL.md) | Blender 插件代码库 operator/面板开发、侧栏与跨视口导航、撤销验证与现场隔离测试 |
 | Houdini | [houdini-mcp-workflow](houdini/houdini-mcp-workflow/SKILL.md) | 本机 MCP 接手、海岸 FLIP 与白水解算、Houdini 到 Blender 的 Alembic 交接 |
 | 3D 打印 | [3d-print-analysis](3dprinter/3d-print-analysis/SKILL.md) | FDM 切片/实物故障定位、分色件修复、装配可打印性、跨项目混盘与长期队列 |
 | Cinema 4D | [c4d-mcp-workflow](c4d/c4d-mcp-workflow/SKILL.md) | 通过 C4D MCP `exec_python` 建模、材质、渲染、骨骼与 MoGraph 动效 |

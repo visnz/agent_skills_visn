@@ -72,6 +72,7 @@ description: 维护 Blender 插件代码库中的 operator、面板、draw handl
 - [references/2026-11-16-to-22-pond-bekkan.md](references/2026-11-16-to-22-pond-bekkan.md)：AutoBlend、Fab、几何节点、只读工程检查与按材质 STL 导出的近期实践；开发这些功能或重试同类路线时按需读取，注意验证范围。
 - [references/mcp-live-testing.md](references/mcp-live-testing.md)：真实 Blender 连接与隔离图形测试的现场保护、版本/配置隔离、context override、撤销/重做与截图验证、连接抖动处理和安装副本核对。
 - [references/draw-handler-overlays.md](references/draw-handler-overlays.md)：加 draw handler 叠加绘制、曲线编辑器/时间轴坐标映射、截图量化验收、静默不绘制排查时读。
+- [references/sidebar-viewport-navigation.md](references/sidebar-viewport-navigation.md)：重排侧栏页签、开发双视口工具、排查局部视图中的大纲定位，或接入原生渲染开关与属性页时读。
 - [references/2026-11-29-motionstyle-curve.md](references/2026-11-29-motionstyle-curve.md)：大型绘制/性能改造（追踪集 + 缓存 + 时间轴叠加 + 加速度曲线）的取舍、实测数字与未验证边界；做同类改造或复算性能时读。
 - [references/animation-audit-navigation.md](references/animation-audit-navigation.md)：动画候选检查/确认修复、Graph 独显、姿态定位和时间跳转时读；区分关键帧通道与最终动作质量。
 - [references/camera-constraints-and-rig-upgrade.md](references/camera-constraints-and-rig-upgrade.md)：既有 Camera 升级、Shakify/LOCAL 约束和基础动画迁移时读；含失败反例、恢复与实测边界。
