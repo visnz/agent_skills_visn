@@ -2,6 +2,8 @@
 
 > 本表用于快速定位技能入口。项目说明与安装见 [README.md](README.md)，新增/更新技能或复盘见 [技能建设规范](docs/skill-building.md)。
 
+新任务先按 [AGENTS.md 的本地版本检查约定](AGENTS.md#任务开始前的技能判断与能力补足) 检查相关范围；无需因整库 commit 变化重读本表或全部技能。检查器：[scripts/check_skill_updates.py](scripts/check_skill_updates.py)。
+
 ## 生图与改图
 
 先确认本轮交付的是造型候选、局部改图、建模参考还是可入库成图。实际生成或编辑时，使用用户指定的工具，并读取当前环境适用的生图技能（如 `imagegen`）。

@@ -43,6 +43,7 @@
 agent_skills_visn/
 ├── README.md / AGENTS.md
 ├── docs/skill-building.md
+├── scripts/check_skill_updates.py
 ├── personal/personal-collaboration/SKILL.md
 ├── personal/execution-queue-management/SKILL.md
 ├── code-development/software-development-workflow/SKILL.md
@@ -254,6 +255,8 @@ Antigravity 的用户级自定义目录是 `~/.gemini/config/`。在 Windows 环
 ## 任务开始前先判断技能与能力缺口
 
 Agent 在开始任务的首条回复中简短说明拟检查/使用的技能、能力是否足够或待核对，以及是否需要补充搜索。先查个人库和当前环境已有能力；缺少必要方法、工具适配或专门流程时，主动搜索相关技能，评估来源、版本、许可、依赖和适用范围，再按需下载读取。已有能力足够的简单任务不强制联网。
+
+新任务通过[本地技能版本检查器](scripts/check_skill_updates.py) 查询相关技能及共用规则的实际文件变化，包括未提交改动。按会话复用检查基线，只读取当前任务需要的新内容或已变化的资料；用户自行同步 Git，普通 Agent 不自动 pull/fetch。使用方法见[本地技能版本检查与增量加载](docs/skill-building.md#本地技能版本检查与增量加载)。
 
 优先复用相同版本的已读资料与有效缓存，找到合适方案就收束，不全量加载或反复下载。预计成本明显扩大时，先反馈搜索范围、能力缺口和可缩小方案，再等待用户选择高成本部分。临时读取、全局安装、改配置和执行附带脚本分别判断授权，不把下载成功当成已加载或已验证。
 
