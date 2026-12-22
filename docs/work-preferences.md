@@ -27,11 +27,11 @@
 | 个人事务与资料管理 | 按实际使用、查找、恢复与维护成本组织；区分重要原件、活跃依赖、历史资料、可重建内容和用途不明项。 | [管理、整理与归档](../personal/personal-collaboration/references/organization-and-management.md) |
 | 文本创作与人设 | 确认用途和表达方向，保留用户满意的原句。形象或氛围模糊时，用少量具体场景或情绪问题引导；批量制卡按当前平台适配、样本对齐和回归验收。 | [文本创作入口](../text/writing-brief/SKILL.md) · [审美与文风偏好](../text/writing-brief/references/style-and-taste.md) |
 | 概念设计与选型 | 从用户给的图出发，识别、拆分、判断可用部分，然后说明怎么组合和哪里要改。 | [概念设计入口](../concept-design/concept-design-workflow/SKILL.md#用户偏好的协作入口) |
-| 镜头创作与验收 | 先看目标机位和帧，优先处理显眼的大形、接边和明暗过渡。效果先做得清楚可辨，再回收到镜头需要的强度。以实际画面判断效果，给有判断价值的对照。 | [镜头迭代与交接](../blender/blender-workflow/references/shot-review-and-handoff.md) |
+| 镜头创作与验收 | 先看目标机位和帧，优先处理显眼的大形、接边和明暗过渡。首轮在实际机位把目标效果做得明显偏强，让用户能直接指出哪里太多、太脏或过头，再从大往小收。用同机位做对照，给少量可直接回调的控件。 | [镜头迭代与交接](../blender/blender-workflow/references/shot-review-and-handoff.md) |
 | 基础动态与镜头精调 | 可以用文字配贝塞尔草图描述帧段、拉幅和加速时机。助手先做可手调的基础动态，每项可独立增删的运镜尽量集中在一个对象，交接写清对象和通道。用户结合前后镜头细调速度、落幅和切点。 | [镜头迭代与交接](../blender/blender-workflow/references/shot-review-and-handoff.md) |
 | CP 摄像机运镜 | 先分析参考和可确认的画面变化，再按世界走位、摄像机空间推拉与旋转、焦距逐层讨论。Central、Protection 和 Camera 保持基准状态。单段推拉可 K 在 P 下的运镜层，多段衔接可用 P 上方的共用层，世界移动使用 C 下的控制层。导演示意用对照版本判断是否要变焦，变焦能带来所需效果时再增加焦距动画。 | [CP 摄像机组运镜](../blender/blender-workflow/references/cp-camera-animation.md) |
 | 镜头里的角色修形 | 优先修镜头可见的部位。轮廓比例已认可时，沿用这一变化趋势，单独调整体积或衣料松量。 | [肩颈与袖口修形](../blender/blender-workflow/references/shot-character-deformation.md) |
-| 写实材质细化与交接 | 先按个人资产库的用途说明选贴图。顶层沿 BSDF 逐层可读，各通道独立，同层需要对齐的贴图共用一个 Vector。默认用 Frame 展开。交接给每层的 BSDF 输入和当前强度。 | [写实材质起步与手调](../blender/blender-material-lighting-compositing/references/material-layering.md#写实材质起步与手调) |
+| 写实材质细化与交接 | 先试工程已有贴图和混合控件，再按个人资产库的用途说明补缺口。顶层逐层可读，补偿层的输入、分布和强度按用途独立，需要对齐时共用坐标。按想调的效果交接可搜索节点名、参数及当前值。 | [写实材质起步与手调](../blender/blender-material-lighting-compositing/references/material-layering.md#写实材质起步与手调) |
 | 动作、附件和回弹 | 以用户刚调过的现场为起点。用户给出帧段时，用目标机位连续看动作，按反馈扩到实际影响的整段。对照版本和备份留着。需要自己继续调时，交代控制对象或 NLA 轨、烘焙 Text 和改动会波及哪些接触点。 | [道具击打、接触与回弹](../blender/blender-workflow/references/prop-impact-and-rebound.md) |
 | 局部修改与重做 | 沿用已经认可的结构，在用户指出的局部直接改。若建议重拓扑或重构，先说明局改能做到什么、重做会影响哪些已有成果，再由用户决定。 | [修改现有模型](../blender/blender-workflow/SKILL.md#修改现有模型) |
 | Blender 性能优化 | 优化项按低难度、高收益优先排序，用稳定序号方便直接回复。先对照目标机位。画面变化很小且收益显著时，接受少量细节损失换取性能，例如适度降低细分。镜头里的关键物体按实际画面保留必要精度。 | [工程性能分析](../blender/blender-workflow/references/project-performance.md#工程分析器的结果与取舍) |
