@@ -54,6 +54,9 @@ description: 维护 Blender 插件代码库中的 operator、面板、draw handl
 - **面板不要互相继承**：同一功能挂两个编辑器（GRAPH_EDITOR / DOPESHEET_EDITOR）时，写成 `class B(A)` 且先注册父类再注册子类，父类的 PanelType 会被从自己的空间面板表里挤掉——曲线照画、侧栏页签永远不出现、注册还不报错。共用代码放纯 mixin，两个面板做兄弟。判断页签在不在：给 `region.active_panel_category` 赋值，失败信息会列出当前合法页签；`bpy.types.<名字>.poll` 取不到是正常现象，看 `bl_rna_get_subclass_py`。详见 [界面叠加层](references/draw-handler-overlays.md)。
 - **5.x 的 Action 按 channelbag/Slot 定位**：不能用旧 `Action.fcurves` 或全库选择标志代替当前 Graph 上下文。四元数分组、内容指纹与显示状态、Action/NLA/Time Stretching 时间换算见[动画检查与定位](references/animation-audit-navigation.md)。API 形态按目标版本确认。
 - **图标/枚举名用前查，不凭记忆**：不同版本/图标集合未必包含某个名字；用当前连接的 Blender 实际查询枚举（如 `bpy.types.UILayout.bl_rna.functions['prop'].parameters['icon'].enum_items`，事件类型查 `Event.bl_rna.properties['type'].enum_items`）确认存在再写进代码。
+- **编辑网格的自定义数据层可能使 BMesh 引用失效**：新增/verify 变形层之前只判空，不保存 BMVert/BMEdge 等引用；完成层创建后重新取选中元素再写入。按真实顶点坐标算权重和仅改选择的验证，见 [网格编辑与权重](references/world-space-bbox.md#选中顶点的世界空间渐变权重)。
+- **节点工具按用户实际选择和信号出口操作**：框选链应找选区真正末端；替换前验证写盘与数值，保护共享分支、恢复接线；见 [所选节点链烘焙](../blender-material-lighting-compositing/references/shader-output-bake.md)。框架回连、Label 改 Name 与图完整性见 [框架与连线](../blender-material-lighting-compositing/references/shader-frame-layout.md)。
+- **成对节点组插件化时保持跨版本和复用语义**：用可重复的原生节点工厂，避免覆盖用户同名组；分别验证代码生成、低版本库文件追加和打包内容。实时识别遮罩的具体例子见 [实时 Alpha Mask](../blender-material-lighting-compositing/references/realtime-alpha-id-mask.md#插件化与兼容验证)。
 - **世界空间包围盒不能用局部 bbox 整体变换**：物体局部空间包围盒（`obj.bound_box` 的 8 个角点）本身对圆柱等非箱形几何就比真实形状宽松；物体一旦被旋转，把这 8 个角点整体乘 `matrix_world` 再求 min/max，就是"盒子套盒子"，算出的世界空间范围会比真实几何更大。需要贴合物体实际旋转/缩放表现的边界时，要逐个真实几何点（mesh 顶点、曲线端点+贝塞尔手柄）变换到世界空间后再求 min/max。技术细节、验证数据和案例见 [references/world-space-bbox.md](references/world-space-bbox.md)。
 
 ## 完成标准

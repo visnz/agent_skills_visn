@@ -16,6 +16,7 @@ description: 在 Blender 中细化现有材质、搭建可拆改的颜色与数�
 | 基础材质细化、UV、贴图迁移与节点整理 | [材质层次与通道主轴](references/material-layering.md) | `blender-pbr-materials`；跨工程追加时补充 `blender-scene-setup`；实际修改 UV 时补充 `blender-retopology-uv` |
 | 既有镜头的积雪过渡、门板原纹样、镶边反光或中景蓝偏 | [镜头表面与积雪](references/shot-surface-refinement.md) | 按需加载材质或建模专题，用同机位局部渲染核对 |
 | 节点分组、自动整理或报循环/交叉回连 | [框架与连线检查](references/shader-frame-layout.md) | 改完先在副本用原整理器验收，再交给用户 |
+| 将所选图片/混合/颜色链烘焙为单张贴图并可恢复 | [所选节点链烘焙](references/shader-output-bake.md) | `blender-rendering`，按需补贴图烘焙专题；检查 UV 域、色彩和共享分支 |
 | 背景图片面片及可调顶部线性渐隐 | [材质层次与通道主轴](references/material-layering.md#背景图片面片与顶部渐隐) | `blender-pbr-materials`；摆放时核对当前相机及画幅，按本轮范围保留 World/灯光 |
 | 从贴图颜色提取可调黑白选区，比较色相或完整 RGB | [颜色选区 Mask](references/color-selection-mask.md) | `blender-pbr-materials`；先明确色彩空间与距离含义 |
 | 在 Cycles 视口按材质 ID 实时提取遮罩 | [实时 Alpha Mask](references/realtime-alpha-id-mask.md) | Holdout 编码、Alpha 解码、共享材质边界与视口验收 |
