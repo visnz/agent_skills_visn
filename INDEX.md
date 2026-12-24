@@ -1,8 +1,10 @@
 # agent_skills_visn 快速路由表（Agent 查库专用）
 
-> 本表用于快速定位技能入口。项目说明与安装见 [README.md](README.md)，新增/更新技能或复盘见 [技能建设规范](docs/skill-building.md)。
+> **每轮先查技能更新**，包括简短追问和“继续”。按[每轮检查约定](AGENTS.md#每轮第一步--检查技能更新)核对共用规则和当前任务相关技能。无变化静默复用，变化时先刷新再执行。
 
-新任务先按 [AGENTS.md 的本地版本检查约定](AGENTS.md#任务开始前的技能判断与能力补足) 检查相关范围；无需因整库 commit 变化重读本表或全部技能。检查器：[scripts/check_skill_updates.py](scripts/check_skill_updates.py)。
+> **没有安装个人技能也从这里开始。** 按当前请求查下方长期领域和特殊任务，先核对匹配目录，再直接读链接中的 `SKILL.md`。仅在需要时展开专题。索引未命中时再查库内入口的名称和描述。
+
+> 本表用于快速定位技能入口。项目说明与安装见 [README.md](README.md)，新增/更新技能或复盘见 [技能建设规范](docs/skill-building.md)。
 
 ## 生图与改图
 
