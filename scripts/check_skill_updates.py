@@ -52,9 +52,47 @@ def fingerprint(name):
         return None
 
 
+def temp_candidates():
+    # gettempdir() probes the working directory with a real file as a last resort.
+    for name in ("TMPDIR", "TEMP", "TMP"):
+        if os.environ.get(name):
+            yield Path(os.environ[name])
+    if os.name == "nt":
+        yield Path.home() / "AppData" / "Local" / "Temp"
+        if os.environ.get("SystemRoot"):
+            yield Path(os.environ["SystemRoot"]) / "Temp"
+    else:
+        yield Path("/tmp")
+        yield Path("/var/tmp")
+
+
 def cache_path(session):
     key = hashlib.sha256((str(ROOT) + "\0" + session).encode("utf-8")).hexdigest()
-    return Path(tempfile.gettempdir()) / "agent-skills-visn-check-v1" / (key + ".json")
+    seen = set()
+    for candidate in temp_candidates():
+        if not candidate.is_absolute():
+            continue
+        try:
+            base = candidate.resolve(strict=True)
+            if base in seen or not base.is_dir():
+                continue
+            seen.add(base)
+            if base == ROOT or ROOT in base.parents:
+                continue
+            directory = base / "agent-skills-visn-check-v1"
+            if directory.resolve() != directory or directory == ROOT:
+                continue
+            directory.mkdir(exist_ok=True)
+            path = directory / (key + ".json")
+            if path.resolve() != path:
+                continue
+            # Explicit dir prevents tempfile from probing the current directory.
+            with tempfile.TemporaryFile(dir=directory):
+                return path
+        except (OSError, RuntimeError):
+            continue
+    raise OSError("No usable temporary directory outside the skills repository. "
+                  "Set TMPDIR, TEMP or TMP to a writable absolute temporary directory.")
 
 
 def load_checkpoint(path):
@@ -75,7 +113,6 @@ def load_checkpoint(path):
 
 
 def save_checkpoint(path, state):
-    path.parent.mkdir(parents=True, exist_ok=True)
     temp = None
     try:
         with tempfile.NamedTemporaryFile(
