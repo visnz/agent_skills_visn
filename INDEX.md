@@ -21,6 +21,7 @@
 | --- | --- | --- |
 | 安全审计 | [agent-security-audit](personal/agent-security-audit/SKILL.md) | 外部技能、MCP、插件与依赖的安装、首次执行、更新、权限变化和异常响应，按 SEC-01 显式通知 |
 | 个人思考与生活管理（跨领域） | [personal-collaboration](personal/personal-collaboration/SKILL.md) | 有实质取舍的咨询、选购、学习、Plan / 共同规划、普通任务与资料管理 |
+| 技术记忆 | [external-memory](personal/external-memory/SKILL.md) | 相似故障、旧路线重试、匿名案例追溯与纠错。仅在需要时查询相关领域 |
 | 跨领域执行队列 | [execution-queue-management](personal/execution-queue-management/SKILL.md) | 多来源任务持续竞争有限资源、动态合批、状态与重试、队列工具设计 |
 | 代码开发 | [software-development-workflow](code-development/software-development-workflow/SKILL.md) | 软件、插件代码库、长期自动化脚本的开发、缺陷修复与代码审查 |
 | 概念设计 | [concept-design-workflow](concept-design/concept-design-workflow/SKILL.md) | 图片选型、美术考究、著名出处核查与概念组合建议 |

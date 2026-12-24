@@ -1,0 +1,10 @@
+.cache/
+*.lock
+*.bak
+*.log
+*.local
+private/
+raw/
+*.tmp
+*.zip
+__pycache__/

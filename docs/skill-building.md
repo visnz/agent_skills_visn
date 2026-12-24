@@ -105,6 +105,8 @@ python scripts/check_skill_updates.py --session blender-session-unique --scope b
 
 保留足以继续的基线、入口和下一步，不因“避免回头路”阻止有依据的重新探索。证据放在合理位置并保护隐私；历史路径不是永久可用配置，读取或执行前检查，存在也不代表内容已复验。
 
+若同一技术问题可能再次出现，可在[同仓技术记忆区](../memory/README.md)按症状建立最小摘要，保留来源与适用范围。原 references 和技能链接继续有效。同一证据的多处引用只计一次。新增、纠错或恢复按[维护规范](../personal/external-memory/references/maintenance.md)处理，遵循下方隐私与脱敏检查。
+
 ## 内容分层
 
 - **SKILL.md**：清晰、可区分的触发描述，核心决策、必要约束、完成标准和按需资料入口。只写会改变 Agent 决策或执行的信息。
