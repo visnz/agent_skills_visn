@@ -36,13 +36,14 @@
 2. [auto-collect-triage](Special_Missions/自动剪藏素材分流/SKILL.md) —— 把「剪藏 → 手动搬运进素材库」自动化成本地脚本：读剪藏链接 → 下载视频/图片 → 入库 Eagle（打标签/记来源）→ 确认成功后再删源词条。沉淀「先确认两端接口能力再定架构、本地脚本优先于服务器常驻、入库成功后确认再删源」等方法论，以及多 Python 环境/下载器去重/MCP 中文编码等踩坑。
 3. [seiyuugraph-workflow](Special_Missions/seiyuugraph-workflow/SKILL.md) —— SeiyuuGraph 项目维护与交接：Bangumi 五状态同步、作品/角色/声优证据与地区、所选关系图与交互、持久缓存/闲时补齐、SQLite 迁移，以及 OSS 只读站和朋友空库发行；保留开发案例与验证边界。；Linux单用户服务器部署、完整私有数据迁移与离线校验
 4. [soundsea-appearance-ingest](Special_Missions/soundsea-appearance-ingest/SKILL.md) —— 声海回廊服装与外观统一素体出图及直接 SQLite 入库：复用用户指定的 A Pose 四视图素体和完整提示词，迁移头部、肤色与服装；检查正式库与双端写入权，归档主图、原始参考、JSON、标签、缩略图和同步日志，通过可复用脚本查重与验收。
+5. [pose-visual-review](Special_Missions/pose-visual-review/SKILL.md) —— 人体姿态解析、专项复核与回归案例。
 
 ## 目录约定
 
 ```text
 agent_skills_visn/
 ├── README.md / AGENTS.md
-├── docs/skill-building.md
+├── docs/skill-building.md / external-skills.md
 ├── scripts/check_skill_updates.py
 ├── personal/personal-collaboration/SKILL.md
 ├── personal/execution-queue-management/SKILL.md
@@ -66,6 +67,7 @@ agent_skills_visn/
 ├── Special_Missions/自动剪藏素材分流/SKILL.md       # 剪藏→素材库自动化脚本（下载/入库/删源）
 ├── Special_Missions/seiyuugraph-workflow/SKILL.md # 声优关系图谱的开发、数据与发行交接
 ├── Special_Missions/soundsea-appearance-ingest/SKILL.md # 声海回廊统一素体出图、SQLite 入库与验收
+├── Special_Missions/pose-visual-review/SKILL.md # 人体姿态视觉审核
 └── flomo_to_moment/    旧命令兼容入口，无独立 Skill
 ```
 
@@ -260,6 +262,8 @@ Agent 在开始任务的首条回复中简短说明拟检查/使用的技能、�
 
 优先复用相同版本的已读资料与有效缓存，找到合适方案就收束，不全量加载或反复下载。预计成本明显扩大时，先反馈搜索范围、能力缺口和可缩小方案，再等待用户选择高成本部分。临时读取、全局安装、改配置和执行附带脚本分别判断授权，不把下载成功当成已加载或已验证。
 
+重要新任务可在已有成熟方案之外做有限探索：先判断增量价值、风险和成本，再挑少量相关外部技能试用；复用已有评价，不强制每次联网或更换方法。来源、版本、实际试用与采纳结论见[外部技能登记](docs/external-skills.md)，具体经验仍归到对应领域。SEC-01 将效用评价与安全审计分开；首次执行、实际安装或隔离试用前按[交接约定](docs/skill-building.md#sec-01-协作分工与执行前交接)取得独立安全结论，二者不合并评分。
+
 详细流程统一维护在 [技能建设规范](docs/skill-building.md#任务开始前的技能判断与能力补足)，Agent 的执行要求见 [AGENTS.md](AGENTS.md)。Blender 等领域继续保留自己的按需装载、固定版本和缓存约定。这些仓库约定不自动修改用户级或其他项目的配置。
 
 ## 后续新增或更新
@@ -277,6 +281,7 @@ Agent 在开始任务的首条回复中简短说明拟检查/使用的技能、�
 ## 任务规模、沉淀提醒与特殊任务
 
 - 开始执行前先粗估工作量、需要的上下文和验证成本；工作范围明显扩大时重新评估。预计涉及大批量文件、反复长链试错、长时间运行或大量资料装载时，先反馈范围、主要成本与可缩小方案，等待用户选择后开展高成本部分。不虚构精确 token 消耗。
+- 较完整任务基本交付或暂停时，反向评价实际使用的技能、有效方法、重复装载、过时约束及值得沉淀的经验；只记录有价值的发现，不强制逐项打分，不将待验收结果写成已验证。详见[任务收尾与反向评估](docs/skill-building.md#任务收尾与反向评估现有技能)。
 - 一项较完整、较大的任务**经用户明确验收通过或确认完结后**，若确有值得复用的新经验，再提醒一次并询问是否按本 README 及建设规范整理技能。**用户尚未验收或刚交付等待反馈时，严禁提前询问沉淀**。小修、普通问答和同一任务的中间步骤不提醒；用户已经要求整理时直接完成，无需再问。
 - `Special_Missions` 允许保存任务专用流程、明确限定的环境参数与特殊经验，不要求都推广为通用技能。仍须区分事实和推测、如实声明验证范围，并保证脚本和说明一致。
 

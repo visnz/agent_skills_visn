@@ -2,7 +2,7 @@
 
 > 本表用于快速定位技能入口。项目说明与安装见 [README.md](README.md)，新增/更新技能或复盘见 [技能建设规范](docs/skill-building.md)。
 
-新任务先按 [AGENTS.md 的本地版本检查约定](AGENTS.md#任务开始前的技能判断与能力补足) 检查相关范围；无需因整库 commit 变化重读本表或全部技能。检查器：[scripts/check_skill_updates.py](scripts/check_skill_updates.py)。
+新任务先按 [AGENTS.md 的本地版本检查约定](AGENTS.md#任务开始前的技能判断与能力补足) 检查相关范围；无需因整库 commit 变化重读本表或全部技能。检查器：[scripts/check_skill_updates.py](scripts/check_skill_updates.py)。需要补足能力或探索新方法时查 [外部技能登记及效用评价](docs/external-skills.md)（不默认装载）；首次执行/安装/隔离试用按 [SEC-01](docs/skill-building.md#sec-01-协作分工与执行前交接) 交接安全审计。
 
 ## 生图与改图
 
@@ -43,3 +43,8 @@
 | [auto-collect-triage](Special_Missions/自动剪藏素材分流/SKILL.md) | Wolai 剪藏自动下载小红书/X 视频图片并入库 Eagle、确认后删源 |
 | [seiyuugraph-workflow](Special_Missions/seiyuugraph-workflow/SKILL.md) | SeiyuuGraph 声优关系图谱开发、SQLite 迁移、OSS 只读站与空库发行 |
 | [soundsea-appearance-ingest](Special_Missions/soundsea-appearance-ingest/SKILL.md) | 声海回廊服装与外观：固定素体/标准提示词、头部肤色服装还原、直接 SQLite 入库与回读验收 |
+| [pose-visual-review](Special_Missions/pose-visual-review/SKILL.md) | 人体姿态、投影遮挡、深度分组、蒙皮复核与入库验收 |
+
+## AI Agent 安全与供应链
+
+- [agent-security-audit](personal/agent-security-audit/SKILL.md)：技能、MCP、插件、外部脚本、依赖的安装/更新审计、最小权限、防火墙设计与安全事件响应。

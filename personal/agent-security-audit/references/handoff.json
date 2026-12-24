@@ -1,0 +1,46 @@
+{
+  "schema": "sec01-handoff/1",
+  "candidate": {
+    "repository": null,
+    "commit": null,
+    "skill": null,
+    "manifest_ref": null,
+    "entrypoint": null
+  },
+  "utility": {
+    "task_class": null,
+    "benefit": null,
+    "alternative": null,
+    "evidence": null,
+    "trial_plan": null,
+    "acceptance": null,
+    "observed_benefit": null
+  },
+  "requested": {
+    "identity": null,
+    "read": null,
+    "write": null,
+    "network": null,
+    "data_class": null,
+    "install": null,
+    "persistence": null,
+    "commands": null,
+    "dependencies": null,
+    "system_changes": null
+  },
+  "security": {
+    "record_id": null,
+    "manifest_sha256": null,
+    "tree_sha256": null,
+    "dependency_config_ref": null,
+    "decision": "只读待核",
+    "allowed_scope": null,
+    "unknowns": null,
+    "expires_when": null,
+    "reviewer": null,
+    "reviewed_at": null,
+    "candidate_id": null,
+    "integrity": null,
+    "evidence_ref": null
+  }
+}
