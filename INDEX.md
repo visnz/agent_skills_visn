@@ -1,8 +1,12 @@
 # agent_skills_visn 快速路由表（Agent 查库专用）
 
+> **每轮先查技能更新**，包括简短追问和“继续”。按[每轮检查约定](AGENTS.md#每轮第一步--检查技能更新)核对共用规则和当前任务相关技能。无变化静默复用，变化时先刷新再执行。
+
+> **没有安装个人技能也从这里开始。** 按当前请求查下方长期领域和特殊任务，先核对匹配目录，再直接读链接中的 `SKILL.md`。仅在需要时展开专题。索引未命中时再查库内入口的名称和描述。
+
 > 本表用于快速定位技能入口。项目说明与安装见 [README.md](README.md)，新增/更新技能或复盘见 [技能建设规范](docs/skill-building.md)。
 
-新任务先按 [AGENTS.md 的本地版本检查约定](AGENTS.md#任务开始前的技能判断与能力补足) 检查相关范围；无需因整库 commit 变化重读本表或全部技能。检查器：[scripts/check_skill_updates.py](scripts/check_skill_updates.py)。需要补足能力或探索新方法时查 [外部技能登记及效用评价](docs/external-skills.md)（不默认装载）；首次执行/安装/隔离试用按 [SEC-01](docs/skill-building.md#sec-01-协作分工与执行前交接) 交接安全审计。
+检查器：[scripts/check_skill_updates.py](scripts/check_skill_updates.py)。需要补足能力或探索新方法时查 [外部技能登记及效用评价](docs/external-skills.md)（不默认装载）；首次执行/安装/隔离试用按 [SEC-01](docs/skill-building.md#sec-01-协作分工与执行前交接) 交接安全审计。
 
 ## 生图与改图
 
@@ -17,7 +21,9 @@
 
 | 领域 | 技能入口 | 适用触发场景 |
 | --- | --- | --- |
+| 安全审计 | [agent-security-audit](personal/agent-security-audit/SKILL.md) | 外部技能、MCP、插件与依赖的安装、首次执行、更新、权限变化、最小权限、防火墙设计与异常响应，按 SEC-01 显式通知 |
 | 个人思考与生活管理（跨领域） | [personal-collaboration](personal/personal-collaboration/SKILL.md) | 有实质取舍的咨询、选购、学习、Plan / 共同规划、普通任务与资料管理 |
+| 技术记忆 | [external-memory](personal/external-memory/SKILL.md) | 相似故障、旧路线重试、匿名案例追溯与纠错。仅在需要时查询相关领域 |
 | 跨领域执行队列 | [execution-queue-management](personal/execution-queue-management/SKILL.md) | 多来源任务持续竞争有限资源、动态合批、状态与重试、队列工具设计 |
 | 代码开发 | [software-development-workflow](code-development/software-development-workflow/SKILL.md) | 软件、插件代码库、长期自动化脚本的开发、缺陷修复与代码审查 |
 | 概念设计 | [concept-design-workflow](concept-design/concept-design-workflow/SKILL.md) | 图片选型、美术考究、著名出处核查与概念组合建议 |
@@ -44,7 +50,3 @@
 | [seiyuugraph-workflow](Special_Missions/seiyuugraph-workflow/SKILL.md) | SeiyuuGraph 声优关系图谱开发、SQLite 迁移、OSS 只读站与空库发行 |
 | [soundsea-appearance-ingest](Special_Missions/soundsea-appearance-ingest/SKILL.md) | 声海回廊服装与外观：固定素体/标准提示词、头部肤色服装还原、直接 SQLite 入库与回读验收 |
 | [pose-visual-review](Special_Missions/pose-visual-review/SKILL.md) | 人体姿态、投影遮挡、深度分组、蒙皮复核与入库验收 |
-
-## AI Agent 安全与供应链
-
-- [agent-security-audit](personal/agent-security-audit/SKILL.md)：技能、MCP、插件、外部脚本、依赖的安装/更新审计、最小权限、防火墙设计与安全事件响应。

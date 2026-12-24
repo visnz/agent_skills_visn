@@ -1,5 +1,7 @@
 # agent_skills_visn
 
+> **每轮先查技能更新**，包括简短追问和“继续”。按[每轮检查约定](AGENTS.md#每轮第一步--检查技能更新)核对共用规则和当前任务相关技能。无变化静默复用，变化时先刷新再执行。
+
 我的个人 Agent 技能合集。把真实协作中的操作方法、需求、已验证经验及有价值的未完成探索整理成可复用 skill 与案例，让后续助手更快理解我的工作方式，并把操作完成到可检查、可继续使用的结果。
 
 目前包含概念设计、Blender、Cinema 4D、3D 打印、Style3D、After Effects、SpeedTree、博客等领域；后续按实际任务继续积累。**Agent 快速查库请直接读取精简路由表 [INDEX.md](INDEX.md)**。
@@ -10,7 +12,9 @@
 
 | 领域 | 技能 | 用途 |
 | --- | --- | --- |
+| 安全审计 | [agent-security-audit](personal/agent-security-audit/SKILL.md) | 外部技能、MCP、插件与依赖的安装、首次执行、更新、权限变化和异常响应，按 SEC-01 显式通知 |
 | 个人思考与生活管理（跨领域） | [personal-collaboration](personal/personal-collaboration/SKILL.md) | Plan 与项目/技术方案规划、问题咨询、生活与技术讨论、选购选型、学习新知识、管理归档；价值倾向、多视角分析与权衡 |
+| 技术记忆 | [external-memory](personal/external-memory/SKILL.md) | 相似故障、旧路线重试、匿名案例追溯与纠错。仅在需要时查询相关领域 |
 | 跨领域执行队列 | [execution-queue-management](personal/execution-queue-management/SKILL.md) | 多来源任务汇入有限执行资源、动态匹配与重排、成本效益及时间窗、反馈与队列工具设计 |
 | 代码开发 | [software-development-workflow](code-development/software-development-workflow/SKILL.md) | 软件、插件、脚本与自动化的开发和审核入口，覆盖开发优先级、兼容性、诊断、真实交互与回归验收 |
 | 概念设计 | [concept-design-workflow](concept-design/concept-design-workflow/SKILL.md) | 概念设计协作总入口；已沉淀美术考究与图片选型偏好，预留氛围图、细节改进、概念脑洞联想模块，按后续实际任务逐步完善 |
@@ -47,6 +51,8 @@ agent_skills_visn/
 ├── scripts/check_skill_updates.py
 ├── personal/personal-collaboration/SKILL.md
 ├── personal/execution-queue-management/SKILL.md
+├── personal/external-memory/SKILL.md
+├── memory/  技术案例与来源关联
 ├── code-development/software-development-workflow/SKILL.md
 ├── concept-design/concept-design-workflow/SKILL.md
 ├── blender/
@@ -160,6 +166,12 @@ flomo_to_moment 目录只保留旧命令/资料链接转接；旧命令现在默
 
 [一次项目表述迭代](text/writing-brief/references/2026-12-11-wording-iteration.md) 记录单次被否的输出、用户采用的句子及其结构观察，并明确区分已验证事实与未确认推断。
 
+### 新会话按索引读取
+
+在能够访问技能库的宿主中，将下列短句放入已启用的项目或全局常驻指令。仓库文件只影响已读取这些文件的会话。独立工作区需有自己的入口。
+
+> 每轮先查个人技能库 `visnz/agent_skills_visn` 的共用规则和相关技能更新。优先用已授权的本地工作树，没有本地副本时通过已授权的 GitHub 只读访问核对 main。新会话、任务变化或索引更新时，先读根目录 AGENTS.md、INDEX.md 和 docs/work-preferences.md，按任务直接读对应 SKILL.md，即使未安装。仅刷新变化部分。无法访问时说明，禁止自动安装、提交或推送。
+
 ### 在 Codex 中关联安装个人入口
 
 Codex 当前的用户级技能目录是 `~/.agents/skills/`，支持链接到仓库中的技能文件夹，并能在任务匹配技能描述时自动选用。[官方技能文档](https://learn.chatgpt.com/docs/build-skills)
@@ -219,7 +231,7 @@ Antigravity 的用户级自定义目录是 `~/.gemini/config/`。在 Windows 环
 }
 ```
 
-2. **全局常驻规则（`~/.gemini/config/plugins/visn-skills/`）**：放置最小 `plugin.json` 与 `rules/AGENTS.md`，将“每次任务先核对个人技能库、命中先读 `SKILL.md`、高成本任务先粗估、收尾单次沉淀提醒、修改直接落盘源仓库”设为跨工作区常驻规则。
+2. **全局常驻规则（`~/.gemini/config/plugins/visn-skills/`）**：放置最小 `plugin.json` 与 `rules/AGENTS.md`，将“每轮先核对个人技能库，新会话先查索引、命中先读 `SKILL.md`、高成本任务先粗估、收尾单次沉淀提醒、修改直接落盘源仓库”设为跨工作区常驻规则。
 
 配置后即时生效：技能读写直接指向仓库原文件；在已登记领域目录下新增子技能会自动被发现，仅当新建全新的顶层领域目录（如 `text/`）或根目录技能时需同步补充到 `skills.json`。
 
@@ -258,7 +270,7 @@ Antigravity 的用户级自定义目录是 `~/.gemini/config/`。在 Windows 环
 
 Agent 在开始任务的首条回复中简短说明拟检查/使用的技能、能力是否足够或待核对，以及是否需要补充搜索。先查个人库和当前环境已有能力；缺少必要方法、工具适配或专门流程时，主动搜索相关技能，评估来源、版本、许可、依赖和适用范围，再按需下载读取。已有能力足够的简单任务不强制联网。
 
-新任务通过[本地技能版本检查器](scripts/check_skill_updates.py) 查询相关技能及共用规则的实际文件变化，包括未提交改动。按会话复用检查基线，只读取当前任务需要的新内容或已变化的资料；用户自行同步 Git，普通 Agent 不自动 pull/fetch。使用方法见[本地技能版本检查与增量加载](docs/skill-building.md#本地技能版本检查与增量加载)。
+每轮通过[本地技能版本检查器](scripts/check_skill_updates.py)核对实际文件变化，包括未提交改动。按会话复用检查基线，只读相关变化。用户自行同步 Git，普通 Agent 不自动 pull/fetch。详见[本地技能版本检查与增量加载](docs/skill-building.md#本地技能版本检查与增量加载)。
 
 优先复用相同版本的已读资料与有效缓存，找到合适方案就收束，不全量加载或反复下载。预计成本明显扩大时，先反馈搜索范围、能力缺口和可缩小方案，再等待用户选择高成本部分。临时读取、全局安装、改配置和执行附带脚本分别判断授权，不把下载成功当成已加载或已验证。
 

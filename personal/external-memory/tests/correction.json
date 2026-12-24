@@ -1,0 +1,22 @@
+{
+  "project_id": "p-101",
+  "asset_ids": [
+    "a-104"
+  ],
+  "domain": "fdm",
+  "symptom": "云灯接缝偏移",
+  "aliases": "接缝 缝隙 接口",
+  "conditions": "仅限合成试件",
+  "fact": "观察到夹具偏移",
+  "hypothesis": "定位不足有待复查",
+  "failed": "单点定位",
+  "method": "第三版对照通过",
+  "summary": "云灯接缝偏移 · 第三版对照通过",
+  "state": "single",
+  "evidence": [
+    "e-106"
+  ],
+  "supersedes": "m-102",
+  "source": null,
+  "review": "public-technical"
+}

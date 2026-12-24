@@ -1,0 +1,4 @@
+experience/**/*.md -text -filter -working-tree-encoding
+.technical-memory -text
+.gitignore -text
+.gitattributes -text
