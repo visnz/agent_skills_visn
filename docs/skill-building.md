@@ -49,6 +49,11 @@ python scripts/check_skill_updates.py --session blender-session-unique --scope b
 - 搜索只使用必要的通用任务信息，避免把私人数据或未公开项目内容带到外部检索。取得的脚本和安装器不自动运行；需要执行时先读相关实现并按授权范围验证。
 - 本节提供各领域默认发现流程；已有领域约定仍按其任务条件执行，例如 Blender 继续使用固定来源、按需专题、离线缓存和实际读取顺序，不强制普通只读查询联网。
 
+## SEC-01 协作分工与执行前交接
+
+- 技能维护侧在[外部技能效用登记](external-skills.md)记录可公开的来源与效用。需要试用或执行时，在仓库外按[交接模板](../personal/agent-security-audit/references/handoff.json)填写候选、效用与请求范围。尚未核实的字段保留 null。
+- 安全侧按[安全审计入口](../personal/agent-security-audit/SKILL.md)和[操作规范](../personal/agent-security-audit/references/SEC-01.md)核对来源、实际文件、调用链及权限，填写安全结论，显式报告触发、决定和结果。未获有效授权时限于只读审阅。范围变化后重新核对。
+
 ## 沉淀前的五个问题
 
 | 判断问题 | 需要明确的信息 | 如何影响整理结果 |

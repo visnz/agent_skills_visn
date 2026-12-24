@@ -1,0 +1,13 @@
+{
+  "schema": "sec01-public/1",
+  "record_id": null,
+  "candidate_id": null,
+  "manifest_ref": null,
+  "reviewed_at": null,
+  "scope_summary": null,
+  "findings": [],
+  "unknowns": [],
+  "decision": "只读待核",
+  "invalidated_by": [],
+  "supersedes": null
+}
