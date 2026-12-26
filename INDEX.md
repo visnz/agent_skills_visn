@@ -27,7 +27,7 @@
 | 跨领域执行队列 | [execution-queue-management](personal/execution-queue-management/SKILL.md) | 多来源任务持续竞争有限资源、动态合批、状态与重试、队列工具设计 |
 | 代码开发 | [software-development-workflow](code-development/software-development-workflow/SKILL.md) | 软件、插件代码库、长期自动化脚本的开发、缺陷修复与代码审查 |
 | 概念设计 | [concept-design-workflow](concept-design/concept-design-workflow/SKILL.md) | 图片选型、美术考究、著名出处核查与概念组合建议 |
-| Blender 总入口 | [blender-workflow](blender/blender-workflow/SKILL.md) | 场景/节点/几何/角色体型五官毛发/动画物理/资产入库/性能与社区按需加载 |
+| Blender 总入口 | [blender-workflow](blender/blender-workflow/SKILL.md) | 场景/节点/几何/角色体型五官毛发/动画物理/资产入库/性能与社区按需加载、制作前主动检索、反馈与换任务收尾 |
 | Blender 材质合成 | [blender-material-lighting-compositing](blender/blender-material-lighting-compositing/SKILL.md) | 材质通道细化、贴图选区、机位光学工具与 5.3→5.2 合成迁移 |
 | Blender 角色摆姿 | [blender-character-posing](blender/blender-character-posing/SKILL.md) | 已有骨架角色按参考图或意图摆静态姿势、手势与接触 |
 | Blender 插件开发 | [blender-addon-maintenance](blender/addon-development/SKILL.md) | Blender 插件代码库 operator/面板开发、侧栏与跨视口导航、撤销验证与现场隔离测试 |
