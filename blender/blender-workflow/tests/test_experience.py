@@ -11,6 +11,7 @@ from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 import experience as service
 import experience_log as log
+import experience_policy as policy
 
 
 class Context(unittest.TestCase):
@@ -25,20 +26,23 @@ class Context(unittest.TestCase):
         self.reader = reader.start()
         self.addCleanup(reader.stop)
         self.ids = ('t01','rig-hand')
+        self.access = policy.Access({'draft':dict(format='visual-project-policy/07',mode='draft_only',
+            projects=[dict(id='X10',grade='standard',scope='project',surprise=False)],
+            exceptions=[],boundaries=policy.BOUNDARIES), 'images':{}, 'approved':{}}, 'X10')
 
     def begin(self):
-        return log.begin(*self.ids,'rig','手指僵硬，掌心朝向翻转')
+        return log.begin(*self.ids,'rig','手指僵硬，掌心朝向翻转',access=self.access)
 
     def record(self,kind,**kw):
         row = log.read(log.file_for(*self.ids))
-        return log.update(*self.ids,kind,row['rev'],kw)
+        return log.update(*self.ids,kind,row['rev'],kw,access=self.access)
 
     def deliver(self):
         self.begin()
         self.record('deliver',version='a',observed='手势与重心对照')
 
     def query(self):
-        return service.search('rig','掌心朝向翻转')['personal']
+        return service.search('rig','掌心朝向翻转',access=self.access)['personal']
 
     def test_lookup_has_no_private_write(self):
         result=service.search('shading','脚边一圈圈涟漪')
@@ -51,7 +55,7 @@ class Context(unittest.TestCase):
         self.deliver()
         self.record('accept',version='a',scope='手指',feedback='确认手部')
         with patch.object(service,'catalog',side_effect=AssertionError),patch.object(service,'rows',side_effect=AssertionError):
-            out=service.search('rig','掌心朝向翻转',project='p-example')
+            out=service.search('rig','掌心朝向翻转',project='p-example',access=self.access)
             self.assertEqual(out['mode'],'restricted')
             self.assertNotIn('cases',out)
             self.reader.assert_called_with('rig','掌心朝向翻转','p-example',None)
@@ -68,14 +72,14 @@ class Context(unittest.TestCase):
     def test_only_one_prompt_in_race(self):
         self.deliver()
         def switch(_):
-            return log.update(*self.ids,'switch',1)['ask']
+            return log.update(*self.ids,'switch',1,access=self.access)['ask']
         with ThreadPoolExecutor(max_workers=4) as pool:
             self.assertEqual(sum(pool.map(switch,range(8))),1)
 
     def test_commit_order_and_version(self):
         self.deliver()
         with self.assertRaises(ValueError):
-            log.update(*self.ids,'pause',0,dict(feedback='暂停'))
+            log.update(*self.ids,'pause',0,dict(feedback='暂停'),access=self.access)
         with self.assertRaises(ValueError):
             self.record('accept',version='other',scope='手',feedback='认可')
         self.assertEqual(self.begin()['rev'],1)
@@ -130,8 +134,8 @@ class Context(unittest.TestCase):
             self.record('pause',feedback='X'+':\\test\\demo.blend')
         with self.assertRaises(ValueError):
             log.file_for('../other','rig-hand')
-        self.assertEqual(list(log.rows(thread='other')),[])
-        self.assertEqual(list(log.rows(area='layout')),[])
+        self.assertEqual(list(log.rows(thread='other',access=self.access)),[])
+        self.assertEqual(list(log.rows(area='layout',access=self.access)),[])
         with patch.dict(os.environ,{'VISN_BLENDER_STATE':str(service.ROOT/'memory')}):
             with self.assertRaises(ValueError):
                 self.begin()
@@ -160,12 +164,12 @@ class Context(unittest.TestCase):
         self.assertEqual(self.query()[0]['lessons'][-1]['request']['feedback'],'追加原版')
 
     def test_long_revisions_keep_first_reason_and_delivery(self):
-        log.begin(*self.ids,'rig','翻掌')
+        log.begin(*self.ids,'rig','翻掌',access=self.access)
         for i in range(8):
             self.record('deliver',version=str(i),observed='掌面校正'+str(i))
             self.record('accept' if i==7 else 'reject',version=str(i),scope='掌心',
                         feedback='太僵' if i!=7 else '已确认')
-        out = service.search('rig','翻掌')['personal'][0]
+        out = service.search('rig','翻掌',access=self.access)['personal'][0]
         self.assertEqual(out['omitted'],3)
         self.assertEqual(out['lessons'][0]['version'],'0')
         self.assertEqual(out['lessons'][-1]['delivery']['observed'],'掌面校正7')

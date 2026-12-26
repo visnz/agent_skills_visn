@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import re
 import tempfile
+from experience_images import check_local
 
 AREAS = ('rig', 'layout', 'motion', 'cloth', 'shading', 'software', 'system', 'fdm', 'workflow')
 ROOT = Path(__file__).resolve().parents[3]
@@ -51,7 +52,7 @@ def home():
         folder = os.environ.get('LOCALAPPDATA' if os.name == 'nt' else 'XDG_STATE_HOME')
         base = Path(folder or Path.home()/'.local'/'state')/'visn'/'blender'
     raw = Path(base)
-    path = raw.resolve()
+    path = check_local(raw)
     require(raw.is_absolute() and ROOT not in (path, *path.parents) and path != Path.home()
             and path.parent != path, '状态目录必须独立于技能仓库')
     return path
@@ -62,10 +63,10 @@ def file_for(thread, task):
 
 
 def read(path):
-    require(not path.is_symlink(), '记录不可为符号链接')
+    check_local(path)
     if not path.exists():
         return None
-    require(path.stat().st_size < 2_000_000, '记录过长，需人工核对')
+    require(path.stat().st_nlink == 1 and path.stat().st_size < 2_000_000, '记录过长，需人工核对')
     row = json.loads(path.read_text(encoding='utf-8'))
     require(isinstance(row, dict) and row.get('format') == 1 and row.get('area') in AREAS and
             isinstance(row.get('events'), list) and file_for(row['thread'], row['task']) == path, '记录不匹配')
@@ -76,7 +77,8 @@ def read(path):
 def locked(path):
     path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     lock = path.with_suffix('.lock')
-    require(not lock.is_symlink(), '锁不可为符号链接')
+    check_local(lock)
+    require(not lock.exists() or lock.stat().st_nlink == 1, '锁文件异常')
     with lock.open('a+b') as fp:
         if os.name == 'nt':
             import msvcrt
@@ -95,9 +97,10 @@ def locked(path):
                 fcntl.flock(fp, fcntl.LOCK_UN)
 
 
-def save(path, row):
+def atomic_json(path, row, limit):
+    check_local(path)
     raw = json.dumps(row, ensure_ascii=False, indent=2) + '\n'
-    require(len(raw.encode()) < 2_000_000, '记录过长，需人工核对')
+    require(len(raw.encode()) < limit, '记录过长，需人工核对')
     fd, tmp = tempfile.mkstemp(dir=path.parent)
     try:
         with os.fdopen(fd, 'w', encoding='utf-8', newline='\n') as out:
@@ -107,33 +110,43 @@ def save(path, row):
         os.replace(tmp, path)
     finally:
         Path(tmp).unlink(missing_ok=True)
+
+
+def save(path, row):
+    atomic_json(path, row, 2_000_000)
     require(read(path) == row, '记录回读不一致')
 
 
 def summary(row):
-    return {k:row[k] for k in ('thread','task','area','goal','state','asked','rev')}
+    return {k:row[k] for k in ('thread','task','area','goal','state','asked','rev','project','item','sealed')}
 
 
-def begin(thread, task, area, goal):
+def begin(thread, task, area, goal, *, access):
+    access.text()
     path = file_for(thread, task)
     require(area in AREAS, '领域未知')
     require(task.startswith(area+'-'), '任务号须以领域加连字符开头')
     with locked(path):
         row = read(path)
         if row:
+            require(access.visible(row), '任务归属不符或未分级')
             require((row['area'],row['goal']) == (area,goal), '代号冲突，换新任务号')
         else:
             row = dict(format=1, thread=thread, task=task, area=area, goal=field(goal, 80),
-                       state='working', events=[], asked=False, rev=0)
+                       state='working', events=[], asked=False, rev=0, project=access.project,
+                       item=access.item, sealed=access.projects[access.project]['surprise'])
             save(path,row)
         return summary(row)
 
 
-def update(thread, task, kind, rev=None, data=None):
+def update(thread, task, kind, rev=None, data=None, *, access):
+    access.text()
     path = file_for(thread,task)
     require(path.exists(), '未找到此任务')
     with locked(path):
         row = read(path)
+        require(row and access.visible(row), '任务不可用')
+        row['sealed'] |= access.projects[access.project]['surprise']
         if kind == 'switch':
             if row['state'] not in ('review','partial') or row['asked']:
                 return dict(summary(row),ask=False)
@@ -174,12 +187,20 @@ def update(thread, task, kind, rev=None, data=None):
         return dict(summary(row),stored=kind)
 
 
-def rows(thread=None, area=None):
+def authorized(thread, task, access):
+    access.text()
+    row = read(file_for(thread,task))
+    require(row and access.visible(row), '任务不可用')
+    return row
+
+
+def rows(thread=None, area=None, *, access):
+    access.text()
     pattern = 'b.'+(key(thread) if thread else '*')+('.'+area+'-*' if area else '.*')+'.json'
     for path in sorted(home().glob(pattern)):
         try:
             row = read(path)
-            if row:
+            if row and access.visible(row, retrieval=area is not None):
                 yield row
         except (ValueError,KeyError,OSError,TypeError):
             yield None

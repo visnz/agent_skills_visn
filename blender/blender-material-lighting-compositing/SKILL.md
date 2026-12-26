@@ -5,7 +5,7 @@ description: 在 Blender 中细化现有材质、搭建可拆改的颜色与数�
 
 # 材质灯光合成技能组
 
-实质制作前按[制作经验与交接](../blender-workflow/references/experience.md)主动查 shading 旧例，反馈改变判断时复查，交付后区分实测、局部认可与接手。已由总入口处理的同一步不重复。
+实质制作前先核对[项目分级](../blender-workflow/references/project-privacy.md)，再按[制作经验与交接](../blender-workflow/references/experience.md)主动查 shading 旧例，反馈改变判断时复查，交付后区分实测、局部认可与接手。已由总入口处理的同一步不重复。
 
 以可读、可拆改的材质和镜头内有效的光学工具为交付起点。用户要求先搭基础并自行判断效果时，完成明确的连接和必要检查后交接，后续视觉调节按用户本轮要求推进。
 

@@ -10,7 +10,8 @@ import re
 import subprocess
 import sys
 import unicodedata
-from experience_log import (AREAS, FLOW, ROOT, begin, field, file_for, key, lessons, read,
+import experience_policy as policy
+from experience_log import (AREAS, FLOW, ROOT, authorized, begin, field, lessons,
                             require, rows, summary, update)
 
 INDEX = Path(__file__).resolve().parents[1]/'references'/'experience-cases.jsonl'
@@ -222,7 +223,9 @@ def select_lessons(events, q, terms):
     return [events[i] for i in sorted(chosen)]
 
 
-def search(area, q, terms='', engine=None, folder=None, project=None, asset=None):
+def search(area, q, terms='', engine=None, folder=None, project=None, asset=None, *, access=None):
+    if access:
+        access.text()
     require(area in AREAS,'领域未知')
     q = field(q,160)
     if terms:
@@ -245,7 +248,7 @@ def search(area, q, terms='', engine=None, folder=None, project=None, asset=None
         skips.append('历史索引异常')
     try:
         bank = []
-        for row in rows(area=area):
+        for row in (rows(area=area,access=access) if access else ()):
             if row is None:
                 skips.append('一条私有记录无法校验')
                 continue
@@ -261,14 +264,63 @@ def search(area, q, terms='', engine=None, folder=None, project=None, asset=None
     except (OSError,ValueError,TypeError,KeyError):
         skips.append('本机复盘不可用')
     return dict(mode='local+02' if folder and not any('02' in s for s in skips) else 'local',
-                memory=base,personal=mine,cases=hits,skipped=skips,expanded=expand(q))
+                memory=base,personal=mine,cases=hits,skipped=skips,expanded=expand(q),
+                private_scope='authorized' if access else 'public-only')
+
+
+def run(a, access):
+    if a.cmd == 'policy':
+        require(not a.file and a.rev is None and not a.confirmed, '检查不执行变更')
+        sealed = False
+        if a.thread or a.task:
+            require(not a.owner, '不能切换已绑定记录的来源')
+            require(a.thread and a.task, '请同时指定会话与任务')
+            sealed = authorized(a.thread,a.task,access)['sealed']
+        decision = access.decide(a.owner,a.item,a.dest,sealed)
+        return dict(decision=decision,policy_rev=access.state['rev'],git_write=False)
+    if a.cmd == 'image':
+        require(not sys.stdout.isatty(), '图片只通过本机二进制管道交付')
+        sys.stdout.buffer.write(access.picture(a.owner))
+        sys.stdout.buffer.flush()
+        return None
+    if a.cmd == 'attach':
+        require(a.item,'需要素材代号')
+        return access.picture(source=a.file,sha=a.sha256)
+    if access:
+        access.text()
+    if a.cmd in ('find','begin'):
+        result = search(a.area,a.query,a.terms,a.engine,a.pack,getattr(a,'project',None),
+                        getattr(a,'asset',None),access=access)
+        if a.cmd == 'begin':
+            result['tracking'] = begin(a.thread,a.task,a.area,a.query,access=access)
+        return result
+    if a.cmd == 'read':
+        return detail(a.case,a.pack)
+    if a.cmd == 'pending':
+        return [summary(r) for r in rows(thread=a.thread,access=access) if r and r['state'] in
+                ('review','partial','awaiting_read','revision','working')]
+    if a.cmd == 'show':
+        return authorized(a.thread,a.task,access)
+    if a.cmd == 'switch':
+        result = update(a.thread,a.task,'switch',a.rev,access=access)
+        if result['sealed'] or access.projects[access.project]['surprise']:
+            # A handoff may run at a task boundary. Never echo the previous subject.
+            return dict(ask=result['ask'],rev=result['rev'])
+        return result
+    raw = sys.stdin.buffer.read(16385)
+    require(len(raw)<=16384,'摘要过长')
+    return update(a.thread,a.task,a.kind,a.rev,policy.parse(raw),access=access)
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     cmd = p.add_subparsers(dest='cmd',required=True)
-    for name in ('find','begin','read','show','pending','switch','record'):
+    for name in ('find','begin','read','show','pending','switch','record','policy','image','attach'):
         s = cmd.add_parser(name)
+        s.add_argument('--local-project',help='仅限本机处理已确认的个人项目，使用匿名代号')
+        s.add_argument('--item',help='本机素材代号，与 --asset 分开')
+        s.add_argument('--source',choices=['personal','unknown','company','cloud'],default='personal')
+        s.add_argument('--flag',action='store_true',help='发现额外可识别内容，暂停处理')
         if name in ('find','begin'):
             s.add_argument('area',choices=AREAS)
             s.add_argument('query')
@@ -281,39 +333,56 @@ def main():
         if name == 'find':
             s.add_argument('--project')
             s.add_argument('--asset')
-        if name in ('begin','show','record','switch','pending'):
-            s.add_argument('--thread',required=True)
+        if name in ('begin','show','record','switch','pending','policy'):
+            s.add_argument('--thread',required=name!='policy')
             if name != 'pending':
-                s.add_argument('--task',required=True)
-        if name in ('record','switch'):
-            s.add_argument('--rev',type=int,required=True)
+                s.add_argument('--task',required=name!='policy')
+        if name in ('record','switch','policy'):
+            s.add_argument('--rev',type=int,required=name!='policy')
         if name == 'record':
             s.add_argument('kind',choices=sorted(FLOW))
+        if name in ('policy','image'):
+            s.add_argument('--owner',help='跨项目时的来源项目')
+        if name=='policy':
+            s.add_argument('action',choices=['status','import','check','lock','delivered','approve'])
+            s.add_argument('--dest',choices=['local','cloud','git'],default='local')
+            s.add_argument('--confirmed',action='store_true')
+            s.add_argument('--file',help='在本机明确选中的分级 JSON')
+        if name=='attach':
+            s.add_argument('--file',required=True)
+            s.add_argument('--sha256',help='原图指纹，单图裁片由分级提供')
     a = p.parse_args()
-    if a.cmd in ('find','begin'):
-        result = search(a.area,a.query,a.terms,a.engine,a.pack,getattr(a,'project',None),getattr(a,'asset',None))
-        if a.cmd == 'begin':
-            result['tracking'] = begin(a.thread,a.task,a.area,a.query)
-        return result
-    if a.cmd == 'read':
-        return detail(a.case,a.pack)
-    if a.cmd == 'pending':
-        return [summary(r) for r in rows(thread=a.thread) if r and r['state'] in
-                ('review','partial','awaiting_read','revision','working')]
-    if a.cmd == 'show':
-        row = read(file_for(a.thread,a.task))
-        require(row,'无此任务')
-        return row
-    if a.cmd == 'switch':
-        return update(a.thread,a.task,'switch',a.rev)
-    raw = sys.stdin.buffer.read(16385)
-    require(len(raw)<=16384,'摘要过长')
-    return update(a.thread,a.task,a.kind,a.rev,json.loads(raw.decode('utf-8-sig')))
+    require(a.source=='personal' and not a.flag,'来源、处理环境或附加风险超出本机许可，暂停')
+    if a.cmd=='policy' and a.action!='check':
+        require(a.dest=='local' and not a.owner and not a.thread and not a.task,'分级变更只限本机项目')
+        require(not a.item or a.action=='approve','项目级操作不能指定素材')
+        if a.action=='status':
+            state=policy.load(policy.policy_file())
+            result={'policy_rev':state['rev'] if state else 0}
+            if a.local_project and state:
+                result['project']=policy.validate(state['draft'])[0].get(a.local_project)
+            return result
+        require(a.rev is not None,'必须先核对最新分级版本')
+        draft=None
+        if a.action=='import':
+            require(not a.local_project,'导入是整份分级操作')
+            require(a.file,'请指定分级草案文件')
+            path=policy.check_local(Path(a.file))
+            require(path.suffix.lower()=='.json' and path.stat().st_size<=65536,'草案格式异常')
+            draft=policy.parse(path.read_bytes())
+        return policy.change(a.action,a.rev,a.local_project,draft,a.confirmed,a.item)
+    if not a.local_project:
+        require(a.cmd in ('find','read') and not a.item,'本机记录需要已分级的项目上下文')
+        return run(a,None)
+    with policy.session(a.local_project,a.item) as access:
+        return run(a,access)
 
 
 if __name__ == '__main__':
     try:
-        print(json.dumps(main(),ensure_ascii=False,indent=2))
-    except (ValueError,OSError,TypeError,KeyError) as e:
+        result=main()
+        if result is not None:
+            print(json.dumps(result,ensure_ascii=False,indent=2))
+    except (ValueError,OSError,TypeError,KeyError,RecursionError) as e:
         message = str(e) if type(e) is ValueError else '读取或格式异常，请检查输入、目录与现有记录'
         sys.exit('Blender 经验记录未完成，请先回读确认。'+message)
