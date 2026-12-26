@@ -1,4 +1,5 @@
 """Exercise the public Blender command with isolated local state and synthetic PNGs."""
+from base64 import b64encode
 from hashlib import sha256
 import json
 import os
@@ -57,7 +58,7 @@ class VisualCli(unittest.TestCase):
             return
         self.assertEqual(run.returncode, 0, run.stderr)
         self.assertFalse(run.stderr)
-        return run.stdout if args[0] == 'image' else json.loads(run.stdout)
+        return run.stdout if args[0] in ('image','report') else json.loads(run.stdout)
 
     def attach(self, key, data, blocked=False):
         source = self.root / 'sample.png'
@@ -70,10 +71,57 @@ class VisualCli(unittest.TestCase):
         self.attach(key, self.raw)
         self.assertEqual(self.cli('image', *key), self.raw)
         self.cli('image', '--local-project', 'X83', '--owner', 'X81', '--item', 'frame', blocked=True)
-        for denied in (('--source', 'cloud'), ('--source', 'company'), ('--source', 'unknown'), ('--flag',)):
+        self.assertEqual(self.cli('image', *key, '--source','unknown'), self.raw)
+        for denied in (('--source', 'cloud'), ('--source', 'company'), ('--flag',)):
             self.cli('image', *key, *denied, blocked=True)
         self.attach(key, self.crop, blocked=True)
         self.assertEqual(self.cli('image', *key), self.raw)
+
+    def test_unlisted_project_first_receipt_and_explicit_crop(self):
+        self.private = self.root / 'fresh'
+        key = ('--local-project','X11','--item','frame')
+        original = self.root/'ordinary.png'
+        original.write_bytes(self.raw)
+        out = self.cli('attach',*key,'--file',original)
+        self.assertTrue(out['added'] and out['report'])
+        self.assertFalse(self.cli('attach',*key,'--file',original)['added'])
+        state=json.loads((self.private/'project-policy.json').read_text(encoding='utf-8'))
+        self.assertEqual(state['draft']['projects'],[])
+        self.assertEqual(self.cli('image',*key),self.raw)
+        preview=self.cli('report',*key)
+        self.assertIn(b64encode(self.raw),preview)
+        self.assertNotIn(os.fsencode(self.root),preview)
+        self.cli('report',*key,'--item','missing',blocked=True)
+        self.cli('report',*key,'--source','cloud',blocked=True)
+        crop=self.root/'only.png'
+        crop.write_bytes(self.crop)
+        first=self.cli('policy','crop',*key,'--rev',str(out['policy_rev']),'--file',crop)
+        self.assertTrue(first['report'])
+        repeat=self.cli('policy','crop',*key,'--rev',str(first['policy_rev']),'--file',crop)
+        self.assertFalse(repeat['report'])
+        self.assertEqual(first['policy_rev'],repeat['policy_rev'])
+        self.assertEqual(self.cli('image',*key),self.crop)
+        preview=self.cli('report',*key)
+        self.assertIn(b64encode(self.crop),preview)
+        self.assertNotIn(b64encode(self.raw),preview)
+        self.assertNotIn(b'<figcaption>',preview)
+        self.cli('find','rig','sample',*key,blocked=True)
+        self.cli('attach',*key,'--file',original,blocked=True)
+        self.cli('policy','crop',*key,'--rev','2','--file',original,blocked=True)
+        self.assertEqual(self.cli('policy','check',*key,'--dest','git')['decision'],'blocked')
+
+    def test_report_is_limited_to_the_requested_items(self):
+        project=('--local-project','X81')
+        self.attach((*project,'--item','tile'), self.crop)
+        self.attach((*project,'--item','frame'), self.raw)
+        preview=self.cli('report',*project,'--item','tile','--item','frame')
+        self.assertEqual(preview.count(b'<img '),2)
+        self.assertEqual(preview.count(b'<figcaption>'),1)
+        self.assertNotIn(b'tile',preview)
+        self.cli('report','--local-project','X83','--item','frame',blocked=True)
+        preview=self.cli('report',*project,'--item','frame')
+        self.assertNotIn(b64encode(self.crop),preview)
+        self.assertIn(b64encode(self.raw),preview)
 
     def test_exception_returns_pixels_only_and_never_falls_back(self):
         key = ('--local-project', 'X81', '--item', 'tile')

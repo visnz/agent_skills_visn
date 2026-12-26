@@ -74,15 +74,43 @@ class PolicyTests(unittest.TestCase):
     def test_closed_before_lookup(self):
         self.lookup.side_effect=AssertionError
         with patch.object(cli,'rows',side_effect=AssertionError),patch.object(cli,'catalog',side_effect=AssertionError):
-            for extra in [('--item','tile'),('--source','company'),('--source','unknown'),
+            for extra in [('--item','tile'),('--source','company'),
                           ('--source','cloud'),('--flag',)]:
                 with self.assertRaises(ValueError):
                     self.call(*self.find,*self.a,*extra)
             with self.assertRaises(ValueError):
-                self.call(*self.find,'--local-project','X77')
+                self.call(*self.find,'--local-project','../invalid')
             with self.assertRaises(ValueError):
                 self.call('read','W2',*self.a,'--item','tile')
         self.lookup.assert_not_called()
+
+    def test_ordinary_project_with_no_setup_or_provenance(self):
+        with patch.dict(os.environ,VISN_BLENDER_STATE=str(self.base/'empty')):
+            home = self.base/'empty'
+            self.assertEqual(self.private(*self.a,'--source','unknown'),[])
+            self.assertFalse(home.exists())
+            self.record()
+            self.assertTrue(self.private(*self.a))
+            self.assertFalse(self.private(*self.b))
+            self.assertTrue(self.call('show',*self.task,*self.a))
+            self.assertEqual(self.call('policy','status',*self.a)['policy_rev'],0)
+            self.assertFalse((home/'project-policy.json').exists())
+            self.call('policy','lock',*self.a,'--rev','0')
+            self.assertEqual(self.call('policy','check',*self.a,'--dest','git')['decision'],'blocked')
+            self.call('policy','delivered',*self.a,'--rev','1','--confirmed')
+            self.assertEqual(self.call('policy','check',*self.a,'--dest','git')['decision'],'candidate')
+            self.assertFalse(policy.load(policy.policy_file())['draft']['projects'])
+
+    def test_new_project_does_not_expand_existing_settings(self):
+        path = policy.policy_file()
+        before = path.read_bytes()
+        x=('--local-project','X77')
+        self.assertFalse(self.call('policy','status',*x)['project']['surprise'])
+        self.call('begin','rig','站直',*x,*self.task)
+        self.assertEqual(path.read_bytes(),before)
+        for opt in (self.a, x):
+            with self.assertRaises(ValueError):
+                self.call(*self.find,*opt,'--item','tile','--source','unknown')
 
     def test_draft_never_unlocks_or_loses_exceptions(self):
         self.call('policy','lock',*self.a,'--rev','1')

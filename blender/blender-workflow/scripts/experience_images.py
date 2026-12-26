@@ -1,4 +1,5 @@
 """Local picture I/O only. The caller must authorize each use before entering."""
+from base64 import b64encode
 from hashlib import sha256
 import os
 from pathlib import Path
@@ -105,21 +106,76 @@ def _jpeg(data):
     _check(False)
 
 
-def _load(path, digest, crop):
+def _bytes(path):
     try:
         info = path.lstat()
         _check(stat.S_ISREG(info.st_mode) and info.st_nlink == 1 and info.st_size <= LIMIT)
         with path.open('rb') as src:
             data = src.read(LIMIT + 1)
-        _check(len(data) <= LIMIT and sha256(data).hexdigest() == digest)
-        if path.suffix.lower() == '.png':
+        _check(len(data) <= LIMIT)
+        return data
+    except OSError:
+        raise ValueError('图像读取失败') from None
+
+
+def source_digest(path: Path) -> str:
+    """Fingerprint one selected local original. The copy rechecks its bytes."""
+    return sha256(_bytes(check_local(path))).hexdigest()
+
+
+def _validate(data, suffix, crop):
+    try:
+        if suffix == '.png':
             _png(data, crop)
         else:
-            _check(not crop and path.suffix.lower() in ('.jpg', '.jpeg'))
+            _check(not crop and suffix in ('.jpg', '.jpeg'))
             _jpeg(data)
-        return data
-    except (OSError, zlib.error):
+    except zlib.error:
         raise ValueError('图像不可用，请重新批阅') from None
+
+
+def _load(path, digest, crop):
+    data = _bytes(path)
+    _check(sha256(data).hexdigest() == digest)
+    _validate(data, path.suffix.lower(), crop)
+    return data
+
+
+def make_receipt(pictures) -> bytes:
+    """Render only authorized entries. The private HTML contains the actual image bytes."""
+    if not isinstance(pictures, (list, tuple)) and not hasattr(pictures, '__next__'):
+        raise ValueError('需要本批图片')
+    cards, seen, total, originals = [], set(), 0, False
+    for row in pictures:
+        _check(isinstance(row, (tuple, list)) and len(row) == 3)
+        item, crop, data = row
+        _check(isinstance(item, str) and re.fullmatch('[a-z0-9][a-z0-9_-]{0,39}', item)
+               and item not in seen and type(crop) is bool and isinstance(data, bytes))
+        seen.add(item)
+        total += len(data)
+        if len(seen) > 64 or total > LIMIT:
+            raise ValueError('单批至多 64 张、合计 64 MiB，请分批呈报')
+        kind = 'png' if data.startswith(PNG) else 'jpeg'
+        _validate(data, '.' + kind, crop)
+        caption = '' if crop else f'<figcaption>原图　{item}</figcaption>'
+        originals |= not crop
+        cards.append(f'<figure><img alt="" src="data:image/{kind};base64,'.encode()
+                     + b64encode(data) + f'">{caption}</figure>'.encode())
+    _check(cards)
+    heading = '<header>本次图片入库 <small>仅本人查看 · 内含原图</small></header>' if originals else ''
+    head = """<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{max-width:1100px;margin:3vw auto;padding:12px;font:15px/1.5 system-ui,sans-serif;color:#193a36;background:#f4f5f0}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:18px;font-size:22px;font-weight:650}
+small{font-size:13px;background:#e2eee7;color:#116153;padding:5px 12px;border-radius:8px}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
+figure{margin:0;padding:12px;border:1px solid #d6e1dc;border-radius:14px;background:white}
+img{display:block;width:100%;height:clamp(200px,28vw,340px);object-fit:contain;border-radius:7px}
+figure:only-child img{height:auto;max-height:80vh}figcaption{padding:10px 4px 0;overflow-wrap:anywhere}
+</style><body>"""
+    return (head + heading + '<main>').encode() + b''.join(cards) + b'</main></body></html>'
 
 
 def read_image(root: Path, project: str, asset: str, digest: str, *, crop: bool) -> bytes:

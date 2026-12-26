@@ -5,7 +5,7 @@ description: 维护 Blender 插件代码库中的 operator、面板、draw handl
 
 # Blender 插件仓库开发
 
-实质制作前先核对[项目分级](../blender-workflow/references/project-privacy.md)，再按[制作经验与交接](../blender-workflow/references/experience.md)主动查 software 旧例，反馈改变判断时复查，交付后区分实测、局部认可与接手。已由总入口处理的同一步不重复。
+实质制作前按[制作经验与交接](../blender-workflow/references/experience.md)主动查 software 旧例，反馈改变判断时复查，交付后区分实测、局部认可与接手。默认常规，仅在收图或有明确限制时按[图片呈报与例外](../blender-workflow/references/project-privacy.md)处理。总入口已处理的步骤不重复。
 
 对象是一个**插件的 Python 代码库**本身（operator、面板、注册流程、分支与协作记录），不是用户当前场景里的模型/材质/动画内容。后者属于 [blender-workflow](../blender-workflow/SKILL.md)。本技能记录的是在 pond_bekkan（蛙灾×桶桶双人维护、目标兼容 Blender 5.2 及以后版本的插件）仓库中真实验证过的开发流程。
 

@@ -11,6 +11,7 @@ import subprocess
 import sys
 import unicodedata
 import experience_policy as policy
+from experience_images import make_receipt
 from experience_log import (AREAS, FLOW, ROOT, authorized, begin, field, lessons,
                             require, rows, summary, update)
 
@@ -278,9 +279,17 @@ def run(a, access):
             sealed = authorized(a.thread,a.task,access)['sealed']
         decision = access.decide(a.owner,a.item,a.dest,sealed)
         return dict(decision=decision,policy_rev=access.state['rev'],git_write=False)
-    if a.cmd == 'image':
+    if a.cmd in ('image','report'):
         require(not sys.stdout.isatty(), '图片只通过本机二进制管道交付')
-        sys.stdout.buffer.write(access.picture(a.owner))
+        if a.cmd=='report':
+            # Render the explicit batch only. Never scan the vault or return a partial report.
+            require(a.item and len(a.item)<=64 and len(set(a.item))==len(a.item), '需指定本批各图片')
+            pictures=((key, key in access.limits,
+                       policy.Access(access.state,access.project,key).picture()) for key in a.item)
+            data=make_receipt(pictures)
+        else:
+            data=access.picture(a.owner)
+        sys.stdout.buffer.write(data)
         sys.stdout.buffer.flush()
         return None
     if a.cmd == 'attach':
@@ -315,12 +324,13 @@ def run(a, access):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     cmd = p.add_subparsers(dest='cmd',required=True)
-    for name in ('find','begin','read','show','pending','switch','record','policy','image','attach'):
+    for name in ('find','begin','read','show','pending','switch','record','policy','image','attach','report'):
         s = cmd.add_parser(name)
-        s.add_argument('--local-project',help='仅限本机处理已确认的个人项目，使用匿名代号')
-        s.add_argument('--item',help='本机素材代号，与 --asset 分开')
+        s.add_argument('--local-project',help='Agent 沿用的本机匿名代号，未设置例外时按常规使用')
+        s.add_argument('--item',action='append' if name=='report' else 'store',
+                       help='本机素材代号，呈报多张时可重复传入')
         s.add_argument('--source',choices=['personal','unknown','company','cloud'],default='personal')
-        s.add_argument('--flag',action='store_true',help='发现额外可识别内容，暂停处理')
+        s.add_argument('--flag',action='store_true',help='已知有未处理的限制，暂停处理')
         if name in ('find','begin'):
             s.add_argument('area',choices=AREAS)
             s.add_argument('query')
@@ -344,23 +354,25 @@ def main():
         if name in ('policy','image'):
             s.add_argument('--owner',help='跨项目时的来源项目')
         if name=='policy':
-            s.add_argument('action',choices=['status','import','check','lock','delivered','approve'])
+            s.add_argument('action',choices=['status','import','check','lock','delivered','approve','crop'])
             s.add_argument('--dest',choices=['local','cloud','git'],default='local')
             s.add_argument('--confirmed',action='store_true')
-            s.add_argument('--file',help='在本机明确选中的分级 JSON')
+            s.add_argument('--file',help='旧版 JSON 或本人指定的独立裁片')
         if name=='attach':
             s.add_argument('--file',required=True)
-            s.add_argument('--sha256',help='原图指纹，单图裁片由分级提供')
+            s.add_argument('--sha256',help='可选的原图指纹，裁片始终核对原来指定的指纹')
     a = p.parse_args()
-    require(a.source=='personal' and not a.flag,'来源、处理环境或附加风险超出本机许可，暂停')
+    require(a.source not in ('company','cloud') and not a.flag,'已知限制或远程请求，暂停本机私库操作')
     if a.cmd=='policy' and a.action!='check':
         require(a.dest=='local' and not a.owner and not a.thread and not a.task,'分级变更只限本机项目')
-        require(not a.item or a.action=='approve','项目级操作不能指定素材')
+        require(not a.item or a.action in ('approve','crop'),'项目级操作不能指定素材')
+        require(not a.file or a.action in ('import','crop'),'此操作无需文件')
         if a.action=='status':
             state=policy.load(policy.policy_file())
             result={'policy_rev':state['rev'] if state else 0}
-            if a.local_project and state:
-                result['project']=policy.validate(state['draft'])[0].get(a.local_project)
+            if a.local_project:
+                rules=policy.validate(state['draft'])[0] if state else {}
+                result['project']=rules.get(a.local_project) or policy.ordinary(a.local_project)
             return result
         require(a.rev is not None,'必须先核对最新分级版本')
         draft=None
@@ -370,11 +382,12 @@ def main():
             path=policy.check_local(Path(a.file))
             require(path.suffix.lower()=='.json' and path.stat().st_size<=65536,'草案格式异常')
             draft=policy.parse(path.read_bytes())
-        return policy.change(a.action,a.rev,a.local_project,draft,a.confirmed,a.item)
+        return policy.change(a.action,a.rev,a.local_project,draft,a.confirmed,a.item,a.file)
     if not a.local_project:
-        require(a.cmd in ('find','read') and not a.item,'本机记录需要已分级的项目上下文')
+        require(a.cmd in ('find','read') and not a.item,'私库操作需沿用本机匿名项目代号')
         return run(a,None)
-    with policy.session(a.local_project,a.item) as access:
+    item=None if a.cmd=='report' else a.item
+    with policy.session(a.local_project,item,writing=a.cmd in ('begin','record','switch','attach')) as access:
         return run(a,access)
 
 

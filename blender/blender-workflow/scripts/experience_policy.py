@@ -7,7 +7,7 @@ import re
 
 import experience_log as log
 from experience_log import require
-from experience_images import check_local, prepare, read_image
+from experience_images import check_local, prepare, read_image, source_digest
 
 BOUNDARIES = dict(company='exclude', unclassified='withhold', cloud='separate_permission',
                   github='never_auto_write', surprise_release='explicit_delivery_only',
@@ -41,16 +41,33 @@ def exact(o, expected):
     return isinstance(o, dict) and o == expected and all(type(o[k]) is type(v) for k,v in expected.items())
 
 
-def validate(doc):
+def valid_key(project):
+    return isinstance(project,str) and re.fullmatch('[PX][0-9]{2,4}', project)
+
+
+def ordinary(project):
+    """The Agent supplies a stable local routing key. Never register a default."""
+    require(valid_key(project),
+            '请沿用本机匿名项目代号')
+    return dict(id=project, grade='standard', scope='project', surprise=False)
+
+
+def empty():
+    # Keep 07 readable without requiring an import or storing a project roster.
+    draft = dict(format='visual-project-policy/07', mode='draft_only',
+                 boundaries=BOUNDARIES.copy(), projects=[], exceptions=[])
+    return dict(rev=0, draft=draft, images={}, approved={})
+
+
+def validate(doc, *, importing=False):
     require(isinstance(doc, dict) and set(doc) == {'format','mode','projects','exceptions','boundaries'}
             and doc['format'] == 'visual-project-policy/07' and doc['mode'] == 'draft_only'
             and exact(doc['boundaries'], BOUNDARIES), '分级版本或固定边界不符')
     projects, exceptions = {}, {}
-    require(isinstance(doc['projects'], list) and 1 <= len(doc['projects']) <= 60
-            and isinstance(doc['exceptions'], list), '分级清单异常')
+    require(isinstance(doc['projects'], list) and isinstance(doc['exceptions'], list), '分级清单异常')
     for r in doc['projects']:
         require(isinstance(r, dict) and set(r) == {'id','grade','scope','surprise'}
-                and isinstance(r['id'], str) and re.fullmatch('[PX][0-9]{2,4}', r['id'])
+                and valid_key(r['id'])
                 and r['id'] not in projects and r['grade'] in ('standard','review','off')
                 and r['scope'] in ('project','personal') and type(r['surprise']) is bool,
                 '项目代号、级别或范围不符')
@@ -61,8 +78,10 @@ def validate(doc):
                 exact(x, dict(IMAGE_ONLY, project=x['project'], asset=asset, sha256=digest(x['sha256']))),
                 '单图例外缺失、冲突或超出许可')
         exceptions[asset] = x
-    if any(k.startswith('P') for k in projects):
-        require(exceptions, '内置分级缺少已批准的单图约束，请使用原版导出')
+    if importing:
+        require(1 <= len(projects) <= 60, '旧版草案项目数量异常')
+        if any(k.startswith('P') for k in projects):
+            require(exceptions, '旧版草案缺少已批准的单图约束，请使用完整导出')
     return projects, exceptions
 
 
@@ -75,6 +94,11 @@ def load(path):
         return None
     require(path.stat().st_size <= 262144 and path.stat().st_nlink == 1, '分级文件异常')
     state = parse(path.read_bytes())
+    verify_state(state)
+    return state
+
+
+def verify_state(state):
     require(isinstance(state, dict) and set(state) == {'rev','draft','images','approved'}
             and type(state['rev']) is int and state['rev'] > 0
             and isinstance(state['images'], dict) and isinstance(state['approved'], dict), '分级状态异常')
@@ -82,24 +106,27 @@ def load(path):
     for k, val in state['images'].items():
         require(code(k) and isinstance(val,dict) and set(val) == {'owner','sha256','sealed'}
                 and type(val['sealed']) is bool and
-                val['owner'] in projects and digest(val['sha256']), '图像登记异常')
+                valid_key(val['owner']) and digest(val['sha256']), '图像登记异常')
+        if k in exceptions:
+            require((val['owner'], val['sha256']) == (exceptions[k]['project'],exceptions[k]['sha256']),
+                    '图片与单图例外不一致')
     for k, owner in state['approved'].items():
         require(owner in projects and k in state['images'] and
                 state['images'][k]['owner'] == owner, '单项许可异常')
-    return state
 
 
 def store(path, state):
     state['rev'] += 1
+    verify_state(state)
     log.atomic_json(path, state, 262144)
     require(load(path) == state, '分级回读不一致')
     return {'policy_rev':state['rev']}
 
 
-def change(action, rev, project=None, draft=None, confirmed=False, item=None):
+def change(action, rev, project=None, draft=None, confirmed=False, item=None, source=None):
     path = policy_file()
     if draft is not None:
-        new, limits = validate(draft)
+        new, limits = validate(draft,importing=True)
     with log.locked(path):
         state = load(path)
         require((state['rev'] if state else 0) == rev, '分级已变化，重新读取后再决定')
@@ -123,10 +150,32 @@ def change(action, rev, project=None, draft=None, confirmed=False, item=None):
             else:
                 state = dict(rev=0, draft=draft, images={}, approved={})
         else:
-            require(state is not None, '请先应用本机分级')
+            state = state or empty()
             projects, exceptions = validate(state['draft'])
-            require(project in projects, '项目待分级')
-            row = projects[project]
+            row = projects.get(project) or ordinary(project)
+            if project not in projects:
+                require(action in ('lock','crop'), '没有对应的例外可解除或批准')
+                state['draft']['projects'].append(row)
+            if action == 'crop':
+                require(source and code(item) and row['grade']!='off', '请提供本人指定的本机裁片')
+                path_in = Path(source)
+                previous = exceptions.get(item)
+                old_image = state['images'].get(item, {})
+                require(old_image.get('owner',project)==project and
+                        (not previous or previous['project']==project), '素材归属不符')
+                sha = source_digest(path_in)
+                limit = dict(IMAGE_ONLY, asset=item, project=project, sha256=sha)
+                require(not previous or previous==limit, '已有限定裁片，不能用新文件覆盖')
+                prepare(path_in, log.home(), project, item, sha, crop=True)
+                if not previous:
+                    state['draft']['exceptions'].append(limit)
+                    state['approved'].pop(item, None)
+                meta = dict(owner=project,sha256=sha,
+                            sealed=old_image.get('sealed',False) or row['surprise'])
+                if previous and old_image == meta:
+                    return dict(policy_rev=state['rev'], added=False, report=False)
+                state['images'][item] = meta
+                return dict(store(path,state), added=True, report=row['grade']=='standard')
             if action == 'approve':
                 require(confirmed and row['grade']=='review' and code(item) and
                         state['images'].get(item,{}).get('owner') == project, '须先核对本机单图')
@@ -138,6 +187,8 @@ def change(action, rev, project=None, draft=None, confirmed=False, item=None):
                 require(action=='lock' or (action=='delivered' and row['surprise'] and confirmed),
                         '需要本人明确确认已经送达')
                 row['surprise'] = action=='lock'
+                if row == ordinary(project) and not any(x['project']==project for x in exceptions.values()):
+                    state['draft']['projects'].remove(row)
         return store(path, state)
 
 
@@ -149,9 +200,10 @@ class Access:
 
     def __post_init__(self):
         projects, limits = validate(self.state['draft'])
+        # Only this in-memory view gets the default. Old overrides win.
+        projects.setdefault(self.project, ordinary(self.project))
         object.__setattr__(self,'projects',projects)
         object.__setattr__(self,'limits',limits)
-        require(self.project in projects, '项目尚未分级')
         if self.item is not None:
             code(self.item)
 
@@ -211,16 +263,18 @@ class Access:
         if source is not None:
             require(owner==self.project and result in ('crop','local','review'), '禁止登记该素材')
             # A review item is staged privately only after explicit selection, never served here.
-            expected = self.limits[item]['sha256'] if crop else digest(sha)
+            expected = self.limits[item]['sha256'] if crop else (
+                source_digest(Path(source)) if sha is None else digest(sha))
             old = self.state['images'].get(item, {})
             require(old.get('sha256',expected)==expected,'已绑定另一版本，请使用新代号')
             meta = dict(owner=owner,sha256=expected,
                         sealed=old.get('sealed',False) or self.projects[owner]['surprise'])
             prepare(Path(source),log.home(),owner,item,expected,crop=crop)
             if old == meta:
-                return {'policy_rev':self.state['rev']}
+                return dict(policy_rev=self.state['rev'], added=False, report=False)
             self.state['images'][item] = meta
-            return store(policy_file(),self.state)
+            saved = store(policy_file(),self.state)
+            return dict(saved, added=not old, report=not old and result!='review')
         require(result in ('crop','local'), '不允许提供图片')
         require(item in self.state['images'], '本机尚未登记该图片')
         entry = self.limits.get(item) if crop else self.state['images'].get(item)
@@ -229,10 +283,13 @@ class Access:
 
 
 @contextlib.contextmanager
-def session(project, item=None):
+def session(project, item=None, *, writing=False):
     path = policy_file()
-    require(path.is_file(), '尚未导入本机分级，暂停私库读写')
+    ordinary(project)
+    if not writing and not path.parent.exists():
+        yield Access(empty(),project,item)
+        return
     with log.locked(path):
+        # Existing invalid or unreadable settings must never become defaults.
         state = load(path)
-        require(state, '分级不可用')
-        yield Access(state,project,item)
+        yield Access(state if state is not None else empty(),project,item)
