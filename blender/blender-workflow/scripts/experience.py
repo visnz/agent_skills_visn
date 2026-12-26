@@ -88,7 +88,7 @@ def norm(s):
 
 
 def tokens(s):
-    s = re.sub(r'原来那|当时|之前|以前|那次|怎么|原来|是不是|不是|到底|我想|有现成|在吗|上次|参数|哪个|为什么',' ',s)
+    s = re.sub(r'有没有|没有|原来那|当时|之前|以前|那次|怎么|原来|是不是|不是|到底|我想|有现成|在吗|上次|参数|哪个|为什么',' ',s)
     parts = re.findall(r'[\u3400-\u9fff]+|[a-z][a-z0-9_+]*',norm(s))
     result = set()
     for w in parts:
@@ -97,7 +97,7 @@ def tokens(s):
                 result.add(w)
         else:
             result.update(w[i:i+n] for n in (2,3) for i in range(len(w)-n+1))
-    return result
+    return {t for t in result if not t.startswith('的')}
 
 
 # Require co-occurrence for ambiguous colloquial cues. These add terms, not answers.
@@ -161,7 +161,9 @@ def rank(cards, q, terms, engine):
             score += 12
         if c["title"] not in q and not exact and len(matches) == 1 and len(next(iter(matches))) == 2:
             continue
-        if (not exact and not matches & core and score<5.5) or (not exact and score<2.9):
+        # Two loose character pairs are weak evidence in a large catalog.
+        floor = 5.0 if aliases and len(matches)<=2 and all(len(t)==2 for t in matches) else 2.9
+        if not exact and (score < floor or (not matches & core and score < 5.5)):
             continue
         mismatch = bool(engine and c.get('engine','neutral') not in (engine,'neutral','any'))
         scored.append((score*(.7 if mismatch else 1),c,mismatch,sorted(set(exact) or matches,key=lambda t:(-len(t),t))[:4]))

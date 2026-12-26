@@ -178,9 +178,28 @@ class Context(unittest.TestCase):
         r=service.search('shading','双响应 半兰伯特 光泽',engine='cycles')
         self.assertTrue(next(c for c in r['cases'] if c['id']=='S1')['engineMismatch'])
 
+    def test_opposite_asset_intents(self):
+        cases = service.search('shading','材质法线强度调过了，入库时默认值到底按哪边','法线叠加 组接口 实例值')['cases']
+        self.assertEqual(cases[0]['id'],'M01')
+        self.assertIn('W1',cases[0]['related'])
+        water = service.search('shading','水波法线资产是用实例参数做的吗','双层 Noise 水波法线')['cases']
+        self.assertEqual(water[0]['id'],'W1')
+
+    def test_no_evidence_from_filler_or_ambiguous_pairs(self):
+        for domain,q,terms in [('layout','全景相机拼接接缝','双目间距'),
+                               ('rig','有没有做过章鱼吸盘','触手 蠕动')]:
+            self.assertEqual(service.search(domain,q,terms)['cases'],[])
+
+    def test_hand_edited_mesh_and_unaccepted_motion(self):
+        case = service.search('rig','袖甲那块合并顶点了，原来的位移还能用吗','合点 接缝拉开')['cases'][0]
+        self.assertEqual(case['id'],'G07')
+        beat = service.search('motion','鼓槌压着鼓皮，首击没有回弹','鼓皮 回弹')['cases'][0]
+        self.assertEqual(beat['id'],'T01')
+        self.assertNotEqual(beat['verdict'],'accepted_scope')
+
     def test_all_embedded_sources(self):
         cards=service.catalog(None,None,[])
-        self.assertGreaterEqual(len(cards),38)
+        self.assertGreaterEqual(len(cards),65)
         for name,c in cards.items():
             self.assertTrue(service.verify(c),name)
 
